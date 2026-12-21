@@ -1,0 +1,104 @@
+/* ==========================================================
+   Resumen ISCAMEN 2026 · tokens
+   Única fuente de valores. No hardcodear nada fuera de acá.
+   ========================================================== */
+
+:root {
+  /* Color (Manual ISCAMEN 2026) */
+  --c-verde: #0e6a3a;
+  --c-verde-claro: #8bbf45;
+  --c-negro: #1e1e1e;
+  --c-blanco: #ffffff;
+  --c-fondo: var(--c-blanco);
+  --c-sombra: rgb(30 30 30 / 0.25);
+
+  /* Textura de la mancha */
+  --mancha-sombra-x: 5px;
+  --mancha-sombra-y: 6px;
+  --punteado-tamano: 6px;      /* separación entre puntos */
+  --punteado-radio: 1.1px;
+  --punteado-opacidad: 0.22;
+  --granulado-opacidad: 0.08;
+
+  /* Tipografía
+     Bebas Pro: verificá el nombre CSS exacto del kit de Adobe Fonts */
+  --f-titulo: "bebas-neue-pro", "Bebas Neue Pro", "Bebas Pro", "Bebas Neue", Impact, sans-serif;
+  --f-cuerpo: "Rubik", system-ui, sans-serif;
+
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --w-black: 900;
+
+  --t-cifra: clamp(88px, 30vw, 160px);
+  --lh-cifra: 0.85;
+  --t-rotulo: 18px;
+  --ls-rotulo: 0.08em;
+  --t-conector: 28px;
+  --t-bajada: 20px;
+  --lh-bajada: 28px;
+  --t-cuerpo: 16px;   /* piso: nunca menos */
+  --lh-cuerpo: 24px;
+  --t-nota: 14px;     /* solo fuente del dato y epígrafes */
+  --lh-nota: 20px;
+  --titulo-separacion: 0.08em;
+
+  /* Espaciado */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Grilla */
+  --grilla-columnas: 4;
+  --grilla-margen: 24px;
+  --grilla-medianil: 12px;
+  --ancho-max: 480px;
+  --barra-progreso: 3px;
+
+  /* Proporciones de imagen */
+  --ratio-principal: 4 / 5;
+  --ratio-secundaria: 1 / 1;
+  --ratio-galeria: 3 / 4;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-micro: 180ms;
+  --d-entrada: 400ms;
+  --d-transicion: 700ms;
+  --stagger: 80ms;
+
+  /* Parallax horizontal: factor de velocidad por capa (1 = igual que el panel) */
+  --px-mancha: 0.5;
+  --px-foto-marco: 0.85;
+  --px-secundaria: 1.15;
+  --px-texto: 1;
+  --px-acentos: 1.3;
+  --swipe-umbral: 0.2;   /* fracción del ancho */
+
+  /* Zonas reservadas del panel */
+  --zona-arriba: calc(56px + env(safe-area-inset-top));
+  --zona-abajo: calc(48px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-micro: 0ms;
+    --d-entrada: 150ms;
+    --d-transicion: 150ms;
+    --stagger: 0ms;
+    --px-mancha: 1;
+    --px-foto-marco: 1;
+    --px-secundaria: 1;
+    --px-acentos: 1;
+  }
+}

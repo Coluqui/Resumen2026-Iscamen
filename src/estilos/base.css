@@ -1,0 +1,66 @@
+/* Base: tokens, fuentes y reset mínimo. Todos los valores salen de tokens.css. */
+
+/* Rubik (cuerpo) desde Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap");
+
+/* Bebas Pro (títulos y cifras) desde Adobe Fonts.
+   TODO: pegar la URL del kit y verificar en tokens.css (--f-titulo) el nombre CSS exacto.
+@import url("https://use.typekit.net/XXXXXXX.css");
+*/
+
+@import "../../design-system/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--c-fondo);
+  color: var(--c-negro);
+  font-family: var(--f-cuerpo);
+  font-weight: var(--w-regular);
+  font-size: var(--t-cuerpo);
+  line-height: var(--lh-cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--barra-progreso) solid var(--c-verde);
+  outline-offset: var(--s-1);
+}
+
+/* Prueba de vida de la etapa 0: se reemplaza en la etapa 1. */
+.prueba-de-vida {
+  padding: var(--s-5) var(--grilla-margen);
+  font-weight: var(--w-semibold);
+}

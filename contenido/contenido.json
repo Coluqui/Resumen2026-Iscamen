@@ -1,0 +1,138 @@
+{
+  "_nota": "Todo el contenido del Resumen. Las cifras marcadas con aConfirmar=true son provisorias. Los archivos de medios se buscan en RUTA_ORIGINALES (.env) con este nombre exacto.",
+  "meta": {
+    "titulo": "Resumen 2026 · ISCAMEN",
+    "descripcion": "Lo que hicimos en 2026 para proteger la producción de Mendoza.",
+    "imagenCompartir": "og-resumen-2026.jpg",
+    "hashtag": "#ISCAMEN2026"
+  },
+  "onboarding": {
+    "deslizar": { "mobile": "DESLIZÁ PARA EMPEZAR", "escritorio": "USÁ LAS FLECHAS O DESLIZÁ" },
+    "deslizarSub": { "mobile": "o tocá la pantalla", "escritorio": "" },
+    "descubrir": { "mobile": "TOCÁ PARA DESCUBRIR", "escritorio": "HACÉ CLIC PARA DESCUBRIR" },
+    "lector": "Resumen en {n} capítulos. Deslizá o usá las flechas para avanzar."
+  },
+  "capitulos": [
+    {
+      "id": "portada",
+      "tipo": "portada",
+      "titulo": { "lineas": ["RESUMEN", "2026"], "protagonista": 0 },
+      "bajada": "Un año cuidando la sanidad de lo que producimos en Mendoza.",
+      "columna": "completa",
+      "variante": "M1",
+      "medios": [
+        { "archivo": "00-portada-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "lobesia",
+      "numero": "01",
+      "rotulo": "LOBESIA BOTRANA",
+      "icono": "ic-polilla",
+      "disparador": "¿Cuántas hectáreas protegimos de la polilla de la vid?",
+      "titulo": { "lineas": ["HECTÁREAS", "PROTEGIDAS"], "protagonista": 0 },
+      "cifra": { "valor": 0, "prefijo": "", "sufijo": " ha", "aConfirmar": true },
+      "bajada": "[A COMPLETAR: una o dos líneas que expliquen el dato]",
+      "nota": "Fuente: ISCAMEN · Temporada 2025/26 [A CONFIRMAR]",
+      "columna": "3-izquierda",
+      "variante": "M2",
+      "medios": [
+        { "archivo": "01-lobesia-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "01-lobesia-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "barreras",
+      "numero": "02",
+      "rotulo": "BARRERAS SANITARIAS",
+      "icono": "ic-barrera",
+      "disparador": "¿Cuántos vehículos revisamos en nuestras barreras?",
+      "titulo": { "lineas": ["VEHÍCULOS", "CONTROLADOS"], "protagonista": 0 },
+      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
+      "bajada": "[A COMPLETAR]",
+      "nota": "Fuente: ISCAMEN · 2026 [A CONFIRMAR]",
+      "columna": "3-derecha",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "02-barreras-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "02-barreras-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "02-barreras-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "02-barreras-04.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "mosca",
+      "numero": "03",
+      "rotulo": "MOSCA DE LOS FRUTOS",
+      "icono": "ic-mosca",
+      "disparador": "[A COMPLETAR: pregunta]",
+      "titulo": { "lineas": ["[PROTAGONISTA]", "[RESTO]"], "protagonista": 0 },
+      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
+      "bajada": "[A COMPLETAR]",
+      "nota": "Fuente: ISCAMEN [A CONFIRMAR]",
+      "columna": "3-izquierda",
+      "variante": "M1",
+      "medios": [
+        { "archivo": "03-mosca-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "envases",
+      "numero": "04",
+      "rotulo": "ENVASES VACÍOS",
+      "icono": "ic-envase",
+      "disparador": "¿Cuántos kilos de envases vacíos recuperamos?",
+      "titulo": { "lineas": ["KILOS", "RECUPERADOS"], "protagonista": 0 },
+      "cifra": { "valor": 0, "prefijo": "", "sufijo": " kg", "aConfirmar": true },
+      "bajada": "[A COMPLETAR]",
+      "nota": "Fuente: ISCAMEN · CAT y Mini CAT [A CONFIRMAR]",
+      "columna": "3-derecha",
+      "variante": "M1",
+      "medios": [
+        { "archivo": "04-envases-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "capacitaciones",
+      "numero": "05",
+      "rotulo": "CAPACITACIONES",
+      "icono": "ic-capacitacion",
+      "disparador": "[A COMPLETAR: pregunta]",
+      "titulo": { "lineas": ["PERSONAS", "CAPACITADAS"], "protagonista": 0 },
+      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
+      "bajada": "[A COMPLETAR]",
+      "nota": "Fuente: ISCAMEN [A CONFIRMAR]",
+      "columna": "completa",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "05-capacitaciones-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "05-capacitaciones-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "05-capacitaciones-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "adivina",
+      "numero": "06",
+      "tipo": "interactivo",
+      "rotulo": "ADIVINÁ EL DATO",
+      "disparador": "[A COMPLETAR: pregunta]",
+      "slider": { "min": 0, "max": 0, "paso": 1, "respuesta": 0, "aConfirmar": true },
+      "bajada": "[A COMPLETAR: texto que aparece al revelar]",
+      "columna": "completa",
+      "variante": "M0",
+      "medios": []
+    },
+    {
+      "id": "cierre",
+      "tipo": "cierre",
+      "titulo": { "lineas": ["[FRASE]", "[DE CIERRE]"], "protagonista": 0 },
+      "bajada": "[A COMPLETAR]",
+      "logos": ["iscamen"],
+      "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },
+      "compartir": { "texto": "Mirá el Resumen 2026 de ISCAMEN" },
+      "columna": "completa",
+      "variante": "M0",
+      "medios": []
+    }
+  ]
+}

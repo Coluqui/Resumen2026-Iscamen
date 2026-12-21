@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.DS_Store
+Thumbs.db
+
+# Los originales viven fuera del repo. Por las dudas, nunca subir fuentes pesadas:
+*.psd
+*.ai
+*.tif
+*.tiff
+*.mov
+*.heic

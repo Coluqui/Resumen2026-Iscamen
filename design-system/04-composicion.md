@@ -1,0 +1,55 @@
+# 04. Composición: siempre una estructura
+
+Todos los capítulos usan **el mismo esqueleto**. Lo único que cambia es la variante de medios. Así el resumen se siente como una sola pieza, aunque haya capítulos con más imágenes.
+
+## Esqueleto de capítulo (orden fijo)
+```
+[01] Rótulo          → "01 · LOBESIA BOTRANA"  (más ícono de 48 px)
+[02] Disparador      → pregunta o protagonista, visible desde que el capítulo está velado
+──── tap: descubrir ────
+[03] Título          → cuadro invisible
+[04] Cifra           → contador (si el capítulo tiene dato)
+[05] Bajada          → Rubik Medium, 2 líneas como máximo
+[06] Medios          → según la variante (M0 a M4)
+[07] Nota            → fuente del dato o epígrafe
+```
+Detrás de todo, en la capa de fondo, está **la mancha** del capítulo.
+
+## Regla de ancho compartido (el "match")
+Cada capítulo define una **columna maestra**: el título, la cifra, la bajada y la imagen principal **miden exactamente lo mismo de ancho** y arrancan en el mismo borde.
+- La columna maestra ocupa 4 columnas (todo el ancho útil) o 3 columnas, alineada a la izquierda o a la derecha. La alineación se alterna entre capítulos para dar ritmo.
+- El título se escala para llenar ese ancho (cuadro invisible).
+- La cifra también se escala a ese ancho como máximo.
+- La bajada y el cuerpo usan ese ancho como medida de línea.
+- La imagen principal tiene ese ancho y una proporción fija.
+
+Esto es lo que hace que los textos, las bajadas y las imágenes "matcheen".
+
+## Proporciones de imagen permitidas
+Solo **4:5** (principal), **1:1** (secundaria) y **3:4** (galería). Nada horizontal, salvo el mapa.
+
+## Variantes de medios
+| Variante | Medios | Disposición |
+|---|---|---|
+| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo y en el cierre |
+| **M1** | 1 imagen | Imagen 4:5 en la columna maestra |
+| **M2** | 2 imágenes | Principal 4:5 en la columna maestra, más una secundaria 1:1 de 2 columnas, superpuesta 48 px del lado opuesto (con más profundidad en el parallax) |
+| **M3** | 3 imágenes | Principal 4:5, más dos 1:1 de 2 columnas debajo y escalonadas (desfase vertical de 48 px) |
+| **M4** | Secuencia de 3 a 6 | Collage apilado de tarjetas 3:4 de 3 columnas, levemente rotadas (±3°) y desplazadas. Al descubrir aparece la primera; cada tap en la mitad derecha suma la siguiente encima. Después de la última, el tap avanza de capítulo. Un contador chico indica la posición ("2/5") |
+| **MV** | Video | Igual que M1, pero con video 4:5 en loop, silenciado y con poster |
+
+Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre dentro de la columna maestra.
+
+## Cada capítulo es un panel
+- Los capítulos son paneles de `100vw × 100svh`, uno al lado del otro. **Todo el capítulo entra en pantalla, sin scroll vertical.**
+- **Zona reservada:** arriba, 56 px más el safe area para la barra de progreso; abajo, 48 px más el safe area para el indicador de capítulos.
+- Si el contenido no entra en un celular chico (por ejemplo, 360 × 640), se ajusta en este orden: (1) la imagen principal baja de 4:5 a 1:1; (2) la secundaria se oculta; (3) la bajada pasa a 18/26. Nunca se reduce el cuerpo por debajo de 16 px.
+
+## Ritmo dentro del panel
+Rótulo → disparador 24 · disparador → título 32 · título → cifra 16 · cifra → bajada 24 · bajada → medios 32 · medios → nota 12.
+
+Los bloques se distribuyen verticalmente de forma pareja dentro del panel: si sobra espacio, va entre la bajada y los medios.
+
+## Portada y cierre
+- **Portada:** el título "RESUMEN 2026" en cuadro invisible, con "RESUMEN" como protagonista. Debajo, la mancha principal y la indicación "Tocá o deslizá" con una flecha hacia la derecha. El logo no va acá.
+- **Cierre:** frase de cierre en cuadro invisible, logo ISCAMEN con su área de resguardo (y el del Gobierno de Mendoza, si corresponde), botón Compartir y enlace a la web.

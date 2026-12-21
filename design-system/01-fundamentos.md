@@ -1,0 +1,51 @@
+# 01. Fundamentos
+
+## Color
+| Token | HEX | Uso |
+|---|---|---|
+| `--c-verde` | #0E6A3A | La mancha principal, cifras y énfasis |
+| `--c-verde-claro` | #8BBF45 | Acentos, chips, conectores e indicador de progreso. Nunca texto chico sobre blanco |
+| `--c-negro` | #1E1E1E | Títulos, cuerpo, contornos e íconos |
+| `--c-blanco` | #FFFFFF | **Fondo, siempre** |
+
+- El color **nunca va plano**: lleva punteado, sombra desplazada (4–6 px) y granulado suave.
+- **Prohibido:** pantalla dividida, color a pantalla completa y fondo granulado invasivo.
+- Los colores del Gobierno de Mendoza (azul, celeste y dorado) solo aparecen dentro de su logo.
+
+## La mancha
+Es el recurso protagonista. Una forma orgánica de color que vive detrás del contenido.
+- Se dibuja como un **SVG `<path>`** con relleno de color, un patrón de puntos (`<pattern>`), sombra desplazada y granulado (filtro `feTurbulence` aplicado una sola vez y estático).
+- Hay **una mancha por capítulo**, con una forma propia (de 4 a 6 variantes definidas en `src/manchas.ts`). Entre capítulos, una se transforma en la siguiente.
+- También puede tomar la forma de círculos o formas irregulares. Nunca encierra todo en un único círculo.
+- Ocupa entre el 60 % y el 110 % del ancho de la pantalla y puede salirse del borde.
+
+## Tipografía
+| Rol | Token | Fuente / peso | Tamaño / interlineado |
+|---|---|---|---|
+| Cifra héroe | `--t-cifra` | Bebas Pro Black | `clamp(88px, 30vw, 160px)` / 0.85 |
+| Título protagonista | `--t-titulo-xl` | Bebas Pro Bold | se calcula para llenar la columna maestra |
+| Título secundario | `--t-titulo` | Bebas Pro Bold | se calcula según la protagonista |
+| Rótulo de capítulo | `--t-rotulo` | Bebas Pro Bold | 18 px, tracking +0.08em, mayúsculas |
+| Conector ("DE", "Y") | `--t-conector` | Bebas Pro Bold | 28 px, verde claro, filete arriba |
+| Bajada | `--t-bajada` | Rubik Medium | 20 / 28 |
+| Cuerpo | `--t-cuerpo` | Rubik Regular | 16 / 24 (piso) |
+| Fuente del dato / epígrafe | `--t-nota` | Rubik Regular | 14 / 20 (única excepción) |
+
+- Para resaltar en el cuerpo, se pasa a Rubik SemiBold o Bold.
+- **Texto en negativo** (blanco sobre la mancha): un peso más.
+- Las cifras van con `font-variant-numeric: tabular-nums` y punto de miles (130.000).
+
+## Cuadro invisible
+1. Se elige la palabra protagonista según el mensaje.
+2. La protagonista ocupa **el ancho completo de la columna maestra** (ver `04-composicion.md`).
+3. Cada una de las otras líneas se escala para ocupar ese mismo ancho.
+4. El tamaño se calcula con JS después de `document.fonts.ready` y se recalcula en `resize` (con debounce).
+5. El interlineado es parejo: la caja mide la altura de mayúscula y hay 0,08 em de separación.
+
+## Espaciado
+Escala de 4/8: `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-5` 24 · `--s-6` 32 · `--s-7` 48 · `--s-8` 64 · `--s-9` 96 · `--s-10` 128.
+
+## Grilla (mobile, referencia de 390 px)
+- 4 columnas, margen lateral de 24 px y medianil de 12 px.
+- En escritorio, el contenido queda centrado con un máximo de 480 px de ancho, sobre fondo blanco.
+- Zonas seguras: `env(safe-area-inset-*)`.
