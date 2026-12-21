@@ -37,17 +37,10 @@ El swipe siempre funciona, aunque el capítulo esté velado: el descubrimiento s
 
 **Onboarding integrado** (ver `design-system/07-onboarding.md`): no hay pantallas de tutorial. La portada se "asoma" sola al capítulo siguiente, mostrando el parallax y un dedo que hace el gesto. Al primer arrastre del usuario, la indicación desaparece y el movimiento queda en sus manos. En el capítulo 1 se enseña el tap para descubrir, una sola vez.
 
-## 5. Capítulos (borrador, con las cifras a confirmar)
-| # | Capítulo | Dato protagonista | Medios |
-|---|---|---|---|
-| 0 | Portada | "Resumen 2026" | Mancha + 1 imagen |
-| 1 | Lobesia botrana | Hectáreas tratadas [A CONFIRMAR] | 2–3 imágenes |
-| 2 | Barreras sanitarias | Vehículos controlados [A CONFIRMAR] | Secuencia de 4–6 imágenes (M4) + video corto opcional |
-| 3 | Mosca de los frutos | Liberaciones o trampas [A CONFIRMAR] | 1–2 imágenes |
-| 4 | Envases vacíos (CAT) | Kilos recuperados [A CONFIRMAR] | 1 imagen + mapa |
-| 5 | Capacitaciones | Personas capacitadas [A CONFIRMAR] | Secuencia (M4) |
-| 6 | Interactivo: "Adiviná el dato" | Cifra a confirmar | Sin imagen |
-| 7 | Cierre | Frase institucional | Logo |
+## 5. Capítulos
+Los datos del año y la estructura de capítulos propuesta (8 capítulos, más el interactivo, la portada y el cierre) están en **`docs/DATOS-2026.md`**, que es la fuente de verdad de todas las cifras.
+
+Programas con datos: Lobesia botrana, insectos estériles (mosca y mosquito), trampas inteligentes con IA, carpocapsa y grafolita, control biológico urbano, Biocontenedores, capacitaciones (educativas, maquinaria y huerto), envases vacíos y el Laboratorio de Cannabis y Cáñamo.
 
 El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no hace falta tocar el código.
 
@@ -103,7 +96,8 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 | Licencia web de Bebas Pro | Usar el kit de Adobe Fonts; si no se puede, elegir una alternativa aprobada |
 
 ## 10. Pendientes
-- [ ] Cifras confirmadas de cada capítulo
+- [ ] Pendientes de confirmación de `docs/DATOS-2026.md` (período de la mosca estéril, programa de mosquito, unidades de agroecología, barreras sanitarias)
+- [ ] Aprobación de la estructura de capítulos propuesta
 - [ ] Selección final de fotos y videos (tratados en Photoshop)
 - [ ] Dominio y hosting
 - [ ] Textos finales

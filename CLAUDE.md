@@ -8,7 +8,8 @@ Trabajás con Franco Colucci, diseñador a cargo de ISCAMEN (Instituto de Sanida
 1. Leé `docs/PRD.md` (qué y para qué) y `design-system/README.md` (cómo).
 2. Leé el archivo del design system que corresponda a la tarea: composición → `04`, motion → `05`, medios → `06`, onboarding → `07`.
 3. Todo el contenido (textos, cifras, imágenes y variantes) sale de `contenido/contenido.json`. **No escribas textos ni cifras en el código.**
-4. Usá solo los valores de `design-system/tokens.css`. No hardcodees colores, fuentes, easings, duraciones ni espacios.
+4. Las cifras de `contenido.json` salen **solo** de `docs/DATOS-2026.md`, que es la fuente de verdad. No inventes, redondees ni sumes datos que no estén ahí.
+5. Usá solo los valores de `design-system/tokens.css`. No hardcodees colores, fuentes, easings, duraciones ni espacios.
 
 ## Prioridad cuando algo choca
 Pedido de Franco > `design-system/` > `docs/PRD.md` > Manual ISCAMEN 2026 > reglas de cualquier skill.
@@ -65,14 +66,14 @@ Las 12 skills ya vienen instaladas en `.claude/skills/` (versiones fijadas en `s
 **Dependencias del proyecto** (no son skills): `npm i gsap` y `npm i -D sharp dotenv`. FFmpeg tiene que estar instalado en el sistema solo para procesar videos.
 
 ## Forma de trabajo
-- Trabajá por etapas y mostrá cada una antes de seguir: (1) layout estático de un capítulo M1 → (2) navegación y parallax → (3) onboarding → (4) descubrimiento → (5) resto de las variantes → (6) medios reales → (7) pulido y auditoría.
+- Trabajá por etapas y mostrá cada una antes de seguir: (C) contenido real → (1) layout estático de un capítulo M1 → (2) navegación y parallax → (3) onboarding → (4) descubrimiento → (5) resto de las variantes → (6) medios reales → (7) pulido y auditoría.
 - Probá siempre en 390 × 844 y en 360 × 640. El rendimiento se verifica en un Android real.
 - Si ves una mejora, resolvé primero dentro del sistema y proponela aparte como **"Propuesta para el sistema"**. No la apliques sin la aprobación de Franco.
 
 ## Checklist antes de entregar
 - [ ] Fondo blanco y el color dentro de la mancha, con textura
 - [ ] Tokens únicamente; nada hardcodeado
-- [ ] Contenido desde `contenido.json`
+- [ ] Contenido desde `contenido.json`, y cada cifra coincide con `docs/DATOS-2026.md`
 - [ ] Estructura de capítulo y ancho compartido respetados
 - [ ] Todo entra en 360 × 640, sin scroll vertical
 - [ ] El tap descubre y navega; el swipe sigue al dedo con parallax; teclado y Atrás funcionan

@@ -1,5 +1,5 @@
 {
-  "_nota": "Todo el contenido del Resumen. Las cifras marcadas con aConfirmar=true son provisorias. Los archivos de medios se buscan en RUTA_ORIGINALES (.env) con este nombre exacto.",
+  "_nota": "Todo el contenido del Resumen. Cada cifra sale de docs/DATOS-2026.md. Las marcadas con aConfirmar=true son provisorias. Los archivos de medios se buscan en RUTA_ORIGINALES (.env) con este nombre exacto.",
   "meta": {
     "titulo": "Resumen 2026 · ISCAMEN",
     "descripcion": "Lo que hicimos en 2026 para proteger la producción de Mendoza.",
@@ -31,9 +31,9 @@
       "icono": "ic-polilla",
       "disparador": "¿Cuántas hectáreas protegimos de la polilla de la vid?",
       "titulo": { "lineas": ["HECTÁREAS", "PROTEGIDAS"], "protagonista": 0 },
-      "cifra": { "valor": 0, "prefijo": "", "sufijo": " ha", "aConfirmar": true },
-      "bajada": "[A COMPLETAR: una o dos líneas que expliquen el dato]",
-      "nota": "Fuente: ISCAMEN · Temporada 2025/26 [A CONFIRMAR]",
+      "cifra": { "valor": 130000, "prefijo": "", "sufijo": " ha", "aConfirmar": false },
+      "bajada": "Y asistimos a más de 9.000 productores.",
+      "nota": "Fuente: ISCAMEN · 2026",
       "columna": "3-izquierda",
       "variante": "M2",
       "medios": [
@@ -42,82 +42,134 @@
       ]
     },
     {
-      "id": "barreras",
+      "id": "insectos-esteriles",
       "numero": "02",
-      "rotulo": "BARRERAS SANITARIAS",
-      "icono": "ic-barrera",
-      "disparador": "¿Cuántos vehículos revisamos en nuestras barreras?",
-      "titulo": { "lineas": ["VEHÍCULOS", "CONTROLADOS"], "protagonista": 0 },
-      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
-      "bajada": "[A COMPLETAR]",
-      "nota": "Fuente: ISCAMEN · 2026 [A CONFIRMAR]",
+      "rotulo": "INSECTOS ESTÉRILES",
+      "icono": "ic-mosca",
+      "disparador": "¿Cuántos mosquitos machos estériles liberamos en Guaymallén?",
+      "titulo": { "lineas": ["MOSQUITOS", "ESTÉRILES", "LIBERADOS"], "protagonista": 0 },
+      "cifra": { "valor": 1125000, "prefijo": "", "sufijo": "", "aConfirmar": true },
+      "bajada": "Y moscas estériles para el PROCEM Mendoza.",
+      "nota": "5.810.136.158 moscas estériles para el PROCEM Mendoza [A CONFIRMAR] · Fuente: ISCAMEN · Período de las moscas y nombre del programa de mosquito [A CONFIRMAR]",
       "columna": "3-derecha",
-      "variante": "M4",
+      "variante": "M3",
       "medios": [
-        { "archivo": "02-barreras-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "02-barreras-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "02-barreras-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "02-barreras-04.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+        { "archivo": "02-insectos-esteriles-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "02-insectos-esteriles-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "02-insectos-esteriles-03.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
       ]
     },
     {
-      "id": "mosca",
+      "id": "vigilancia",
       "numero": "03",
-      "rotulo": "MOSCA DE LOS FRUTOS",
-      "icono": "ic-mosca",
-      "disparador": "[A COMPLETAR: pregunta]",
-      "titulo": { "lineas": ["[PROTAGONISTA]", "[RESTO]"], "protagonista": 0 },
-      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
-      "bajada": "[A COMPLETAR]",
-      "nota": "Fuente: ISCAMEN [A CONFIRMAR]",
+      "rotulo": "VIGILANCIA INTELIGENTE",
+      "icono": "ic-trampa",
+      "disparador": "¿Qué tan bien reconoce insectos nuestra inteligencia artificial?",
+      "titulo": { "lineas": ["PRECISIÓN", "DE NUESTRA IA"], "protagonista": 0 },
+      "cifra": { "valor": 94.5, "prefijo": "", "sufijo": " %", "aConfirmar": false },
+      "bajada": "Con 30 trampas inteligentes instaladas.",
+      "nota": "Fuente: ISCAMEN, sistema de Trampas Inteligentes · 2026",
       "columna": "3-izquierda",
-      "variante": "M1",
+      "variante": "M2",
       "medios": [
-        { "archivo": "03-mosca-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "03-vigilancia-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "03-vigilancia-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "control-biologico",
+      "numero": "04",
+      "rotulo": "CONTROL BIOLÓGICO URBANO",
+      "icono": "ic-plaga",
+      "disparador": "¿Cuántos huevos de crisopa liberamos en espacios verdes urbanos?",
+      "titulo": { "lineas": ["HUEVOS", "DE CRISOPA"], "protagonista": 0 },
+      "cifra": { "valor": 472000, "prefijo": "", "sufijo": "", "aConfirmar": true },
+      "bajada": "En Capital, San Martín y Godoy Cruz.",
+      "nota": "Fuente: ISCAMEN, Agroecología · Período [A CONFIRMAR]",
+      "columna": "3-derecha",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "04-control-biologico-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "04-control-biologico-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "04-control-biologico-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "biocontenedores",
+      "numero": "05",
+      "rotulo": "BIOCONTENEDORES",
+      "icono": "ic-capacitacion",
+      "disparador": "¿A cuántos alumnos llegamos con los Biocontenedores?",
+      "titulo": { "lineas": ["ALUMNOS", "ALCANZADOS"], "protagonista": 0 },
+      "cifra": { "valor": 36000, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "En 857 escuelas y con más de 450 docentes.",
+      "nota": "Fuente: ISCAMEN, programa Biocontenedores · 2026",
+      "columna": "3-izquierda",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "05-biocontenedores-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "05-biocontenedores-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
+        { "archivo": "05-biocontenedores-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+      ]
+    },
+    {
+      "id": "capacitacion",
+      "numero": "06",
+      "rotulo": "CAPACITACIÓN",
+      "icono": "ic-persona-tecnica",
+      "disparador": "¿A cuántas personas capacitamos en maquinaria agrícola?",
+      "titulo": { "lineas": ["CAPACITADOS", "EN MAQUINARIA"], "protagonista": 0 },
+      "cifra": { "valor": 863, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "En 11 departamentos de Mendoza.",
+      "nota": "Fuente: ISCAMEN, Capacitación en maquinaria agrícola · 2026",
+      "columna": "3-derecha",
+      "variante": "M3",
+      "medios": [
+        { "archivo": "06-capacitacion-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "06-capacitacion-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" },
+        { "archivo": "06-capacitacion-03.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
       ]
     },
     {
       "id": "envases",
-      "numero": "04",
+      "numero": "07",
       "rotulo": "ENVASES VACÍOS",
       "icono": "ic-envase",
-      "disparador": "¿Cuántos kilos de envases vacíos recuperamos?",
-      "titulo": { "lineas": ["KILOS", "RECUPERADOS"], "protagonista": 0 },
-      "cifra": { "valor": 0, "prefijo": "", "sufijo": " kg", "aConfirmar": true },
-      "bajada": "[A COMPLETAR]",
-      "nota": "Fuente: ISCAMEN · CAT y Mini CAT [A CONFIRMAR]",
-      "columna": "3-derecha",
+      "disparador": "¿Cuántos kilos de envases vacíos de agroquímicos recuperamos?",
+      "titulo": { "lineas": ["ENVASES", "RECUPERADOS"], "protagonista": 0 },
+      "cifra": { "valor": 58759, "prefijo": "", "sufijo": " kg", "aConfirmar": false },
+      "bajada": "Casi 60 toneladas que reciclamos.",
+      "nota": "Fuente: ISCAMEN · Envases de fitosanitarios · 2026",
+      "columna": "3-izquierda",
       "variante": "M1",
       "medios": [
-        { "archivo": "04-envases-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "07-envases-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
       ]
     },
     {
-      "id": "capacitaciones",
-      "numero": "05",
-      "rotulo": "CAPACITACIONES",
-      "icono": "ic-capacitacion",
-      "disparador": "[A COMPLETAR: pregunta]",
-      "titulo": { "lineas": ["PERSONAS", "CAPACITADAS"], "protagonista": 0 },
-      "cifra": { "valor": 0, "prefijo": "", "sufijo": "", "aConfirmar": true },
-      "bajada": "[A COMPLETAR]",
-      "nota": "Fuente: ISCAMEN [A CONFIRMAR]",
-      "columna": "completa",
-      "variante": "M4",
+      "id": "cannabis",
+      "numero": "08",
+      "rotulo": "CANNABIS Y CÁÑAMO",
+      "icono": "ic-laboratorio",
+      "disparador": "¿Qué inauguramos este año?",
+      "titulo": { "lineas": ["LABORATORIO", "DE CANNABIS", "Y CÁÑAMO"], "protagonista": 0 },
+      "bajada": "Lo inauguramos en 2026.",
+      "nota": "Hito 2026",
+      "columna": "3-derecha",
+      "variante": "M1",
       "medios": [
-        { "archivo": "05-capacitaciones-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "05-capacitaciones-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "05-capacitaciones-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+        { "archivo": "08-cannabis-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
       ]
     },
     {
       "id": "adivina",
-      "numero": "06",
+      "numero": "09",
       "tipo": "interactivo",
       "rotulo": "ADIVINÁ EL DATO",
-      "disparador": "[A COMPLETAR: pregunta]",
-      "slider": { "min": 0, "max": 0, "paso": 1, "respuesta": 0, "aConfirmar": true },
-      "bajada": "[A COMPLETAR: texto que aparece al revelar]",
+      "disparador": "¿Cuántas moscas estériles creés que enviamos fuera de Mendoza?",
+      "slider": { "min": 0, "max": 3000000000, "paso": 10000000, "respuesta": 1316139924, "aConfirmar": true },
+      "bajada": "Las enviamos a la Patagonia, Chile y San Luis.",
+      "nota": "Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Período [A CONFIRMAR]",
       "columna": "completa",
       "variante": "M0",
       "medios": []
@@ -125,8 +177,8 @@
     {
       "id": "cierre",
       "tipo": "cierre",
-      "titulo": { "lineas": ["[FRASE]", "[DE CIERRE]"], "protagonista": 0 },
-      "bajada": "[A COMPLETAR]",
+      "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1 },
+      "bajada": "Gracias por recorrer nuestro 2026.",
       "logos": ["iscamen"],
       "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },
       "compartir": { "texto": "Mirá el Resumen 2026 de ISCAMEN" },

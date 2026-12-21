@@ -6,6 +6,7 @@ Landing mobile first que resume el año de ISCAMEN, con paneles horizontales, de
 ```
 CLAUDE.md                  reglas para Claude Code (las lee solo al abrir el proyecto)
 docs/PRD.md                definición del producto
+docs/DATOS-2026.md         datos del año: fuente de verdad de las cifras
 docs/PROMPTS.md            prompts por etapa, con roles, revisiones y correcciones
 design-system/             fundamentos, íconos, tono, composición, motion, medios, onboarding y tokens.css
 contenido/contenido.json   todos los textos, cifras y medios (se editan acá, no en el código)
@@ -21,7 +22,7 @@ public/media/              acá se generan los medios optimizados
 1. Descomprimí esta carpeta donde vayas a tener el proyecto y abrila con Claude Code.
 2. Copiá `.env.example` como `.env` y poné la ruta real de la carpeta de fotos.
 3. Las skills ya vienen en `.claude/skills/`: no hay que instalar nada. Si Claude Code estaba abierto, reinicialo.
-4. Seguí `docs/PROMPTS.md` en orden: Prompt de sesión → Tarea 0 → Revisión 0 → …
+4. Seguí `docs/PROMPTS.md` en orden: Prompt de sesión → Tarea 0 → Revisión 0 → Tarea C (contenido) → Revisión C → Tarea 1 → …
 
 Para comprobar que las skills cargaron, escribí `/skills` en Claude Code: tienen que aparecer las 13 (las 12 del stack más `resumen-iscamen`).
 
