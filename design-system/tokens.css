@@ -38,6 +38,8 @@
   --t-conector: 28px;
   --t-bajada: 20px;
   --lh-bajada: 28px;
+  --t-bajada-ajuste: 18px;   /* regla de ajuste 3 de 04-composicion.md */
+  --lh-bajada-ajuste: 26px;
   --t-cuerpo: 16px;   /* piso: nunca menos */
   --lh-cuerpo: 24px;
   --t-nota: 14px;     /* solo fuente del dato y epígrafes */

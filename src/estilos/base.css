@@ -53,8 +53,3 @@ button {
   outline-offset: var(--s-1);
 }
 
-/* Prueba de vida de la etapa 0: se reemplaza en la etapa 1. */
-.prueba-de-vida {
-  padding: var(--s-5) var(--grilla-margen);
-  font-weight: var(--w-semibold);
-}

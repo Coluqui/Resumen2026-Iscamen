@@ -1,3 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- Íconos del Resumen como <symbol id="ic-..."> (ver design-system/02-iconografia.md). -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <!-- Íconos del Resumen como <symbol id="ic-..."> (ver design-system/02-iconografia.md).
+       Grilla de 48, área viva de 40, trazo de 2,5. Los colores salen de capitulo.css. -->
+
+  <!-- PROVISORIO: marcador de la polilla hasta tener el ícono final de Franco. -->
+  <symbol id="ic-polilla" viewBox="0 0 48 48">
+    <g class="ic-mancha">
+      <ellipse cx="27" cy="25" rx="16" ry="12" />
+    </g>
+    <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 15v21" />
+      <path d="M24 19C17 10 6 12 7 21c1 6 9 7 17 3" />
+      <path d="M24 19c7-9 18-7 17 2-1 6-9 7-17 3" />
+      <path d="M22 14l-3-6M26 14l3-6" />
+    </g>
+    <g class="ic-puntos">
+      <circle cx="9" cy="36" r="1.5" />
+      <circle cx="15" cy="41" r="1.5" />
+      <circle cx="40" cy="38" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </g>
+  </symbol>
 </svg>

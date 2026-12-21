@@ -43,7 +43,8 @@ Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre d
 ## Cada capítulo es un panel
 - Los capítulos son paneles de `100vw × 100svh`, uno al lado del otro. **Todo el capítulo entra en pantalla, sin scroll vertical.**
 - **Zona reservada:** arriba, 56 px más el safe area para la barra de progreso; abajo, 48 px más el safe area para el indicador de capítulos.
-- Si el contenido no entra en un celular chico (por ejemplo, 360 × 640), se ajusta en este orden: (1) la imagen principal baja de 4:5 a 1:1; (2) la secundaria se oculta; (3) la bajada pasa a 18/26. Nunca se reduce el cuerpo por debajo de 16 px.
+- Si el contenido no entra en un celular chico (por ejemplo, 360 × 640), se ajusta en este orden y solo hasta que entre: (1) la imagen principal baja de 4:5 a 1:1; (2) la secundaria se oculta; (3) la bajada pasa a 18/26; (4) cada paso del ritmo vertical baja un escalón de la escala (24 → 12, 32 → 16, 16 → 8, 12 → 8); (5) la imagen principal 1:1 se achica hasta el alto que queda, pegada al borde de la columna maestra. Nunca se reduce el cuerpo por debajo de 16 px.
+- La mancha nunca pasa por debajo de texto en negro: queda dentro de la franja entre la bajada y la nota, y se achica si hace falta.
 
 ## Ritmo dentro del panel
 Rótulo → disparador 24 · disparador → título 32 · título → cifra 16 · cifra → bajada 24 · bajada → medios 32 · medios → nota 12.

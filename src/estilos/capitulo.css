@@ -1,1 +1,263 @@
-/* Capítulo: esqueleto fijo, cuadro invisible y ancho compartido (etapa 1). */
+/* Capítulo: panel, esqueleto fijo, columna maestra y mancha (04-composicion.md).
+   Todos los valores salen de tokens.css. */
+
+/* ---------- Panel ---------- */
+
+.capitulo {
+  /* Columna maestra: el título, la cifra, la bajada y la imagen principal comparten este ancho. */
+  --maestra: 1 / -1;
+
+  /* Ritmo vertical (04-composicion.md · Ritmo dentro del panel) */
+  --ritmo-disparador: var(--s-5);
+  --ritmo-titulo: var(--s-6);
+  --ritmo-cifra: var(--s-4);
+  --ritmo-bajada: var(--s-5);
+  --ritmo-medios: var(--s-6);
+  --ritmo-nota: var(--s-3);
+
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--c-fondo);
+}
+
+.capitulo[data-columna="3-izquierda"] {
+  --maestra: 1 / span 3;
+}
+
+.capitulo[data-columna="3-derecha"] {
+  --maestra: 2 / span 3;
+}
+
+/* Capa 0: la mancha, detrás de todo. */
+.capitulo__fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Capa de contenido: grilla de 4 columnas dentro de las zonas reservadas.
+   Filas en el orden fijo del esqueleto; la fila 6 es el aire entre la bajada y los medios,
+   que absorbe lo que sobra. */
+.capitulo__contenido {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--grilla-columnas), minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto auto minmax(var(--ritmo-medios), 1fr) auto auto;
+  column-gap: var(--grilla-medianil);
+  height: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-top: var(--zona-arriba);
+  padding-bottom: var(--zona-abajo);
+  padding-left: calc(var(--grilla-margen) + env(safe-area-inset-left));
+  padding-right: calc(var(--grilla-margen) + env(safe-area-inset-right));
+}
+
+.capitulo__contenido > * {
+  grid-column: var(--maestra);
+  min-width: 0;
+}
+
+/* ---------- [01] Rótulo ---------- */
+
+.rotulo {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-rotulo);
+  letter-spacing: var(--ls-rotulo);
+  line-height: 1;
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+.rotulo__icono {
+  flex: none;
+}
+
+/* ---------- [02] Disparador (en "descubierto" queda arriba como antetítulo) ---------- */
+
+.disparador {
+  grid-row: 2;
+  margin-top: var(--ritmo-disparador);
+  font-weight: var(--w-medium);
+  font-size: var(--t-cuerpo);
+  line-height: var(--lh-cuerpo);
+  text-wrap: balance;
+}
+
+/* ---------- [03] Título: cuadro invisible (las medidas las pone titulo-cuadro.ts) ---------- */
+
+.titulo {
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--titulo-separacion);
+  margin-top: var(--ritmo-titulo);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-synthesis: none;
+}
+
+.titulo__linea {
+  display: block;
+  white-space: nowrap;
+}
+
+.titulo__texto {
+  display: block;
+  width: max-content;
+}
+
+/* ---------- [04] Cifra ---------- */
+
+.cifra {
+  grid-row: 4;
+  margin-top: var(--ritmo-cifra);
+  color: var(--c-verde);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-black);
+  line-height: var(--lh-cifra);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+}
+
+.cifra__valor {
+  display: block;
+  width: max-content;
+  font-size: var(--t-cifra);
+}
+
+/* ---------- [05] Bajada ---------- */
+
+.bajada {
+  grid-row: 5;
+  margin-top: var(--ritmo-bajada);
+  font-weight: var(--w-medium);
+  font-size: var(--t-bajada);
+  line-height: var(--lh-bajada);
+}
+
+/* ---------- [06] Medios ---------- */
+
+.medios {
+  grid-row: 7;
+}
+
+.medio {
+  aspect-ratio: var(--medio-ratio);
+}
+
+.medio--principal {
+  width: var(--medio-lado, 100%);
+}
+
+/* Etapa 1: marco gris con el nombre del archivo, hasta tener las fotos. */
+.medio--placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c-negro) 12%, var(--c-blanco));
+}
+
+.medio--placeholder::after {
+  content: attr(data-archivo);
+  font-size: var(--t-nota);
+  line-height: var(--lh-nota);
+}
+
+/* ---------- [07] Nota ---------- */
+
+.nota {
+  grid-row: 8;
+  margin-top: var(--ritmo-nota);
+  font-size: var(--t-nota);
+  line-height: var(--lh-nota);
+}
+
+/* ---------- Reglas de ajuste (las activa capitulo.ts, en orden) ---------- */
+
+.capitulo[data-ajuste~="imagen-1-1"] .medio--principal {
+  aspect-ratio: var(--ratio-secundaria);
+}
+
+.capitulo[data-ajuste~="sin-secundaria"] .medio--secundaria {
+  display: none;
+}
+
+.capitulo[data-ajuste~="bajada-chica"] .bajada {
+  font-size: var(--t-bajada-ajuste);
+  line-height: var(--lh-bajada-ajuste);
+}
+
+/* Regla 4: un escalón menos en cada paso del ritmo. */
+.capitulo[data-ajuste~="ritmo-compacto"] {
+  --ritmo-disparador: var(--s-3);
+  --ritmo-titulo: var(--s-4);
+  --ritmo-cifra: var(--s-2);
+  --ritmo-bajada: var(--s-3);
+  --ritmo-medios: var(--s-4);
+  --ritmo-nota: var(--s-2);
+}
+
+/* ---------- La mancha ---------- */
+
+.mancha {
+  position: absolute;
+  overflow: visible;
+}
+
+.mancha__sombra {
+  fill: var(--c-sombra);
+}
+
+.mancha__color {
+  fill: var(--c-verde);
+}
+
+.mancha__punto {
+  fill: var(--c-blanco);
+}
+
+.mancha__punteado {
+  opacity: var(--punteado-opacidad);
+}
+
+.mancha__grano {
+  fill: var(--c-negro);
+  opacity: var(--granulado-opacidad);
+}
+
+/* ---------- Íconos (02-iconografia.md) ---------- */
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icono {
+  color: var(--c-negro);
+}
+
+.icono--48 {
+  width: var(--s-7);
+  height: var(--s-7);
+}
+
+.ic-mancha {
+  fill: var(--c-verde-claro);
+}
+
+/* Con color + currentColor, el anillo conserva su fill="none" del sprite. */
+.ic-puntos {
+  color: var(--c-verde);
+  fill: currentColor;
+}

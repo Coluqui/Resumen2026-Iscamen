@@ -1,0 +1,57 @@
+/* Modo debug (?debug=1). Solo se carga con ese parámetro. */
+
+.debug {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.debug__zona {
+  position: absolute;
+  inset-inline: 0;
+  background: color-mix(in srgb, var(--c-negro) 8%, transparent);
+}
+
+.debug__zona--arriba {
+  top: 0;
+  height: var(--zona-arriba);
+}
+
+.debug__zona--abajo {
+  bottom: 0;
+  height: var(--zona-abajo);
+}
+
+/* Misma grilla que .capitulo__contenido, a toda la altura. */
+.debug__grilla {
+  display: grid;
+  grid-template-columns: repeat(var(--grilla-columnas), minmax(0, 1fr));
+  column-gap: var(--grilla-medianil);
+  height: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-left: calc(var(--grilla-margen) + env(safe-area-inset-left));
+  padding-right: calc(var(--grilla-margen) + env(safe-area-inset-right));
+}
+
+.debug__columna {
+  grid-row: 1;
+  background: color-mix(in srgb, var(--c-verde-claro) 18%, transparent);
+}
+
+.debug__maestra {
+  grid-row: 1;
+  grid-column: var(--maestra);
+  outline: 1px dashed var(--c-verde);
+  outline-offset: -1px;
+}
+
+.debug__ajustes {
+  position: absolute;
+  top: var(--s-1);
+  inset-inline: var(--s-2);
+  font-size: var(--t-nota);
+  line-height: var(--lh-nota);
+  color: var(--c-negro);
+}
