@@ -1,12 +1,6 @@
-/* Base: tokens, fuentes y reset mínimo. Todos los valores salen de tokens.css. */
-
-/* Rubik (cuerpo) desde Google Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap");
-
-/* Bebas Pro (títulos y cifras) desde Adobe Fonts.
-   TODO: pegar la URL del kit y verificar en tokens.css (--f-titulo) el nombre CSS exacto.
-@import url("https://use.typekit.net/XXXXXXX.css");
-*/
+/* Base: tokens y reset mínimo. Todos los valores salen de tokens.css.
+   Las fuentes (Rubik y Bebas Pro) se cargan con <link> en index.html, no con @import,
+   para que no frenen el primer render ni el arranque del JS. */
 
 @import "../../design-system/tokens.css";
 

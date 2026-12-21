@@ -1,62 +1,197 @@
-// Validación mínima de contenido.json al arrancar. TypeScript no puede garantizar
-// la forma del JSON si alguien lo edita a mano, así que se revisa acá.
+// Validación de contenido.json al arrancar. TypeScript no puede garantizar
+// la forma del JSON si alguien lo edita a mano, así que se revisa acá, campo por campo.
 // En desarrollo corta con un error claro; en producción solo lo informa en la consola.
-import type { Columna, Contenido, Ratio, Variante } from "./tipos";
+import type { Columna, Contenido, Foco, Ratio, TipoCapitulo, Variante } from "./tipos";
 
 const COLUMNAS: readonly Columna[] = ["completa", "3-izquierda", "3-derecha"];
 const VARIANTES: readonly Variante[] = ["M0", "M1", "M2", "M3", "M4", "MV"];
 const RATIOS: readonly Ratio[] = ["4:5", "1:1", "3:4"];
+const FOCOS: readonly Foco[] = ["centro", "arriba", "abajo", "izquierda", "derecha", "auto"];
+const TIPOS: readonly TipoCapitulo[] = ["portada", "interactivo", "cierre"];
+
+/** Datos crudos del JSON: todavía no sabemos si cumplen los tipos. */
+type Crudo = Record<string, unknown> | undefined;
 
 const esTexto = (valor: unknown): valor is string => typeof valor === "string";
+const esNumero = (valor: unknown): valor is number => typeof valor === "number" && Number.isFinite(valor);
+const esBooleano = (valor: unknown): valor is boolean => typeof valor === "boolean";
+const esObjeto = (valor: unknown): valor is Record<string, unknown> =>
+  typeof valor === "object" && valor !== null && !Array.isArray(valor);
+const esUnoDe = <T extends string>(lista: readonly T[], valor: unknown): valor is T =>
+  esTexto(valor) && (lista as readonly string[]).includes(valor);
+
+function validarTextoPorDispositivo(valor: unknown, donde: string, errores: string[]): void {
+  if (!esObjeto(valor)) {
+    errores.push(`${donde}: falta (tiene que tener mobile y escritorio)`);
+    return;
+  }
+  if (!esTexto(valor.mobile)) errores.push(`${donde}.mobile: tiene que ser texto`);
+  if (!esTexto(valor.escritorio)) errores.push(`${donde}.escritorio: tiene que ser texto (puede estar vacío)`);
+}
+
+function validarOnboarding(valor: unknown, errores: string[]): void {
+  if (!esObjeto(valor)) {
+    errores.push("falta la clave onboarding");
+    return;
+  }
+  for (const clave of ["deslizar", "deslizarSub", "descubrir"] as const) {
+    validarTextoPorDispositivo(valor[clave], `onboarding.${clave}`, errores);
+  }
+  if (!esTexto(valor.lector)) errores.push("onboarding.lector: tiene que ser texto");
+  else if (!valor.lector.includes("{n}")) {
+    errores.push("onboarding.lector: tiene que incluir {n} (la cantidad de capítulos)");
+  }
+}
+
+function validarCifra(cifra: unknown, donde: string, errores: string[]): void {
+  if (!esObjeto(cifra)) {
+    errores.push(`${donde}.cifra: tiene que ser un objeto`);
+    return;
+  }
+  if (!esNumero(cifra.valor)) errores.push(`${donde}.cifra.valor: tiene que ser un número (sin comillas)`);
+  if (!esTexto(cifra.prefijo)) errores.push(`${donde}.cifra.prefijo: tiene que ser texto (puede estar vacío)`);
+  if (!esTexto(cifra.sufijo)) errores.push(`${donde}.cifra.sufijo: tiene que ser texto (puede estar vacío)`);
+  if (!esBooleano(cifra.aConfirmar)) errores.push(`${donde}.cifra.aConfirmar: tiene que ser true o false`);
+}
+
+function validarSlider(slider: unknown, donde: string, errores: string[]): void {
+  if (!esObjeto(slider)) {
+    errores.push(`${donde}.slider: tiene que ser un objeto`);
+    return;
+  }
+  const { min, max, paso, respuesta, aConfirmar } = slider;
+  for (const [clave, valor] of Object.entries({ min, max, paso, respuesta })) {
+    if (!esNumero(valor)) errores.push(`${donde}.slider.${clave}: tiene que ser un número (sin comillas)`);
+  }
+  if (!esBooleano(aConfirmar)) errores.push(`${donde}.slider.aConfirmar: tiene que ser true o false`);
+  if (!esNumero(min) || !esNumero(max) || !esNumero(paso) || !esNumero(respuesta)) return;
+
+  if (paso <= 0) errores.push(`${donde}.slider.paso: tiene que ser mayor que 0`);
+  if (min > max) errores.push(`${donde}.slider: min es mayor que max`);
+  if (respuesta < min || respuesta > max) errores.push(`${donde}.slider.respuesta: queda fuera de min y max`);
+  // Mientras el dato esté a confirmar se acepta el rango vacío (min = max) del borrador.
+  if (aConfirmar === false && min === max) errores.push(`${donde}.slider: min y max son iguales`);
+}
+
+function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: string[]): void {
+  const donde = `capitulos[${i}]${esTexto(capitulo?.id) ? ` (${capitulo.id})` : ""}`;
+  if (!esObjeto(capitulo)) {
+    errores.push(`${donde}: tiene que ser un objeto`);
+    return;
+  }
+
+  if (!esTexto(capitulo.id)) errores.push(`${donde}: falta id`);
+  else if (ids.has(capitulo.id)) errores.push(`${donde}: el id está repetido`);
+  else ids.add(capitulo.id);
+
+  if (capitulo.tipo !== undefined && !esUnoDe(TIPOS, capitulo.tipo)) {
+    errores.push(`${donde}: tipo "${String(capitulo.tipo)}" no es uno de ${TIPOS.join(", ")} (o se omite)`);
+  }
+  for (const clave of ["numero", "rotulo", "icono", "disparador", "nota"] as const) {
+    if (capitulo[clave] !== undefined && !esTexto(capitulo[clave])) {
+      errores.push(`${donde}.${clave}: tiene que ser texto`);
+    }
+  }
+  if (esTexto(capitulo.icono) && !capitulo.icono.startsWith("ic-")) {
+    errores.push(`${donde}.icono: "${capitulo.icono}" tiene que empezar con "ic-" (id del sprite)`);
+  }
+
+  if (!esTexto(capitulo.bajada)) errores.push(`${donde}: falta bajada`);
+  if (!esUnoDe(COLUMNAS, capitulo.columna)) {
+    errores.push(`${donde}: columna "${String(capitulo.columna)}" no es una de ${COLUMNAS.join(", ")}`);
+  }
+  if (!esUnoDe(VARIANTES, capitulo.variante)) {
+    errores.push(`${donde}: variante "${String(capitulo.variante)}" no es una de ${VARIANTES.join(", ")}`);
+  }
+
+  if (capitulo.titulo !== undefined) {
+    const titulo = capitulo.titulo as Crudo;
+    const lineas = titulo?.lineas;
+    const protagonista = titulo?.protagonista;
+    if (!Array.isArray(lineas) || lineas.length === 0 || !lineas.every(esTexto)) {
+      errores.push(`${donde}: titulo.lineas tiene que ser una lista de textos, no vacía`);
+    } else if (!Number.isInteger(protagonista) || (protagonista as number) < 0 || (protagonista as number) >= lineas.length) {
+      errores.push(`${donde}: titulo.protagonista no apunta a ninguna línea`);
+    }
+  }
+
+  if (capitulo.cifra !== undefined) validarCifra(capitulo.cifra, donde, errores);
+  if (capitulo.slider !== undefined) validarSlider(capitulo.slider, donde, errores);
+  if (capitulo.tipo === "interactivo" && capitulo.slider === undefined) {
+    errores.push(`${donde}: un capítulo interactivo necesita slider`);
+  }
+
+  if (capitulo.logos !== undefined) {
+    if (!Array.isArray(capitulo.logos) || capitulo.logos.length === 0 || !capitulo.logos.every(esTexto)) {
+      errores.push(`${donde}.logos: tiene que ser una lista de textos, no vacía`);
+    } else if (capitulo.tipo !== "cierre") {
+      errores.push(`${donde}.logos: el logo va solo en el cierre`);
+    }
+  }
+
+  if (capitulo.enlace !== undefined) {
+    const enlace = capitulo.enlace as Crudo;
+    if (!esTexto(enlace?.texto)) errores.push(`${donde}.enlace.texto: tiene que ser texto`);
+    if (!esTexto(enlace?.url) || !enlace.url.startsWith("https://")) {
+      errores.push(`${donde}.enlace.url: tiene que ser una dirección que empiece con https://`);
+    }
+  }
+  if (capitulo.compartir !== undefined && !esTexto((capitulo.compartir as Crudo)?.texto)) {
+    errores.push(`${donde}.compartir.texto: tiene que ser texto`);
+  }
+
+  if (!Array.isArray(capitulo.medios)) {
+    errores.push(`${donde}: medios tiene que ser una lista (puede estar vacía)`);
+    return;
+  }
+  capitulo.medios.forEach((medio: Crudo, j) => {
+    const dondeMedio = `${donde}.medios[${j}]`;
+    if (!esTexto(medio?.archivo)) errores.push(`${dondeMedio}: falta archivo`);
+    if (!esTexto(medio?.alt)) errores.push(`${dondeMedio}: falta alt`);
+    if (!esUnoDe(RATIOS, medio?.ratio)) {
+      errores.push(`${dondeMedio}: ratio "${String(medio?.ratio)}" no es uno de ${RATIOS.join(", ")}`);
+    }
+    if (medio?.foco !== undefined && !esUnoDe(FOCOS, medio.foco)) {
+      errores.push(`${dondeMedio}: foco "${String(medio.foco)}" no es uno de ${FOCOS.join(", ")} (o se omite)`);
+    }
+  });
+}
+
+/** Ids de los capítulos con alguna cifra o slider marcados con aConfirmar: true. */
+function idsAConfirmar(capitulos: readonly Crudo[]): string[] {
+  return capitulos
+    .filter((capitulo) => {
+      const cifra = capitulo?.cifra as Crudo;
+      const slider = capitulo?.slider as Crudo;
+      return cifra?.aConfirmar === true || slider?.aConfirmar === true;
+    })
+    .map((capitulo) => String(capitulo?.id));
+}
 
 export function validarContenido(datos: unknown): Contenido {
   const errores: string[] = [];
-  const contenido = datos as Contenido;
+  const raiz = datos as Crudo;
+  const meta = raiz?.meta as Crudo;
 
-  if (!esTexto(contenido?.meta?.titulo) || !esTexto(contenido?.meta?.descripcion)) {
-    errores.push("meta: faltan titulo o descripcion");
+  for (const clave of ["titulo", "descripcion", "imagenCompartir", "hashtag"] as const) {
+    if (!esTexto(meta?.[clave])) errores.push(`meta.${clave}: tiene que ser texto`);
   }
-  if (!contenido?.onboarding) errores.push("falta la clave onboarding");
-  if (!Array.isArray(contenido?.capitulos) || contenido.capitulos.length === 0) {
+  validarOnboarding(raiz?.onboarding, errores);
+
+  const capitulos = raiz?.capitulos;
+  if (!Array.isArray(capitulos) || capitulos.length === 0) {
     errores.push("capitulos: tiene que ser una lista con al menos un capítulo");
+  } else {
+    const ids = new Set<string>();
+    capitulos.forEach((capitulo: Crudo, i) => validarCapitulo(capitulo, i, ids, errores));
+
+    if (import.meta.env.DEV) {
+      const pendientes = idsAConfirmar(capitulos);
+      if (pendientes.length > 0) {
+        console.warn(`contenido.json: cifras a confirmar en ${pendientes.join(", ")}`);
+      }
+    }
   }
-
-  const ids = new Set<string>();
-  (contenido?.capitulos ?? []).forEach((capitulo, i) => {
-    const donde = `capitulos[${i}]${esTexto(capitulo?.id) ? ` (${capitulo.id})` : ""}`;
-
-    if (!esTexto(capitulo?.id)) errores.push(`${donde}: falta id`);
-    else if (ids.has(capitulo.id)) errores.push(`${donde}: el id está repetido`);
-    else ids.add(capitulo.id);
-
-    if (!esTexto(capitulo?.bajada)) errores.push(`${donde}: falta bajada`);
-    if (!COLUMNAS.includes(capitulo?.columna)) {
-      errores.push(`${donde}: columna "${capitulo?.columna}" no es una de ${COLUMNAS.join(", ")}`);
-    }
-    if (!VARIANTES.includes(capitulo?.variante)) {
-      errores.push(`${donde}: variante "${capitulo?.variante}" no es una de ${VARIANTES.join(", ")}`);
-    }
-
-    if (capitulo?.titulo) {
-      const { lineas, protagonista } = capitulo.titulo;
-      if (!Array.isArray(lineas) || lineas.length === 0) errores.push(`${donde}: titulo.lineas está vacío`);
-      else if (!Number.isInteger(protagonista) || protagonista < 0 || protagonista >= lineas.length) {
-        errores.push(`${donde}: titulo.protagonista no apunta a ninguna línea`);
-      }
-    }
-
-    if (!Array.isArray(capitulo?.medios)) {
-      errores.push(`${donde}: medios tiene que ser una lista (puede estar vacía)`);
-      return;
-    }
-    capitulo.medios.forEach((medio, j) => {
-      if (!esTexto(medio?.archivo)) errores.push(`${donde}.medios[${j}]: falta archivo`);
-      if (!esTexto(medio?.alt)) errores.push(`${donde}.medios[${j}]: falta alt`);
-      if (!RATIOS.includes(medio?.ratio)) {
-        errores.push(`${donde}.medios[${j}]: ratio "${medio?.ratio}" no es uno de ${RATIOS.join(", ")}`);
-      }
-    });
-  });
 
   if (errores.length > 0) {
     const mensaje = `contenido.json tiene errores:\n- ${errores.join("\n- ")}`;
@@ -64,5 +199,5 @@ export function validarContenido(datos: unknown): Contenido {
     console.error(mensaje);
   }
 
-  return contenido;
+  return datos as Contenido;
 }
