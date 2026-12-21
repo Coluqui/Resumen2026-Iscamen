@@ -13,11 +13,11 @@ import { Observer } from "gsap/Observer";
 import { SplitText } from "gsap/SplitText";
 
 import datos from "../contenido/contenido.json";
-import type { Contenido } from "./tipos";
+import { validarContenido } from "./validar-contenido";
 
 gsap.registerPlugin(Draggable, InertiaPlugin, Observer, MorphSVGPlugin, SplitText, CustomEase, Flip);
 
-export const contenido = datos as Contenido;
+export const contenido = validarContenido(datos);
 
 /**
  * Crea los CustomEase de 05-motion.md leyendo las curvas de tokens.css,
