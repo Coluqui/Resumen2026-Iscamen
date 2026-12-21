@@ -13,3 +13,6 @@ Thumbs.db
 *.tiff
 *.mov
 *.heic
+
+# Documentos fuente de los datos (informes, planillas, capturas): quedan solo en la PC.
+docs/fuentes/
