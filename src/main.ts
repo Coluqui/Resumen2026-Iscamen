@@ -10,11 +10,9 @@ import "./estilos/especiales.css";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { Draggable } from "gsap/Draggable";
-import { Flip } from "gsap/Flip";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { Observer } from "gsap/Observer";
-import { SplitText } from "gsap/SplitText";
 
 import datos from "../contenido/contenido.json";
 import { ajustarCapitulo, renderizarCapitulo } from "./capitulo";
@@ -36,7 +34,7 @@ import { mostrarToque } from "./toque";
 import { actualizarVideos } from "./video";
 import { validarContenido } from "./validar-contenido";
 
-gsap.registerPlugin(Draggable, InertiaPlugin, Observer, MorphSVGPlugin, SplitText, CustomEase, Flip);
+gsap.registerPlugin(Draggable, InertiaPlugin, Observer, MorphSVGPlugin, CustomEase);
 
 export const contenido = validarContenido(datos);
 

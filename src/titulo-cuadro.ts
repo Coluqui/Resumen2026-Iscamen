@@ -138,11 +138,14 @@ export function ajustarCifra(cifra: HTMLElement, ancho: number): void {
  * Pide al navegador las caras que usan estos elementos y espera a que estén. Sin esto,
  * `document.fonts.ready` puede resolverse antes de que el layout llegue a pedirlas.
  */
+/** Con mala señal no se deja la pantalla en blanco: se arranca y, al llegar, main.ts vuelve a medir. */
+const ESPERA_FUENTES_MS = 2500;
+
 export async function cargarFuentes(elementos: Iterable<HTMLElement>): Promise<void> {
   const pedidos = [...elementos].map((elemento) => {
     const estilo = getComputedStyle(elemento);
     return document.fonts.load(`${estilo.fontStyle} ${estilo.fontWeight} 1em ${estilo.fontFamily}`, elemento.textContent ?? "");
   });
-  await Promise.allSettled(pedidos);
-  await document.fonts.ready;
+  const listas = Promise.allSettled(pedidos).then(() => document.fonts.ready);
+  await Promise.race([listas, new Promise((seguir) => setTimeout(seguir, ESPERA_FUENTES_MS))]);
 }
