@@ -76,7 +76,7 @@ No entraron en la bajada las 47 trampas previstas. La red de carpocapsa y grafol
 | Lista | 267 grafolita en carozo · 195 carpocapsa en nogales · 126 carpocapsa en pepita · 54 sitios de grados día · +9.800 registros analizados · 2 ciclos de alerta |
 | Nota | Carozo y pepita: frutales. Fuente: ISCAMEN · 2026 |
 
-Pedido por Franco el 22/12/2026. No hay fotos de este tema en la carpeta de originales.
+Pedido por Franco el 22/12/2026. Va sin fotos, por decisión de Franco.
 
 ## 06 · Agroecología (M1, 3 columnas a la derecha)
 | Campo | Texto |
@@ -140,7 +140,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Bajada | En nuestro ciclo de capacitación online. |
 | Nota | Fuente: ISCAMEN · 2026 |
 
-Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. No hay fotos de este tema en la carpeta de originales.
+Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. Va sin fotos, por decisión de Franco.
 
 ## 11 · Agroquímicos (M3, 3 columnas a la izquierda)
 | Campo | Texto |
