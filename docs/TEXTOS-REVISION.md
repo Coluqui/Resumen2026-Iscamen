@@ -133,7 +133,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 ## 10 · Huerto urbano (M0, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 10 · HUERTO URBANO (`ic-huerto`, provisorio) |
+| Rótulo | 10 · HUERTO URBANO (`ic-huerto`) |
 | Disparador | ¿A cuántas personas capacitamos en huerto urbano? |
 | Título | **CAPACITADOS** / EN HUERTO |
 | Cifra | 637 |
@@ -179,7 +179,7 @@ Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. Va 
 ## 14 · Visitas a Bioplanta (M0 con lista de datos, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 14 · VISITAS A BIOPLANTA (`ic-capacitacion`, provisorio) |
+| Rótulo | 14 · VISITAS A BIOPLANTA (`ic-capacitacion`) |
 | Disparador | ¿Cuántos estudiantes visitaron la Bioplanta y los laboratorios? |
 | Título | **ESTUDIANTES** / DE VISITA |
 | Cifra | 954 |
@@ -232,7 +232,7 @@ Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. Va 
 6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
 
 ## Para decidir
-- **Íconos:** `ic-plaga` (Agroecología), `ic-refugio`, `ic-barrera`, `ic-capacitacion` (Biocontenedores) y `ic-persona-tecnica` (capacitación) son provisorios. El set no tiene un ícono de insecto benéfico ni de educación ambiental.
+- ~~**Íconos y formas de la mancha.**~~ Franco confirmó el 22/12/2026 que los actuales son los definitivos.
 - **Largo de la bajada:** las bajadas se acortaron para entrar en 2 líneas, tomando como referencia unos 24 caracteres por línea en 3 columnas y 32 en columna completa. Es una estimación: se confirma en la Etapa 1 con la tipografía real.
 - **Propuesta para el sistema:** marcar conectores en el título ("DE", "EN", "Y"), que 01-fundamentos.md trata aparte (28 px, verde claro, filete) y hoy quedan dentro de una línea que se escala.
 - **Capítulo 09:** el título "CAPACITADOS" usa masculino genérico. La opción neutra que propuso la revisión es "PERSONAS / EN MAQUINARIA".

@@ -27,4 +27,4 @@ Los dos íconos de gesto son para el onboarding: van en 48 px, con la estela o e
 - Las capas quedan separadas para animarlas en el descubrimiento: el contorno se dibuja con `stroke-dashoffset` en 300 ms, la mancha aparece con un pop (de 0.92 a 1) en 200 ms y los puntos entran con stagger de 60 ms.
 - Los íconos decorativos llevan `aria-hidden="true"`.
 
-Los íconos finales los dibuja Franco en Illustrator. Hasta entonces, Code usa marcadores simples con la misma grilla.
+Los íconos de `src/iconos/sprite.svg` son los definitivos (aprobados por Franco Colucci el 22/12/2026). Si se suma uno, va con esta misma grilla.

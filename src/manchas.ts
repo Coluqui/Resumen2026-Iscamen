@@ -24,8 +24,7 @@ const ANCHO = 0.85;
 const INICIO = 0.45;
 
 // Una forma por capítulo, de 4 a 6 en total (01-fundamentos). La primera es la de Lobesia,
-// aprobada en la etapa 1. PROVISORIO: las otras cinco son marcadores hasta tener las
-// formas finales de Franco (etapa 5).
+// aprobada en la etapa 1. Franco confirmó las seis como definitivas.
 const FORMAS = [
   "M214 18C296 12 374 58 388 140c14 80-26 112-18 170 8 58-58 92-132 84-70-8-92-40-148-34-56 6-86-44-78-104 8-58 48-72 44-132-4-62 66-100 158-106z",
   "M389 206C388 250 345 314 303 339C262 364 175 371 137 355C100 339 94 281 77 244C60 206 22 164 35 129C49 94 113 44 158 34C204 25 270 42 308 70C347 99 390 161 389 206z",
@@ -37,7 +36,7 @@ const FORMAS = [
 
 /**
  * Forma de la mancha de un capítulo velado: chica y orgánica, igual para todos (nunca un
- * círculo solo). Al descubrir se transforma en la del capítulo. PROVISORIO, como las de arriba.
+ * círculo solo). Al descubrir se transforma en la del capítulo.
  */
 export const FORMA_VELADA = "M212 30C286 26 316 92 348 150C382 212 376 300 306 340C244 376 184 338 122 326C58 312 20 252 38 184C52 128 100 118 126 86C152 54 160 33 212 30z";
 /** Ancho de la mancha velada, como fracción del ancho base. */

@@ -2,7 +2,6 @@
   <!-- Íconos del Resumen como <symbol id="ic-..."> (ver design-system/02-iconografia.md).
        Grilla de 48, área viva de 40, trazo de 2,5. Los colores salen de capitulo.css. -->
 
-  <!-- PROVISORIO: marcador de la polilla hasta tener el ícono final de Franco. -->
   <symbol id="ic-polilla" viewBox="0 0 48 48">
     <g class="ic-mancha">
       <ellipse cx="27" cy="25" rx="16" ry="12" />
@@ -20,7 +19,6 @@
     </g>
   </symbol>
 
-  <!-- PROVISORIOS: marcadores simples hasta tener los íconos finales de Franco. -->
   <symbol id="ic-mosca" viewBox="0 0 48 48">
     <g class="ic-mancha"><ellipse cx="27" cy="28" rx="13" ry="13" /></g>
     <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -162,7 +160,7 @@
     </g>
   </symbol>
 
-  <!-- PROVISORIO: gesto deslizar (dedo). La estela va aparte, en onboarding.ts, para animarla.
+  <!-- Gesto deslizar (dedo). La estela va aparte, en onboarding.ts, para animarla.
        El relleno blanco lo hace legible sobre cualquier foto. -->
   <symbol id="ic-gesto-deslizar" viewBox="0 0 48 48">
     <g class="ic-mancha">
