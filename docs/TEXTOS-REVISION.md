@@ -212,3 +212,9 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 - **Propuesta para el sistema:** marcar conectores en el título ("DE", "EN", "Y"), que 01-fundamentos.md trata aparte (28 px, verde claro, filete) y hoy quedan dentro de una línea que se escala.
 - **Capítulo 08:** el título "CAPACITADOS" usa masculino genérico. La opción neutra que propuso la revisión es "PERSONAS / EN MAQUINARIA".
 - **Propuesta para el sistema:** sumar a cada capítulo un campo `apoyo` (una lista de 1 a 3 cifras chicas con su etiqueta). Así entrarían los datos que hoy quedan afuera (588 trampas, 54 sitios, 637 en huerto, etc.) sin alargar la bajada. La lista `datos` de Barreras sanitarias (pedida el 22/12/2026) ya resuelve el caso sin fotos; falta decidir si se usa también en capítulos con fotos.
+
+### Propuestas de la auditoría (etapa 7, sin aplicar)
+- **Propuesta para el sistema:** celular acostado. En 844 × 390 el contenido no entra. Un aviso breve para girar el teléfono lo resuelve sin rediseñar cada capítulo.
+- **Propuesta para el sistema:** portada en pantallas bajas. En 360 × 640 el título ocupa casi todo y la foto queda en unos 100 px. Con "2026" más bajo, la foto podría duplicar su tamaño.
+- **Propuesta para el sistema:** servir Rubik desde el propio sitio en lugar de Google Fonts. Una conexión externa menos.
+- **Texto:** en Cannabis, la pregunta "¿Qué inauguramos este año?", la bajada "Lo inauguramos en 2026." y la nota "Hito 2026" dicen lo mismo. Falta la función del laboratorio.
