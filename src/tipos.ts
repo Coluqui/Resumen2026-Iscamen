@@ -16,10 +16,10 @@ export interface Meta {
 }
 
 export interface Onboarding {
-  deslizar: TextoPorDispositivo;
-  deslizarSub: TextoPorDispositivo;
+  avanzar: TextoPorDispositivo;
+  avanzarSub: TextoPorDispositivo;
   /** Versión corta para quienes ya vinieron. */
-  deslizarCorto: TextoPorDispositivo;
+  avanzarCorto: TextoPorDispositivo;
   descubrir: TextoPorDispositivo;
   /** Texto para lectores de pantalla. {n} se reemplaza por la cantidad de capítulos. */
   lector: string;

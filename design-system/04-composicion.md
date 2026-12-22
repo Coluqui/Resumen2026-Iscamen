@@ -35,7 +35,7 @@ Solo **4:5** (principal), **1:1** (secundaria) y **3:4** (galería). Nada horizo
 | **M1** | 1 imagen | Imagen 4:5 en la columna maestra |
 | **M2** | 2 imágenes | Principal 4:5 en la columna maestra, más una secundaria 1:1 de 2 columnas, superpuesta 48 px del lado opuesto (con más profundidad en el parallax) |
 | **M3** | 3 imágenes | Principal 4:5, más dos secundarias de 2 columnas superpuestas del lado opuesto, una arriba y otra abajo: juntas completan el alto de la principal. La de abajo se corre 48 px hacia el costado. No van debajo porque el capítulo no tiene scroll |
-| **M4** | Secuencia de 2 a 6 | Collage apilado de tarjetas 3:4 de 3 columnas, levemente rotadas (±3°) y desplazadas. Al descubrir aparece la primera; cada tap en la mitad derecha suma la siguiente encima. Después de la última, el tap avanza de capítulo. Un contador chico indica la posición ("2/5") |
+| **M4** | Secuencia de 2 a 6 | Collage apilado de tarjetas 3:4 de 3 columnas, levemente rotadas (±3°) y desplazadas. Al descubrir aparece la primera; cada tap suma la siguiente encima. Después de la última, el tap avanza de capítulo. Un contador chico indica la posición ("2/5") |
 | **MV** | Video | Igual que M1, pero con video 4:5 en loop, silenciado y con poster |
 
 Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre dentro de la columna maestra.

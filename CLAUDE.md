@@ -76,7 +76,8 @@ Las 12 skills ya vienen instaladas en `.claude/skills/` (versiones fijadas en `s
 - [ ] Contenido desde `contenido.json`, y cada cifra coincide con `docs/DATOS-2026.md`
 - [ ] Estructura de capítulo y ancho compartido respetados
 - [ ] Todo entra en 360 × 640, sin scroll vertical
-- [ ] El tap descubre y navega; el swipe sigue al dedo con parallax; teclado y Atrás funcionan
+- [ ] El tap descubre y avanza desde cualquier lugar; el swipe solo vuelve, sigue al dedo y tiene parallax; teclado y Atrás funcionan
+- [ ] El motion se probó en la versión compilada (`npm run build`), no solo en desarrollo
 - [ ] Onboarding: la asomada corre como máximo 2 veces, se va al primer gesto, versión corta en visitas siguientes y sin animación con movimiento reducido
 - [ ] `review-animations` sin hallazgos graves; `prefers-reduced-motion` probado
 - [ ] Imágenes en `<picture>` dentro del presupuesto de peso; carga inicial de 1 MB o menos

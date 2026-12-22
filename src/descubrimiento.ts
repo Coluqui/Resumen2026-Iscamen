@@ -1,7 +1,7 @@
 // Descubrimiento (05-motion.md §1 a §3): qué capítulos están velados, qué hace el tap y la
 // coreografía en curso. El primer tap descubre, el que cae durante la coreografía la
 // completa y los siguientes navegan. Lo descubierto queda descubierto. En M4, después de
-// descubrir, los taps en la mitad derecha suman fotos antes de navegar. "Adiviná" no se
+// descubrir, los taps suman fotos antes de navegar. "Adiviná" no se
 // descubre con un tap: se responde con el slider (adivina.ts).
 import { type Adivina, animarDiferencia, iniciarAdivina } from "./adivina";
 import { estaVelado, quitarVelo, sinPregunta } from "./capitulo";
@@ -22,15 +22,10 @@ export interface OpcionesDescubrimiento {
   alSumarFoto(foto: { numero: number; total: number; alt: string }): void;
 }
 
-interface Punto {
-  x: number;
-  y: number;
-}
-
 export interface Descubrimiento {
   velado(indice: number): boolean;
-  /** Devuelve true si el tap se usó acá, y entonces no navega. Sin punto, es el teclado. */
-  tocar(indice: number, punto?: Punto): boolean;
+  /** Devuelve true si el tap se usó acá, y entonces no navega. */
+  tocar(indice: number): boolean;
   /** Termina ya las coreografías en curso (antes de volver a medir). */
   completar(): void;
 }
@@ -109,7 +104,7 @@ export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubr
     return true;
   }
 
-  function tocar(indice: number, punto?: Punto): boolean {
+  function tocar(indice: number): boolean {
     if (velado(indice)) {
       // Adiviná: el primer tap muestra qué hay que mover; el siguiente navega (nunca obliga).
       const juego = juegos.get(indice);
@@ -121,12 +116,7 @@ export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubr
       completar();
       return true;
     }
-    if (paneles[indice].dataset.estado === "secuencia") {
-      // El contador también suma, esté del lado que esté.
-      const enContador = punto && document.elementFromPoint(punto.x, punto.y)?.closest(".secuencia");
-      if (!punto || enContador || punto.x >= window.innerWidth / 2) return sumarFoto(indice);
-    }
-    return false;
+    return paneles[indice].dataset.estado === "secuencia" && sumarFoto(indice);
   }
 
   return { velado, tocar, completar };

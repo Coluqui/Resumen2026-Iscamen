@@ -8,11 +8,11 @@
     "hashtag": "#ISCAMEN2026"
   },
   "onboarding": {
-    "deslizar": { "mobile": "DESLIZÁ PARA EMPEZAR", "escritorio": "USÁ LAS FLECHAS O DESLIZÁ" },
-    "deslizarSub": { "mobile": "y tocá para ir descubriendo", "escritorio": "y hacé clic para ir descubriendo" },
-    "deslizarCorto": { "mobile": "DESLIZÁ", "escritorio": "USÁ LAS FLECHAS O DESLIZÁ" },
-    "descubrir": { "mobile": "TOCÁ PARA DESCUBRIR", "escritorio": "HACÉ CLIC PARA DESCUBRIR" },
-    "lector": "Resumen en {n} capítulos. Deslizá o usá las flechas para avanzar."
+    "avanzar": { "mobile": "TOCÁ PARA EMPEZAR", "escritorio": "HACÉ CLIC PARA EMPEZAR" },
+    "avanzarSub": { "mobile": "y deslizá para volver", "escritorio": "o usá las flechas" },
+    "avanzarCorto": { "mobile": "TOCÁ PARA AVANZAR", "escritorio": "HACÉ CLIC PARA AVANZAR" },
+    "descubrir": { "mobile": "TOCÁ LA PANTALLA", "escritorio": "HACÉ CLIC EN LA PANTALLA" },
+    "lector": "Resumen en {n} capítulos. Tocá para descubrir y avanzar, y deslizá para volver. También podés usar las flechas."
   },
   "navegacion": {
     "anterior": "Capítulo anterior",

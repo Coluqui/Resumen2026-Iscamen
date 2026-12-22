@@ -1,13 +1,14 @@
-// Onboarding integrado (design-system/07-onboarding.md): la portada se asoma sola al
-// capítulo 1 con el parallax real, un dedo muestra el gesto y un rótulo lo nombra. Al
-// primer gesto todo se va y el control es del usuario. En el capítulo 1 se enseña el tap con un
-// velo transparente: solo la pregunta queda a pleno y un dedo toca la mancha.
+// Onboarding integrado (design-system/07-onboarding.md): un dedo toca la portada, que se asoma
+// al capítulo 1 con el parallax real, y un rótulo nombra el gesto. Al avanzar todo se va. En el
+// capítulo 1 se enseña a descubrir con un velo transparente: solo la pregunta queda a pleno y
+// un dedo toca el centro de la pantalla.
 // En desarrollo sale siempre. ?onboarding=1 fuerza la primera visita y ?onboarding=0, las siguientes.
 import { gsap } from "gsap";
 
 import type { Indicador } from "./indicador";
 import type { Navegacion } from "./navegacion";
 import type { Onboarding as Textos, TextoPorDispositivo } from "./tipos";
+import { leerDuracion, leerToken } from "./tokens";
 import { crearCirculo } from "./toque";
 
 export interface OpcionesOnboarding {
@@ -26,7 +27,7 @@ export interface Onboarding {
   /** La navegación se decidió por otro capítulo. */
   alCambiar(): void;
   /** Terminó una transición. */
-  alLlegar(indice: number, porSwipe: boolean): void;
+  alLlegar(indice: number): void;
   /** Se descubrió un capítulo: ya aprendió a tocar. */
   alDescubrir(): void;
 }
@@ -34,6 +35,8 @@ export interface Onboarding {
 /** Guion de 07-onboarding.md, en segundos desde que la portada está lista. */
 const GUION = {
   asomada: 1.4,
+  /** El dedo entra durante este tiempo y recién ahí toca. */
+  dedo: 0.3,
   indicacion: 1.6,
   /** Sin interacción durante este tiempo después de la primera asomada, se repite una vez. */
   espera: 4,
@@ -48,19 +51,16 @@ const GUION = {
   flechaCada: 3,
 };
 
-/** Avanza al 14 % (600 ms) y vuelve pasándose un 4 % (500 ms entre la vuelta y el acomodo). */
+/** La portada responde al toque del dedo: avanza al 14 % (600 ms) y vuelve pasándose un 4 % (500 ms entre la vuelta y el acomodo). */
 const ASOMADA = { avance: 0.14, sobrepaso: 0.04, ida: 0.6, vuelta: 0.32, acomodo: 0.18 };
 const DURACION_ASOMADA = ASOMADA.ida + ASOMADA.vuelta + ASOMADA.acomodo;
 
-const PUNTOS_ESTELA = 5;
 const CLAVE = "isca-onboarding";
 const TECLAS = new Set(["ArrowLeft", "ArrowRight", "Home", "End", "Enter", " "]);
 
 const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 const escritorio = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-const leerToken = (nombre: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
-const leerDuracion = (nombre: string) => leerToken(nombre) / 1000;
 
 const segunDispositivo = (texto: TextoPorDispositivo) => (escritorio.matches ? texto.escritorio : texto.mobile);
 
@@ -140,32 +140,25 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
   let gesto: HTMLElement | null = null;
   let tlGesto: gsap.core.Timeline | null = null;
 
-  /** El dedo recorre lo mismo que el panel (1:1) y con la misma curva: lo está arrastrando. */
-  function moverDedo(): void {
-    const recorrido = window.innerWidth * ASOMADA.avance;
+  /** El dedo toca y la portada responde: se asoma al capítulo siguiente. */
+  function asomar(): void {
     if (!gesto) {
-      const puntos = Array.from({ length: PUNTOS_ESTELA }, () => caja("gesto__punto"));
-      gesto = caja("gesto", ...puntos, caja("gesto__dedo", crearIcono("ic-gesto-deslizar", "48")));
+      gesto = caja("gesto", caja("gesto__dedo", crearIcono("ic-gesto-deslizar", "96")));
+      crearCirculo(gesto, 0, 0);
       gesto.setAttribute("aria-hidden", "true");
       escena.append(gesto);
     }
     const dedo = gesto.querySelector(".gesto__dedo");
-    // De izquierda a derecha en pantalla; el dedo los va dejando de derecha a izquierda.
-    const puntos = [...gesto.querySelectorAll(".gesto__punto")];
-    gsap.set(puntos, { x: (i) => ((i + 1) * recorrido) / PUNTOS_ESTELA, opacity: 0 });
-
+    const toque = gesto.querySelector(".toque");
     const micro = leerDuracion("--d-micro");
     tlGesto = gsap
       .timeline({ defaults: { ease: "iscaOut" } })
-      .fromTo(dedo, { x: recorrido }, { x: 0, duration: ASOMADA.ida, ease: "iscaInOut" }, 0)
-      .fromTo(dedo, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: micro }, 0)
-      .to(puntos, { opacity: 1, duration: micro, stagger: { each: ASOMADA.ida / 2 / PUNTOS_ESTELA, from: "end" } }, ASOMADA.ida / 4)
-      .to([dedo, ...puntos], { opacity: 0, duration: micro }, ASOMADA.ida + ASOMADA.vuelta);
-  }
-
-  function asomar(): void {
-    navegacion.asomar(ASOMADA);
-    moverDedo();
+      .fromTo(dedo, { opacity: 0, y: leerToken("--s-5") }, { opacity: 1, y: 0, duration: GUION.dedo }, 0)
+      .to(dedo, { scale: 0.92, duration: micro }, GUION.dedo)
+      .call(() => navegacion.asomar(ASOMADA), undefined, GUION.dedo + micro)
+      .fromTo(toque, { scale: 0.6, opacity: 0.8 }, { scale: 1.4, opacity: 0, duration: GUION.latido, immediateRender: false }, GUION.dedo + micro)
+      .to(dedo, { scale: 1, duration: micro }, GUION.dedo + micro)
+      .to(dedo, { opacity: 0, duration: micro }, GUION.dedo + micro + DURACION_ASOMADA);
   }
 
   function entradaPortada(): void {
@@ -199,10 +192,12 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
       return;
     }
 
-    const texto = segunDispositivo(conocido ? textos.deslizarCorto : textos.deslizar);
+    const texto = segunDispositivo(conocido ? textos.avanzarCorto : textos.avanzar);
     // Fuera de la portada solo hay lugar para una línea sin tapar contenido.
     const clase = enPortada ? "" : "indicacion--chica";
-    const textoSub = enPortada && !conocido ? segunDispositivo(textos.deslizarSub) : "";
+    const textoSub = enPortada && !conocido ? segunDispositivo(textos.avanzarSub) : "";
+
+    if (enPortada) textoInicial = { texto, sub: textoSub, clase };
 
     // Movimiento reducido: solo el texto fijo, con la flecha quieta.
     if (reducido.matches) {
@@ -217,7 +212,7 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
       return;
     }
 
-    const finPrimera = GUION.asomada + DURACION_ASOMADA;
+    const finPrimera = GUION.asomada + GUION.dedo + DURACION_ASOMADA;
     const segunda = finPrimera + GUION.espera;
     if (enPortada) {
       guion.call(asomar, undefined, GUION.asomada);
@@ -235,14 +230,18 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
   const corte = new AbortController();
   let interactuo = false;
 
-  /** La asomada la corta la propia navegación: el arrastre la toma desde donde está. */
+  /** El texto espera a que avance: si deslizó hacia adelante, sigue diciendo qué hacer. */
+  let textoInicial: { texto: string; sub: string; clase: string } | null = null;
+
+  /** La asomada la corta la propia navegación, que la toma desde donde está. */
   function interactuar(): void {
     if (interactuo) return;
     interactuo = true;
     corte.abort();
     guion.kill();
     tlGesto?.kill();
-    ocultar();
+    if (textoInicial) gsap.delayedCall(GUION.tocar, () => textoInicial && mostrar(textoInicial.texto, textoInicial.sub, textoInicial.clase));
+    else ocultar();
     if (gesto) {
       const saliente = gesto;
       gsap.to(saliente, { opacity: 0, duration: leerDuracion("--d-salida"), ease: "iscaOut", onComplete: () => saliente.remove() });
@@ -257,7 +256,7 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
 
   // ---------- Paso 3: enseñar a tocar ----------
 
-  let sabeDeslizar = conocido;
+  let sabeAvanzar = conocido;
   // Con movimiento reducido los capítulos ya llegan descubiertos: no hay nada que enseñar.
   let sabeTocar = conocido || reducido.matches;
   let ensenando = false;
@@ -292,9 +291,9 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
     velo.setAttribute("aria-hidden", "true");
     escena.append(velo);
 
-    // La yema cae en el centro de la mancha.
-    const m = mancha.getBoundingClientRect();
-    const [x, y] = [m.left + m.width / 2, m.top + m.height / 2];
+    // La yema cae en el centro del ancho, debajo de la pregunta y no sobre la mancha: se puede
+    // tocar en cualquier lugar.
+    const [x, y] = [window.innerWidth / 2, Math.max(bottom + leerToken("--s-8"), window.innerHeight / 2)];
     gsap.set(dedo, { left: x, top: y });
     const toque = crearCirculo(velo, x, y);
     dedo.before(toque);
@@ -313,11 +312,15 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
         .fromTo(toque, { scale: 0.6, opacity: 0.8 }, { scale: 1.4, opacity: 0, duration: GUION.latido, immediateRender: false }, t + micro);
     }
 
-    // Se va con el primer contacto (tap o arrastre) y si cambia la pantalla: el recorte quedaría corrido.
+    // Se va con el primer contacto (tap o arrastre). Si no descubrió, queda la indicación chica. También se va si cambia la pantalla: el recorte quedaría corrido.
     corteVelo = new AbortController();
     const escucha = { capture: true, passive: true, signal: corteVelo.signal };
-    window.addEventListener("pointerdown", quitarVelo, escucha);
-    window.addEventListener("wheel", quitarVelo, escucha);
+    const alContacto = () => {
+      quitarVelo();
+      gsap.delayedCall(GUION.tocar, () => ensenando && mostrar(texto, "", "indicacion--tocar indicacion--chica"));
+    };
+    window.addEventListener("pointerdown", alContacto, escucha);
+    window.addEventListener("wheel", alContacto, escucha);
     window.addEventListener("resize", quitarVelo, escucha);
   }
 
@@ -344,18 +347,19 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
   return {
     alCambiar() {
       interactuar(); // cubre también Atrás y los botones
+      textoInicial = null;
+      ocultar();
       esperaTocar?.kill();
       quitarVelo();
       if (ensenando) {
         ensenando = false;
-        ocultar();
       }
     },
-    alLlegar(indice, porSwipe) {
+    alLlegar(indice) {
       // Pasar de capítulo no alcanza: recién se da por visto cuando también sabe tocar.
       if (sabeTocar) recordarVisita();
-      if (porSwipe && !sabeDeslizar) {
-        sabeDeslizar = true;
+      if (indice > 0 && !sabeAvanzar) {
+        sabeAvanzar = true;
         if (!reducido.matches) indicador.festejar();
       }
       if (!sabeTocar && (indice === 1 || indice === 2) && !ensenadoEn.has(indice)) {

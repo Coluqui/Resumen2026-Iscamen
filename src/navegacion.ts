@@ -3,9 +3,10 @@
 // Una timeline maestra, pausada, cuya posición ES el recorrido: el tiempo t equivale a
 // estar en el capítulo t (con un margen de sobrerrecorrido a cada lado para la resistencia
 // de los bordes). Todo lo que se mueve sale de ahí:
-//   · el swipe la controla con Draggable sobre un proxy (1 px de dedo = 1 px de panel) y,
-//     al soltar, Inertia completa con snap a un capítulo;
-//   · el tap, el teclado, la rueda y el botón Atrás animan la misma timeline;
+//   · el tap, en cualquier lugar de la pantalla, la anima hasta el capítulo siguiente;
+//   · el swipe solo vuelve: la controla con Draggable sobre un proxy (1 px de dedo = 1 px de
+//     panel) y, al soltar, Inertia completa con snap. Hacia adelante resiste y regresa;
+//   · el teclado y el botón Atrás animan la misma timeline, y la rueda solo vuelve;
 // así arrastrar y tocar producen exactamente el mismo movimiento.
 //
 // La timeline contiene la capa de la mancha (0,5×), el morph de su forma y su viaje de un
@@ -19,6 +20,7 @@ import type { AnclasCapitulo } from "./capitulo";
 import type { Indicador } from "./indicador";
 import { type AnclaMancha, FORMA_VELADA, type Mancha } from "./manchas";
 import { aplicarParallax, type Factores, leerFactores } from "./parallax";
+import { leerDuracion, leerToken } from "./tokens";
 
 export interface OpcionesNavegacion {
   /** Recibe los gestos (trigger del Draggable). */
@@ -37,7 +39,7 @@ export interface OpcionesNavegacion {
   /** Se llama cuando la navegación se decide por un capítulo nuevo. */
   alCambiar?: (indice: number) => void;
   /** Se llama cuando la transición termina en un capítulo nuevo. */
-  alLlegar?: (indice: number, porSwipe: boolean) => void;
+  alLlegar?: (indice: number) => void;
   /**
    * Se llama en cada tap (y con Enter o espacio, sin punto) antes de navegar. Si devuelve
    * true, el tap ya se usó para descubrir y no navega.
@@ -75,6 +77,8 @@ export interface Navegacion {
 const SOBRERRECORRIDO = 0.5;
 /** Resistencia del arrastre fuera de los extremos (0 = libre, 1 = no se mueve). */
 const RESISTENCIA_BORDE = 0.75;
+/** Cuánto se puede correr el dedo, en px, para que siga siendo un tap. */
+const TOLERANCIA_TAP = 10;
 /** Cuánto se asoma el rebote al tocar en un extremo, en capítulos. */
 const REBOTE = 0.06;
 /** Diferencia con el capítulo por debajo de la cual se considera quieto. */
@@ -91,13 +95,6 @@ interface EstadoMancha {
 }
 
 const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function leerToken(nombre: string): number {
-  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
-}
-
-/** Duraciones de tokens.css ("700ms") en segundos, como las usa GSAP. */
-const leerDuracion = (nombre: string) => leerToken(nombre) / 1000;
 
 function indiceDesdeURL(total: number): number {
   const coincidencia = /^#capitulo-(\d+)$/.exec(location.hash);
@@ -141,6 +138,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
   // Estado del gesto actual.
   let posInicio = 0;
   let arrastro = false;
+  let inicio = { x: 0, y: 0, enControl: false };
 
   const proxy = document.createElement("div");
   let drag: Draggable | null = null;
@@ -332,12 +330,12 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     mancha.capa.toggleAttribute("data-moviendo", activo);
   }
 
-  function llegar(porSwipe: boolean): void {
+  function llegar(): void {
     moviendo(false);
     resolverManchas();
     if (destino === llegado) return;
     llegado = destino;
-    alLlegar?.(destino, porSwipe);
+    alLlegar?.(destino);
   }
 
   // ---------- Destino, URL e historial ----------
@@ -358,7 +356,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
 
     if (instantaneo || !timeline) {
       seguir(objetivo);
-      llegar(false);
+      llegar();
       return;
     }
     moviendo(true);
@@ -366,11 +364,11 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
       time: objetivo + SOBRERRECORRIDO,
       duration: leerDuracion("--d-transicion"),
       ease: sinMovimiento ? "none" : "iscaInOut",
-      onComplete: () => llegar(false),
+      onComplete: () => llegar(),
     });
   }
 
-  /** En los extremos, el tap no tiene a dónde ir: se asoma un poco y vuelve. */
+  /** Cuando el gesto no lleva a ningún lado, se asoma un poco y vuelve. */
   function rebotar(direccion: 1 | -1): void {
     const duracion = leerDuracion("--d-micro");
     if (!timeline || sinMovimiento || duracion === 0) return;
@@ -380,7 +378,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     // Sale desde donde esté (puede haber interrumpido otra transición) y termina en el destino.
     // La vuelta también desacelera: nada de ease-in en la interfaz.
     tweenNav = gsap
-      .timeline({ defaults: { duration: duracion, ease: "iscaOut" }, onComplete: () => llegar(false) })
+      .timeline({ defaults: { duration: duracion, ease: "iscaOut" }, onComplete: () => llegar() })
       .to(timeline, { time: destino + direccion * REBOTE + SOBRERRECORRIDO })
       .to(timeline, { time: destino + SOBRERRECORRIDO });
   }
@@ -405,21 +403,17 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
   // ---------- Swipe ----------
 
   /**
-   * A qué capítulo va el swipe al soltar: avanza o vuelve uno si pasó el umbral (20 % del
-   * ancho) o si fue rápido (más de 500 px/s); si no, sigue hacia donde iba.
+   * A qué capítulo va el swipe al soltar: vuelve uno si pasó el umbral (20 % del ancho) o si
+   * fue rápido (más de 500 px/s); si no, sigue hacia donde iba. Nunca avanza: eso es del tap.
    */
   function decidir(pos: number, velocidad: number): number {
     const delta = pos - posInicio;
     // Un gesto puede empezar fuera de rango (si corta el sobrepaso de la asomada).
     const enRango = gsap.utils.clamp(0, ultimo, pos);
     const rapido = Math.abs(velocidad) > leerToken("--swipe-velocidad");
-    // Proxy hacia la izquierda (x negativo) = avanzar.
-    const adelante = rapido ? velocidad < 0 : delta > 0;
-    let objetivo = destino;
-    if (rapido || Math.abs(delta) >= leerToken("--swipe-umbral")) {
-      objetivo = adelante ? Math.floor(enRango) + 1 : Math.ceil(enRango) - 1;
-    }
-    return gsap.utils.clamp(0, ultimo, objetivo);
+    // Proxy hacia la derecha (x positivo) = volver.
+    const vuelve = rapido ? velocidad > 0 && delta < 0 : -delta >= leerToken("--swipe-umbral");
+    return vuelve ? Math.max(0, Math.ceil(enRango) - 1) : destino;
   }
 
   const xDe = (pos: number) => -pos * ancho;
@@ -433,7 +427,8 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
       inertia: !sinMovimiento,
       // Los botones y enlaces del cierre (y el slider del interactivo) no arrastran.
       dragClickables: false,
-      bounds: { minX: xDe(ultimo), maxX: 0 },
+      minimumMovement: TOLERANCIA_TAP,
+      bounds: { minX: xDe(destino), maxX: 0 },
       edgeResistance: RESISTENCIA_BORDE,
       overshootTolerance: 0,
       minDuration: leerDuracion("--d-inercia-min"),
@@ -445,13 +440,20 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
           return xDe(objetivo);
         },
       },
-      onPressInit() {
+      onPressInit(this: Draggable) {
         // Interrupción: un gesto durante una transición la toma desde donde está, sin saltos.
         tweenNav?.kill();
         tweenNav = null;
         arrastro = false;
         posInicio = driver.pos;
+        const evento = this.pointerEvent as PointerEvent | TouchEvent;
+        const { clientX: x, clientY: y } = "changedTouches" in evento ? evento.changedTouches[0] : evento;
+        // El slider, Compartir y los enlaces hacen lo suyo: tocarlos no avanza.
+        const control = evento.target instanceof Element && evento.target.closest("a, button, input");
+        inicio = { x, y, enControl: !!control && !control.matches('[data-clickable="false"]') };
         gsap.set(proxy, { x: xDe(driver.pos) });
+        // El límite es el capítulo actual: hacia adelante el arrastre resiste, como en los bordes.
+        this.applyBounds({ minX: xDe(Math.max(destino, driver.pos)), maxX: 0 });
       },
       onDragStart() {
         arrastro = true;
@@ -466,13 +468,17 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
         seguir(posDe(this.x));
       },
       onThrowComplete() {
-        llegar(true);
+        llegar();
       },
-      onRelease(this: Draggable, evento: PointerEvent) {
-        if (!arrastro) {
-          // Tap: mitad derecha avanza, mitad izquierda vuelve (el descubrimiento llega en la etapa 4).
-          if (evento.button > 0) irA(destino, { historial: false });
-          else tocar(this.pointerX, this.pointerY);
+      onRelease(this: Draggable, evento: PointerEvent | TouchEvent) {
+        if (inicio.enControl) {
+          if (Math.abs(driver.pos - destino) >= EN_REPOSO) irA(destino, { historial: false });
+        } else if (!arrastro) {
+          const punto = "changedTouches" in evento ? evento.changedTouches[0] : evento;
+          const corrido = Math.max(Math.abs(punto.clientX - inicio.x), Math.abs(punto.clientY - inicio.y));
+          // El botón derecho y el dedo que se movió en vertical no son taps.
+          if (("button" in evento && evento.button > 0) || corrido > TOLERANCIA_TAP) irA(destino, { historial: false });
+          else tocar(punto.clientX, punto.clientY);
         } else if (sinMovimiento || !this.isThrowing) {
           // Sin inercia (movimiento reducido, o si Inertia no arrancó): se va al destino con la timeline.
           irA(decidir(posDe(this.x), InertiaPlugin.getVelocity(proxy, "x")));
@@ -482,11 +488,9 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     InertiaPlugin.track(proxy, "x");
   }
 
-  /** El tap en un capítulo velado lo descubre; si no, mitad derecha avanza y mitad izquierda vuelve. */
+  /** El tap vale lo mismo en toda la pantalla: descubre el capítulo velado y, si no, avanza. */
   function tocar(x: number, y: number): void {
-    if (activar({ x, y })) return;
-    // En la portada no hay a dónde volver: cualquier tap avanza, así ningún gesto "falla" (07-onboarding.md).
-    paso(destino === 0 || x >= ancho / 2 ? 1 : -1);
+    if (!activar({ x, y })) paso(1);
   }
 
   function activar(punto?: { x: number; y: number }): boolean {
@@ -528,7 +532,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     accion();
   });
 
-  // Rueda o trackpad: un capítulo por gesto. Se bloquea hasta que la rueda se detiene,
+  // Rueda o trackpad: solo vuelve, como el swipe, y un capítulo por gesto. Se bloquea hasta que la rueda se detiene,
   // así la inercia del trackpad no saltea capítulos.
   let ruedaBloqueada = false;
   Observer.create({
@@ -543,7 +547,8 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
       const delta = Math.abs(self.deltaX) > Math.abs(self.deltaY) ? self.deltaX : self.deltaY;
       if (Math.abs(delta) < RUEDA.tolerancia) return;
       ruedaBloqueada = true;
-      paso(delta > 0 ? 1 : -1);
+      if (delta < 0) paso(-1);
+      else rebotar(1);
     },
     onStopDelay: RUEDA.fin,
     onStop() {
@@ -567,7 +572,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     moviendo(false);
     crearDraggable();
     construirTimeline();
-    llegar(false);
+    llegar();
   }
 
   reducido.addEventListener("change", () => reconstruir({ anclas, anchoMancha }));

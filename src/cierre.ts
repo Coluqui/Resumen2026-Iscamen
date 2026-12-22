@@ -1,8 +1,9 @@
 // Cierre (04-composicion.md): los logos entran juntos, una sola vez, la primera vez que se llega.
 import { gsap } from "gsap";
 
+import { leerDuracion, leerToken } from "./tokens";
+
 const NOMBRE_EN = 0.15;
-const leerToken = (nombre: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
 const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Oculta los logos y devuelve la función que los hace entrar. */
@@ -15,7 +16,7 @@ export function prepararLogo(panel: HTMLElement): () => void {
   return () => {
     if (entro) return;
     entro = true;
-    const comun = { duration: leerToken("--d-entrada") / 1000, ease: "iscaOut", clearProps: "transform,opacity" };
+    const comun = { duration: leerDuracion("--d-entrada"), ease: "iscaOut", clearProps: "transform,opacity" };
     gsap
       .timeline()
       .fromTo(simbolo, { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, ...comun }, 0)

@@ -218,7 +218,9 @@ Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. Va 
 | Adiviná: al revelar | Vos dijiste {n} millones |
 | Cierre: botón | Compartir |
 | Cierre: confirmaciones | ¡Gracias! · ¡Copiado! · No se copió |
-| Onboarding: debajo de "DESLIZÁ PARA EMPEZAR" | y tocá para ir descubriendo (escritorio: y hacé clic para ir descubriendo) |
+| Onboarding: portada | TOCÁ PARA EMPEZAR · y deslizá para volver (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
+| Onboarding: capítulo 1 | TOCÁ LA PANTALLA (escritorio: HACÉ CLIC EN LA PANTALLA) |
+| Onboarding: próximas visitas | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Secuencia de fotos (lector de pantalla) | Ver la foto siguiente · Foto {n} de {total}. {alt} |
 
 ---

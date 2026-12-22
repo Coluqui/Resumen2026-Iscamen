@@ -65,34 +65,18 @@
   font-size: var(--t-cuerpo);
 }
 
-/* La flecha es de deslizar: al enseñar a tocar no va. */
+/* La flecha es de avanzar: al enseñar a descubrir no va. */
 .indicacion--tocar .icono {
   display: none;
 }
 
-/* El dedo y su estela, sobre la parte baja de la portada. */
+/* El dedo que toca la portada, sobre el título: ni en la mancha ni encima de la bajada. */
 .gesto {
   position: absolute;
-  bottom: calc(var(--zona-abajo) + var(--s-8));
+  top: 36%;
   left: 50%;
+  width: var(--s-9);
   pointer-events: none;
-}
-
-.gesto__dedo {
-  position: relative;
-  opacity: 0;
-}
-
-/* Los puntos quedan sobre el recorrido de la yema; onboarding.ts los separa. */
-.gesto__punto {
-  position: absolute;
-  top: var(--s-2);
-  left: var(--s-4);
-  width: var(--s-1);
-  height: var(--s-1);
-  border-radius: 50%;
-  background: var(--c-verde);
-  opacity: 0;
 }
 
 /* El velo que enseña a tocar: blanco y transparente, con un recorte sobre la pregunta. */
@@ -109,6 +93,7 @@
 }
 
 /* La yema del dedo está en (19, 9) de los 48 de la grilla del ícono. */
+.gesto__dedo,
 .ensenanza__dedo {
   position: absolute;
   margin: calc(var(--s-9) * -9 / 48) 0 0 calc(var(--s-9) * -19 / 48);

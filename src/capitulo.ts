@@ -95,6 +95,8 @@ function crearLogos(nombres: string[], enCierre = false): HTMLElement {
 function crearDisparador(texto: string): HTMLElement {
   const disparador = elemento("p", "disparador");
   const boton = elemento("button", "disparador__boton", texto);
+  // Para el dedo es parte de la pantalla: el tap y el arrastre los maneja la navegación.
+  boton.dataset.clickable = "false";
   boton.type = "button";
   boton.setAttribute("aria-expanded", "false");
   // Para Draggable no cuenta como botón: se puede empezar un swipe desde acá.
@@ -127,6 +129,7 @@ function crearIconoUI(id: string, clase: string): SVGSVGElement {
 /** Contador de la secuencia ("1/3"). Como el disparador, no frena un swipe que empiece ahí. */
 function crearContadorFotos(textos: TextosNavegacion): HTMLElement {
   const boton = elemento("button", "secuencia");
+  boton.dataset.clickable = "false";
   boton.type = "button";
   boton.dataset.clickable = "false";
   const numero = elemento("span", "secuencia__numero");

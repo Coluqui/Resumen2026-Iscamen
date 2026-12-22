@@ -36,7 +36,7 @@ function validarOnboarding(valor: unknown, errores: string[]): void {
     errores.push("falta la clave onboarding");
     return;
   }
-  for (const clave of ["deslizar", "deslizarSub", "deslizarCorto", "descubrir"] as const) {
+  for (const clave of ["avanzar", "avanzarSub", "avanzarCorto", "descubrir"] as const) {
     validarTextoPorDispositivo(valor[clave], `onboarding.${clave}`, errores);
   }
   if (!esTexto(valor.lector)) errores.push("onboarding.lector: tiene que ser texto");

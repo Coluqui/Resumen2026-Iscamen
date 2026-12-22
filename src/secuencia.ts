@@ -1,7 +1,9 @@
 // Secuencia de M4 (04-composicion.md): un collage de tarjetas apiladas. Al descubrir se ve
-// la primera; cada tap en la mitad derecha suma la siguiente. El contador ("2/3") es un
+// la primera; cada tap suma la siguiente. El contador ("2/3") es un
 // botón real, para avanzar también con teclado o lector de pantalla.
 import { gsap } from "gsap";
+
+import { leerDuracion, leerToken } from "./tokens";
 
 /** Giro y corrimiento de cada tarjeta. La primera va derecha: es la que respeta la columna. */
 const POSES = [
@@ -15,7 +17,6 @@ const POSES = [
 /** De cuánto más girada y más grande llega cada tarjeta. */
 const LLEGADA = { giro: 3, escala: 1.04 };
 
-const leerToken = (nombre: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
 
 const tarjetas = (panel: HTMLElement) => [...panel.querySelectorAll<HTMLElement>(".medio--tarjeta")];
 const pendientes = (panel: HTMLElement) => tarjetas(panel).filter((tarjeta) => tarjeta.hasAttribute("data-pendiente"));
@@ -56,9 +57,9 @@ export function sumarTarjeta(panel: HTMLElement): { numero: number; total: numbe
   const numero = total - pendientes(panel).length;
   const pose = POSES[(numero - 1) % POSES.length];
   const tl = gsap
-    .timeline({ defaults: { duration: leerToken("--d-entrada") / 1000, ease: "iscaOut" } })
+    .timeline({ defaults: { duration: leerDuracion("--d-entrada"), ease: "iscaOut" } })
     .fromTo(siguiente, { x: leerToken("--s-5"), rotation: pose.rotation + LLEGADA.giro, scale: LLEGADA.escala }, { x: 0, rotation: pose.rotation, scale: 1 }, 0)
-    .fromTo(siguiente, { opacity: 0 }, { opacity: 1, duration: leerToken("--d-micro") / 1000, clearProps: "opacity" }, 0);
+    .fromTo(siguiente, { opacity: 0 }, { opacity: 1, duration: leerDuracion("--d-micro"), clearProps: "opacity" }, 0);
   enCurso.set(panel, tl);
   return { numero, total, alt: siguiente.querySelector("img")?.alt ?? siguiente.getAttribute("aria-label") ?? "" };
 }

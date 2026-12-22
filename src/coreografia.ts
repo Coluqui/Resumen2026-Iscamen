@@ -7,6 +7,7 @@ import { animarDiferencia } from "./adivina";
 import { corridosPorElVelo, sinPregunta } from "./capitulo";
 import { animarCifra } from "./contador";
 import type { Capitulo } from "./tipos";
+import { leerDuracion, leerToken } from "./tokens";
 
 /** En segundos desde el tap. */
 const T = {
@@ -30,8 +31,6 @@ const MASCARA_INICIAL = 0.35;
 const MASCARA_FINAL = 1.12;
 const PUNTOS_POR_CURVA = 8;
 
-const leerToken = (nombre: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
-const leerDuracion = (nombre: string) => leerToken(nombre) / 1000;
 
 /** Puntos sobre el contorno de la mancha, centrados en 0 y con radio máximo 0,5. */
 function contorno(trazado: string): [number, number][] {

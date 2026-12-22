@@ -26,16 +26,16 @@ No es un "wrapped" ni copia ese formato. Es un resumen institucional con identid
 - **Contexto de uso:** celular, vertical, con una mano, muchas veces sin sonido y con datos móviles.
 
 ## 4. Experiencia
-Los capítulos son **paneles horizontales a pantalla completa**. No hay scroll vertical: se navega con **tap** o **swipe horizontal**.
+Los capítulos son **paneles horizontales a pantalla completa**. No hay scroll vertical: se avanza con **tap** en cualquier lugar de la pantalla y se vuelve con **swipe horizontal**.
 
-1. **Portada:** el título "Resumen 2026" en cuadro invisible, la mancha en movimiento y la invitación "Tocá o deslizá".
-2. **Capítulos (de 5 a 7):** un tema por capítulo. Cada uno llega **velado** (un rótulo y una pregunta o palabra protagonista). El **primer tap lo descubre**: aparecen el título, la cifra, la bajada y las imágenes, de forma fluida. Los taps siguientes avanzan (mitad derecha) o vuelven (mitad izquierda).
+1. **Portada:** el título "Resumen 2026" en cuadro invisible, la mancha en movimiento y la invitación "Tocá para empezar".
+2. **Capítulos (de 5 a 7):** un tema por capítulo. Cada uno llega **velado** (un rótulo y una pregunta o palabra protagonista). El **primer tap lo descubre**: aparecen el título, la cifra, la bajada y las imágenes, de forma fluida. Los taps siguientes avanzan. Para volver, se desliza.
 3. **Parallax horizontal:** al pasar de capítulo, las capas se mueven a distinta velocidad (mancha, fotos, texto y acentos). Al deslizar, el parallax sigue al dedo, y la mancha de un capítulo se transforma en la del siguiente.
 4. **Cierre:** frase de cierre, logo ISCAMEN animado, botón Compartir y enlace a la web institucional.
 
-El swipe siempre funciona, aunque el capítulo esté velado: el descubrimiento suma, pero nunca obliga.
+El swipe siempre sirve para volver, aunque el capítulo esté velado.
 
-**Onboarding integrado** (ver `design-system/07-onboarding.md`): no hay pantallas de tutorial. La portada se "asoma" sola al capítulo siguiente, mostrando el parallax y un dedo que hace el gesto. Al primer arrastre del usuario, la indicación desaparece y el movimiento queda en sus manos. En el capítulo 1 se enseña el tap para descubrir, una sola vez.
+**Onboarding integrado** (ver `design-system/07-onboarding.md`): no hay pantallas de tutorial. La portada se "asoma" sola al capítulo siguiente, mostrando el parallax y un dedo que toca. Al primer tap del usuario, la indicación desaparece y la portada avanza. En el capítulo 1 se enseña el tap para descubrir, una sola vez.
 
 ## 5. Capítulos
 Los datos del año y la estructura de capítulos propuesta (8 capítulos, más el interactivo, la portada y el cierre) están en **`docs/DATOS-2026.md`**, que es la fuente de verdad de todas las cifras.
@@ -46,7 +46,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 
 ## 6. Requisitos funcionales
 **Debe (v1)**
-- Navegación horizontal entre capítulos por tap y swipe, con parallax horizontal que sigue al dedo (GSAP Draggable + Inertia).
+- Navegación horizontal entre capítulos: tap para avanzar y swipe para volver, con parallax horizontal (GSAP Draggable + Inertia).
 - Descubrimiento por tap en cada capítulo (el primer tap descubre y los siguientes navegan).
 - Teclado (← →, Enter) y rueda o trackpad en escritorio (GSAP Observer).
 - Capítulo actual en la URL (`#capitulo-n`), con soporte para el botón Atrás.
@@ -89,7 +89,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 |---|---|
 | Un parallax pesado puede trabar los celulares de gama baja | Solo `transform`, solo el capítulo actual y sus vecinos montados, y prueba en un Android real |
 | El swipe horizontal choca con el gesto "atrás" de iOS y Android desde el borde | Ignorar los arrastres que empiezan en los primeros 20 px de cada borde |
-| El usuario no entiende que tiene que deslizar o tocar | Onboarding integrado: asomada de la portada, ícono de gesto e indicación "Tocá para descubrir" en el capítulo 1 |
+| El usuario no entiende que tiene que tocar | Onboarding integrado: asomada de la portada, ícono de gesto e indicación "Tocá la pantalla" en el capítulo 1 |
 | Contenido que no entra en celulares chicos | Reglas de ajuste del panel (ver `04-composicion.md`) |
 | Las cifras pueden llegar tarde | Contenido separado del código en `contenido.json` |
 | Imágenes muy pesadas | Script de optimización obligatorio y presupuesto de peso por sección |

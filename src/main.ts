@@ -182,14 +182,14 @@ async function arrancar(): Promise<void> {
         .replace("{total}", String(total))
         .replace("{nombre}", nombreDe(capitulos[indice]));
     },
-    alLlegar: (indice, porSwipe) => {
-      onboarding.alLlegar(indice, porSwipe);
+    alLlegar: (indice) => {
+      onboarding.alLlegar(indice);
       if (indice === total - 1) entrarLogo();
       actualizarVideos(paneles, indice);
     },
     alTocar: (indice, punto) => {
       if (punto) mostrarToque(app, punto.x, punto.y, REDUCIDO.matches);
-      return descubrimiento.tocar(indice, punto);
+      return descubrimiento.tocar(indice);
     },
   });
   marcarExtremos(navegacion.actual());

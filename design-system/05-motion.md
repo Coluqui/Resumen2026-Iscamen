@@ -7,11 +7,12 @@ Un solo protagonista por momento. Nunca se anima nada sin motivo.
 ## 1. Navegación
 | Gesto | Capítulo velado | Capítulo descubierto |
 |---|---|---|
-| **Tap** en cualquier lugar (o en el disparador) | Lo descubre | Mitad derecha: avanza · Mitad izquierda: vuelve |
-| **Swipe horizontal** | Avanza o vuelve (y el capítulo siguiente llega velado) | Avanza o vuelve |
+| **Tap** en cualquier lugar (o en el disparador) | Lo descubre | Avanza, desde cualquier lado de la pantalla |
+| **Swipe horizontal** | Solo vuelve. Hacia adelante resiste y regresa | igual |
 | **Teclado** (escritorio) | Enter o espacio: descubre · ← →: navegan | ← →: navegan |
-| **Rueda o trackpad** (escritorio) | Se traduce a navegación horizontal (GSAP Observer), un capítulo por gesto | igual |
+| **Rueda o trackpad** (escritorio) | Solo vuelve (GSAP Observer), un capítulo por gesto | igual |
 
+- **Un tap es un tap:** el dedo se puede correr hasta 10 px. El slider, Compartir y los enlaces hacen lo suyo y no avanzan. (Tap para avanzar y swipe para volver: pedido de Franco del 22/12/2026.)
 - **Interrumpible:** un tap durante una coreografía la completa al instante (`tl.progress(1)`). Un swipe durante una transición la redirige. Nunca se bloquea el input.
 - **No hay scroll vertical.** Cada capítulo entra completo en `100svh`.
 - **Estado en la URL** (`#capitulo-3`): al recargar o compartir se abre en ese capítulo, y el botón Atrás del navegador vuelve al capítulo anterior.
@@ -22,7 +23,7 @@ Un solo protagonista por momento. Nunca se anima nada sin motivo.
 |---|---|
 | **Velado** | La mancha (chica), el rótulo y el disparador. El resto queda oculto, pero reserva su lugar (sin saltos de layout) |
 | **Descubierto** | Todo el contenido |
-| **Secuencia** (solo M4) | Descubierto, con imágenes pendientes: cada tap en la mitad derecha revela la siguiente imagen, antes de avanzar de capítulo |
+| **Secuencia** (solo M4) | Descubierto, con imágenes pendientes: cada tap revela la siguiente imagen, antes de avanzar de capítulo |
 
 El descubrimiento ocurre una sola vez. Si el usuario vuelve a un capítulo, este ya está descubierto.
 
@@ -44,7 +45,7 @@ El descubrimiento ocurre una sola vez. Si el usuario vuelve a un capítulo, este
 Las entradas de texto e imagen llegan **desde la derecha** (desplazamiento x de 16–24 px), siguiendo la dirección de avance.
 
 ## 4. Parallax horizontal
-La navegación es una **timeline maestra** cuya posición mapea el recorrido entre capítulos. El swipe la controla directamente (Draggable sobre un proxy, con Inertia y snap a cada capítulo), y el tap la anima hasta el capítulo siguiente o el anterior. Así, arrastrar y tocar producen exactamente el mismo movimiento.
+La navegación es una **timeline maestra** cuya posición mapea el recorrido entre capítulos. El tap la anima hasta el capítulo siguiente, y el swipe para volver la controla directamente (Draggable sobre un proxy, con Inertia y snap a cada capítulo). Así, arrastrar y tocar producen exactamente el mismo movimiento.
 
 Factores de velocidad respecto del desplazamiento del panel:
 | Capa | Elemento | Factor | Efecto |
@@ -75,6 +76,8 @@ Factores de velocidad respecto del desplazamiento del panel:
 | `--d-entrada` | — | 400 ms | Textos y bloques |
 | `--d-transicion` | — | 700 ms | La mancha y el cambio de capítulo |
 | `--stagger` | — | 80 ms | Líneas y palabras |
+
+Las duraciones se leen siempre con `leerDuracion()` de `src/tokens.ts`: el build acorta `700ms` a `.7s`, y leerlas sin mirar la unidad deja las animaciones en cero. Por eso, el motion se prueba también en la versión compilada.
 
 ## 7. Microinteracciones (criterio de Emil Kowalski)
 | Elemento | Comportamiento |
