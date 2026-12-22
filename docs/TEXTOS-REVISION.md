@@ -205,6 +205,7 @@ Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. Va 
 | Bajada | Gracias por recorrer nuestro 2026. |
 | Logos | ISCAMEN y Gobierno de Mendoza |
 | Enlace | Conocé más → https://www.iscamen.com.ar |
+| Botón | Volver al inicio |
 | Texto para compartir | Mirá el Resumen 2026 de ISCAMEN · #ISCAMEN2026 |
 
 ---

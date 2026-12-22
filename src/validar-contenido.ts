@@ -169,6 +169,7 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
       errores.push(`${donde}.enlace.url: tiene que ser una dirección que empiece con https://`);
     }
   }
+  if (capitulo.volver !== undefined && !esTexto(capitulo.volver)) errores.push(`${donde}.volver: tiene que ser texto`);
   if (capitulo.compartir !== undefined) {
     for (const clave of ["texto", "boton", "compartido", "copiado", "error"] as const) {
       if (!esTexto((capitulo.compartir as Crudo)?.[clave])) errores.push(`${donde}.compartir.${clave}: tiene que ser texto`);

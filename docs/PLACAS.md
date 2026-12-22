@@ -365,6 +365,7 @@ No lleva fotos.
 | Botón | Compartir |
 | Texto al compartir | Mirá el Resumen 2026 de ISCAMEN |
 | Enlace | Conocé más (https://www.iscamen.com.ar) |
+| Botón chico | Volver al inicio |
 
 **Fotos**
 

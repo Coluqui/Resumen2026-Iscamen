@@ -159,6 +159,13 @@ function crearAcciones(capitulo: Capitulo): HTMLElement {
   return acciones;
 }
 
+function crearVolver(texto: string): HTMLElement {
+  const boton = elemento("button", "volver");
+  boton.type = "button";
+  boton.append(crearIconoUI("ic-flecha", "volver__icono"), elemento("span", "volver__texto", texto));
+  return boton;
+}
+
 function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
   const titulo = elemento(capitulo.tipo === "portada" ? "h1" : "h2", "titulo");
   titulo.id = id;
@@ -269,6 +276,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   if (capitulo.tipo === "cierre") {
     if (capitulo.logos) contenido.append(crearLogos(capitulo.logos, true));
     contenido.append(crearAcciones(capitulo));
+    if (capitulo.volver) contenido.append(crearVolver(capitulo.volver));
   }
 
   panel.append(contenido);

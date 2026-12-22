@@ -162,9 +162,9 @@
 
 /* ---------- Cierre ---------- */
 
-/* Cuatro bloques (título, bajada, logos y botones) con el mismo aire entre ellos. */
+/* Cinco bloques (título, bajada, logos, botones y volver) con el mismo aire entre ellos. */
 .capitulo[data-tipo="cierre"] .capitulo__contenido {
-  grid-template-rows: repeat(4, auto);
+  grid-template-rows: repeat(5, auto);
   align-content: space-evenly;
 }
 
@@ -194,6 +194,21 @@
 
 .logo--cierre svg + svg {
   width: var(--logo-mendoza);
+}
+
+/* Pantallas bajas (como en onboarding.css): logos un poco más chicos y menos margen arriba, para el aire. */
+@media (min-aspect-ratio: 10 / 21) {
+  .capitulo[data-tipo="cierre"] .capitulo__contenido {
+    padding-top: calc(var(--s-6) + env(safe-area-inset-top));
+  }
+
+  .logo--cierre svg {
+    width: calc(var(--logo-cierre) * 5 / 6);
+  }
+
+  .logo--cierre svg + svg {
+    width: calc(var(--logo-mendoza) * 5 / 6);
+  }
 }
 
 .acciones {
@@ -256,6 +271,37 @@
   opacity: 0;
 }
 
+/* Volver al inicio: chico y centrado, el último bloque. */
+.volver {
+  position: relative;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-negro);
+  line-height: var(--lh-cuerpo);
+  transition: transform var(--d-micro) var(--ease-out);
+}
+
+/* El área de toque: 48 px de alto. */
+.volver::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--lh-cuerpo) - var(--s-7)) / 2) calc(var(--s-3) * -1);
+}
+
+.volver:active {
+  transform: scale(0.97);
+}
+
+.volver__icono {
+  color: inherit;
+  transform: scaleX(-1);
+}
+
 .enlace {
   display: inline-flex;
   align-items: center;
@@ -272,7 +318,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .compartir:active {
+  :is(.compartir, .volver):active {
     transform: none;
   }
 }

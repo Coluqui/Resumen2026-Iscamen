@@ -29,6 +29,7 @@ import { iniciarNavegacion, type Navegacion } from "./navegacion";
 import { crearIcono, iniciarOnboarding } from "./onboarding";
 import { olvidarCapas } from "./parallax";
 import type { Capitulo } from "./tipos";
+import { leerDuracion } from "./tokens";
 import { cargarFuentes } from "./titulo-cuadro";
 import { mostrarToque } from "./toque";
 import { actualizarVideos } from "./video";
@@ -156,6 +157,24 @@ async function arrancar(): Promise<void> {
   if (botonCompartir && datosCompartir) {
     iniciarCompartir(botonCompartir, datosCompartir, contenido.meta, (texto) => (anuncio.textContent = texto));
   }
+
+  // Volver al inicio: un fundido corto. Rebobinar todos los capítulos sería un parpadeo.
+  let volviendo = false;
+  cierre.querySelector(".volver")?.addEventListener("click", () => {
+    if (volviendo) return;
+    volviendo = true;
+    const comun = { duration: leerDuracion("--d-salida"), ease: "iscaOut" };
+    gsap
+      .timeline({ onComplete: () => void (volviendo = false) })
+      .to(app, { opacity: 0, ...comun })
+      .call(() => {
+        navegacion?.irA(0, { instantaneo: true });
+        // El cierre queda inerte: el foco pasa a la portada.
+        paneles[0].tabIndex = -1;
+        paneles[0].focus({ preventScroll: true });
+      })
+      .to(app, { opacity: 1, ...comun, duration: leerDuracion("--d-entrada"), clearProps: "opacity" });
+  });
 
   await cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__valor, .bajada, .nota, .adivina__valor"));
 
