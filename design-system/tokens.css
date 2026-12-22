@@ -85,8 +85,17 @@
   --velo-opacidad: 72%;   /* el velo blanco que enseña a tocar (07-onboarding.md) */
   --t-ensenanza: 36px;
 
-  /* Botones redondos del cierre */
-  --boton-redondo: 48px;
+  /* Botones redondos del cierre: relieve neumórfico (el área de toque sigue siendo de 48 px).
+     Sobre blanco puro la luz no se ve: el volumen lo dan la sombra y el degradé de la superficie. */
+  --boton-redondo: 40px;
+  --relieve-superficie: linear-gradient(145deg, var(--c-blanco), color-mix(in srgb, var(--c-negro) 7%, var(--c-blanco)));
+  --relieve-afuera:
+    4px 4px 10px color-mix(in srgb, var(--c-negro) 22%, transparent),
+    -3px -3px 8px color-mix(in srgb, var(--c-negro) 5%, transparent),
+    inset 1px 1px 1px var(--c-blanco);
+  --relieve-adentro:
+    inset 3px 3px 6px color-mix(in srgb, var(--c-negro) 24%, transparent),
+    inset -3px -3px 6px var(--c-blanco);
 
   /* Logo */
   --logo-portada: 200px;  /* ancho del logo horizontal en la portada */

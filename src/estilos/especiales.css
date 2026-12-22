@@ -212,14 +212,44 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--c-verde);
-  color: var(--c-blanco);
+  background: var(--relieve-superficie);
+  box-shadow: var(--relieve-afuera);
+  color: var(--c-verde);
   text-decoration: none;
   transition: transform var(--d-micro) var(--ease-out);
 }
 
+/* El área de toque: 48 px. */
+.redondo::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--boton-redondo) - var(--s-7)) / 2);
+  border-radius: 50%;
+}
+
+/* Al presionar se hunde: el relieve hacia adentro aparece con opacity. */
+.redondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--relieve-superficie);
+  box-shadow: var(--relieve-adentro);
+  opacity: 0;
+  transition: opacity var(--d-micro) var(--ease-out);
+}
+
+.redondo > :is(.icono, .compartir__iconos) {
+  position: relative;
+  z-index: 1;
+}
+
 .redondo:active {
   transform: scale(0.97);
+}
+
+.redondo:active::after {
+  opacity: 1;
 }
 
 .redondo .icono {
