@@ -137,7 +137,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Título | **VEHÍCULOS** / CONTROLADOS |
 | Cifra | 1.800.560 |
 | Bajada | Además, en el año: |
-| Lista | 42.000 kg decomisados · 148.800 kg rechazados · 853 kg en el aeropuerto · 2.000 infracciones · 2.392 intervenciones · 114 galpones de ajo |
+| Lista | 42.000 kg decomisados · 148.800 kg rechazados · 853 kg en aeropuerto · 2.000 infracciones · 2.392 intervenciones · 114 galpones de ajo |
 | Nota | Aeropuerto: cabotaje. Intervenciones: camiones de uva, aceituna y térmicos. Fuente: ISCAMEN · 2026 |
 
 ## 11 · Laboratorio de Cannabis y Cáñamo (M4, 3 columnas a la izquierda), hito sin cifra

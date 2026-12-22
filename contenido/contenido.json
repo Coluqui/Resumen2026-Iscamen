@@ -200,7 +200,7 @@
       "datos": [
         { "valor": 42000, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "decomisados" },
         { "valor": 148800, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "rechazados" },
-        { "valor": 853, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "en el aeropuerto" },
+        { "valor": 853, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "en aeropuerto" },
         { "valor": 2000, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "infracciones" },
         { "valor": 2392, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "intervenciones" },
         { "valor": 114, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "galpones de ajo" }
