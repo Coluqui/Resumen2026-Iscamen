@@ -254,7 +254,7 @@
       "rotulo": "ADIVINÁ EL DATO",
       "disparador": "¿Cuántas moscas estériles creés que enviamos fuera de Mendoza?",
       "slider": {
-        "min": 0, "max": 3000000000, "paso": 10000000, "respuesta": 1316139924, "aConfirmar": true,
+        "min": 0, "max": 3000000000, "paso": 10000000, "respuesta": 1316139924, "aConfirmar": false,
         "divisor": 1000000,
         "textos": {
           "valor": "{n} millones",
@@ -264,7 +264,7 @@
         }
       },
       "bajada": "Las enviamos a la Patagonia, Chile y San Luis.",
-      "nota": "Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Período [A CONFIRMAR]",
+      "nota": "Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Fuente: ISCAMEN · 2026",
       "columna": "completa",
       "variante": "M0",
       "medios": []

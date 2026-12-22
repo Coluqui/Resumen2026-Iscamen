@@ -162,16 +162,16 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Lista | 20 instituciones · +250 puntos de contacto · 156 edificios desinsectados · 5 vínculos por pasantías |
 | Nota | Visitas con registro. Edificios escolares. Fuente: ISCAMEN · 2026 |
 
-## 13 · Adiviná el dato (M0, interactivo) ⚠
+## 13 · Adiviná el dato (M0, interactivo)
 | Campo | Texto |
 |---|---|
 | Rótulo | 13 · ADIVINÁ EL DATO |
 | Disparador | ¿Cuántas moscas estériles creés que enviamos fuera de Mendoza? |
-| Slider | De 0 a 3.000 millones, en pasos de 10 millones. Respuesta: **1.316.139.924** ⚠ (período) |
+| Slider | De 0 a 3.000 millones, en pasos de 10 millones. Respuesta: **1.316.139.924** |
 | Bajada (al revelar) | Las enviamos a la Patagonia, Chile y San Luis. |
-| Nota | Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Período [A CONFIRMAR] |
+| Nota | Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Fuente: ISCAMEN · 2026 |
 
-**Escala del slider:** el JSON guarda la respuesta exacta. La interfaz va a mostrar el valor del slider en millones (por ejemplo, "1.320 millones": es una lectura del slider, no la respuesta), porque nadie estima una cifra de 10 dígitos. Con un máximo de 3.000 millones, la respuesta queda cerca del 44 % del recorrido, así que no se adivina yendo a un extremo. Los pasos de 10 millones dan 300 posiciones: un arrastre fino, pero manejable con el dedo. Al revelar se muestra solo la cifra exacta, 1.316.139.924, con su marca [A CONFIRMAR].
+**Escala del slider:** el JSON guarda la respuesta exacta. La interfaz va a mostrar el valor del slider en millones (por ejemplo, "1.320 millones": es una lectura del slider, no la respuesta), porque nadie estima una cifra de 10 dígitos. Con un máximo de 3.000 millones, la respuesta queda cerca del 44 % del recorrido, así que no se adivina yendo a un extremo. Los pasos de 10 millones dan 300 posiciones: un arrastre fino, pero manejable con el dedo. Al revelar se muestra solo la cifra exacta, 1.316.139.924.
 
 ## 14 · Cierre (M0, columna completa)
 | Campo | Texto |
@@ -199,7 +199,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 ---
 
 ## Pendientes ⚠
-1. **Mosca estéril:** período de los 1.316.139.924 exportados (¿2026 o histórico?). Afecta al capítulo 13.
+1. ~~**Mosca estéril:** período de los 1.316.139.924 exportados.~~ Confirmado por Franco el 22/12/2026: son solo de 2026.
 2. **Logos del cierre:** ¿solo ISCAMEN o también Gobierno de Mendoza?
 3. **Fotos (etapa 6):** revisar los textos alternativos. Sin usar en la carpeta: `Biocontenedores 1.jpg` (se ven menores y no hay autorización de imagen), `Exportación.jpg` y `Exportación 2.jpg` (Adiviná va sin fotos).
 4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 13), qué es la crisopa (05), qué son los Biocontenedores (07) y para qué sirve el Laboratorio de Cannabis y Cáñamo (11).

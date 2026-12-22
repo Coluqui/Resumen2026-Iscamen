@@ -23,7 +23,7 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 | Hectáreas protegidas | **130.000 ha** |
 | Productores asistidos | **+9.000** |
 
-## 2. Técnica del Insecto Estéril: mosca del Mediterráneo ⚠
+## 2. Técnica del Insecto Estéril: mosca del Mediterráneo
 | Dato | Cifra |
 |---|---|
 | Exportados a Patagonia | 1.014.877.938 |
@@ -32,7 +32,8 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 | **Total exportado** | **1.316.139.924** (la suma de los tres destinos está verificada) |
 | Destinados al PROCEM Mendoza | **5.810.136.158** |
 
-⚠ La fuente dice "hasta la actualidad": falta confirmar si es 2026 o un acumulado histórico.
+Franco Colucci confirmó el 22/12/2026 que los 1.316.139.924 exportados son solo de 2026.
+⚠ Los 5.810.136.158 del PROCEM siguen sin período confirmado: la fuente dice "hasta la actualidad". No se usan en la landing.
 
 ## 3. Aedes aegypti: mosquitos machos estériles liberados
 | Dato | Cifra |
@@ -147,7 +148,7 @@ Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte
 No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), porque se pueden superponer. Un total de "personas capacitadas" solo se usa si lo valida el área.
 
 ## Pendientes de confirmación
-1. El período de las cifras de mosca estéril (¿2026 o histórico?).
+1. El período de los 5.810.136.158 del PROCEM (¿2026 o histórico?). No se usan en la landing. El de los exportados ya está confirmado: 2026.
 2. Si va un total de personas capacitadas.
 3. Adulto frío: cómo se relaciona con las cifras de mosca estéril.
 
@@ -169,7 +170,7 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 10 | barreras | Barreras sanitarias | 1.800.560 vehículos controlados | Los otros seis datos de la sección 14, en lista | M0 + lista |
 | 11 | cannabis | Laboratorio de Cannabis y Cáñamo | Hito (sin cifra) | Inauguración 2026 | M4 |
 | 12 | visitas | Visitas a Bioplanta | 954 estudiantes de visita | 20 instituciones · +250 puntos de contacto · 156 edificios escolares desinsectados · 5 vinculaciones por pasantías | M0 + lista |
-| 13 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 ⚠ | Patagonia, Chile y San Luis | M0 |
+| 13 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 | Patagonia, Chile y San Luis | M0 |
 | 14 | cierre | Cierre | — | — | M0 |
 
 Los 1.316 millones exportados quedan reservados para el capítulo interactivo, y los 5.810 millones del PROCEM quedan fuera de la landing: son moscas y no corresponden al capítulo de Aedes aegypti.
