@@ -73,7 +73,7 @@ No entraron en la bajada: 47 trampas previstas, 588 trampas de carpocapsa y graf
 | Título | **HUEVOS** / DE CRISOPA |
 | Cifra | 472.000 |
 | Bajada | Y 1.915 huevos de coccinélidos. |
-| Nota | Crisopa: Capital 277.000, San Martín 150.000, Godoy Cruz 45.000. Fuente: ISCAMEN |
+| Nota | Crisopa en Capital, San Martín y Godoy Cruz. Fuente: ISCAMEN |
 | Medios | `Crisopas 1.jpg` |
 | Textos alternativos | Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta. |
 
