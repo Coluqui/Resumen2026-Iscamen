@@ -13,7 +13,8 @@ export default defineConfig({
         html
           .replaceAll("%META_TITULO%", escapar(contenido.meta.titulo))
           .replaceAll("%META_DESCRIPCION%", escapar(contenido.meta.descripcion))
-          .replaceAll("%META_IMAGEN%", escapar(contenido.meta.imagenCompartir)),
+          .replaceAll("%META_IMAGEN%", escapar((contenido.meta.sitio || "/") + contenido.meta.imagenCompartir))
+          .replaceAll("%META_URL%", contenido.meta.sitio && `<meta property="og:url" content="${escapar(contenido.meta.sitio)}" />`),
     },
   ],
 });

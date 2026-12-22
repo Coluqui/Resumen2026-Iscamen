@@ -210,6 +210,10 @@ export function validarContenido(datos: unknown): Contenido {
   const raiz = datos as Crudo;
   const meta = raiz?.meta as Crudo;
 
+  const sitio = meta?.sitio;
+  if (typeof sitio !== "string" || (sitio !== "" && !/^https:\/\/.+\/$/.test(sitio))) {
+    errores.push("meta.sitio: tiene que quedar vacío o ser una dirección con https:// y barra final");
+  }
   for (const clave of ["titulo", "descripcion", "imagenCompartir", "hashtag"] as const) {
     if (!esTexto(meta?.[clave])) errores.push(`meta.${clave}: tiene que ser texto`);
   }

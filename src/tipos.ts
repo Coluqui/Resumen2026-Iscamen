@@ -9,6 +9,8 @@ export interface TextoPorDispositivo {
 export interface Meta {
   titulo: string;
   descripcion: string;
+  /** Dirección pública, con https:// y barra final. Vacía hasta tener el dominio. */
+  sitio: string;
   imagenCompartir: string;
   hashtag: string;
 }

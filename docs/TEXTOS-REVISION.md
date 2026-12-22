@@ -204,7 +204,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 3. **Fotos (etapa 6):** revisar los textos alternativos. Sin usar en la carpeta: `Biocontenedores 1.jpg` (se ven menores y no hay autorización de imagen), `Exportación.jpg` y `Exportación 2.jpg` (Adiviná va sin fotos).
 4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 13), qué es la crisopa (05), qué son los Biocontenedores (07) y para qué sirve el Laboratorio de Cannabis y Cáñamo (11).
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta al capítulo 03.
-6. **Dominio final:** la imagen para compartir necesita la dirección completa del sitio en `index.html`.
+6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
 
 ## Para decidir
 - **Íconos:** `ic-plaga` (Agroecología), `ic-refugio`, `ic-barrera`, `ic-capacitacion` (Biocontenedores) y `ic-persona-tecnica` (capacitación) son provisorios. El set no tiene un ícono de insecto benéfico ni de educación ambiental.
