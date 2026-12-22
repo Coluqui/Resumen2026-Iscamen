@@ -133,6 +133,8 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
       errores.push(`${donde}: titulo.lineas tiene que ser una lista de textos, no vacía`);
     } else if (!Number.isInteger(protagonista) || (protagonista as number) < 0 || (protagonista as number) >= lineas.length) {
       errores.push(`${donde}: titulo.protagonista no apunta a ninguna línea`);
+    } else if (titulo?.destacada !== undefined && !(Number(titulo.destacada) in lineas)) {
+      errores.push(`${donde}: titulo.destacada no apunta a ninguna línea`);
     }
   }
 

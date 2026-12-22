@@ -24,7 +24,7 @@
     {
       "id": "portada",
       "tipo": "portada",
-      "titulo": { "lineas": ["RESUMEN", "2026"], "protagonista": 0 },
+      "titulo": { "lineas": ["RESUMEN", "2026"], "protagonista": 0, "destacada": 1 },
       "logos": ["iscamen"],
       "bajada": "Un año cuidando la sanidad de lo que producimos en Mendoza.",
       "columna": "completa",
@@ -272,7 +272,7 @@
     {
       "id": "cierre",
       "tipo": "cierre",
-      "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1 },
+      "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1, "destacada": 2 },
       "bajada": "Gracias por recorrer nuestro 2026.",
       "logos": ["iscamen-vertical"],
       "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },

@@ -163,6 +163,7 @@ function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
   capitulo.titulo?.lineas.forEach((texto, i) => {
     const protagonista = i === capitulo.titulo?.protagonista;
     const linea = elemento("span", `titulo__linea${protagonista ? " titulo__linea--protagonista" : ""}`);
+    if (i === capitulo.titulo?.destacada) linea.classList.add("titulo__linea--destacada");
     linea.append(elemento("span", "titulo__texto", texto));
     titulo.append(linea);
   });
@@ -179,7 +180,10 @@ function crearCifra(cifra: Cifra): HTMLElement {
 
 /** Los datos de apoyo, en el lugar de las fotos. */
 function crearDatos(datos: DatoLista[]): HTMLElement {
-  const lista = elemento("ul", "datos");
+  // Con unidades ("42.000 kg"), las etiquetas se alinean en una columna. Sin unidades los números son
+  // cortos y de largos muy distintos: cada etiqueta va pegada al suyo y se lee como una frase.
+  const conUnidades = datos.some((dato) => dato.sufijo !== "");
+  const lista = elemento("ul", `datos${conUnidades ? "" : " datos--frases"}`);
   // Safari deja de anunciar la lista si no tiene viñetas.
   lista.setAttribute("role", "list");
   for (const dato of datos) {

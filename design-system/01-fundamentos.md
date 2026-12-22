@@ -4,7 +4,7 @@
 | Token | HEX | Uso |
 |---|---|---|
 | `--c-verde` | #0E6A3A | La mancha principal, cifras y énfasis |
-| `--c-verde-claro` | #8BBF45 | Acentos, chips, conectores e indicador de progreso. Nunca texto chico sobre blanco |
+| `--c-verde-claro` | #8BBF45 | Acentos, chips, conectores e indicador de progreso. Y una sola palabra del título en la portada y en el cierre. Nunca texto chico sobre blanco |
 | `--c-negro` | #1E1E1E | Títulos, cuerpo, contornos e íconos |
 | `--c-blanco` | #FFFFFF | **Fondo, siempre** |
 

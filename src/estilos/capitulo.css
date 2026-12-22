@@ -129,6 +129,10 @@
   white-space: nowrap;
 }
 
+.titulo__linea--destacada {
+  color: var(--c-verde-claro);
+}
+
 .titulo__texto {
   display: block;
   width: max-content;
@@ -166,17 +170,17 @@
 
 /* ---------- [06] Lista de datos (en lugar de los medios) ---------- */
 
-/* Arranca pegada a la bajada, que la presenta, y reparte entre las filas el alto que sobra. */
+/* Arranca pegada a la bajada, que la presenta. El interlineado es fijo: el alto que sobra queda debajo. */
 .capitulo__contenido:has(> .datos) {
   grid-template-rows: auto auto auto auto auto var(--ritmo-medios) minmax(auto, 1fr) auto;
 }
 
 .datos {
   grid-row: 7;
-  align-content: space-between;
+  align-content: start;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--s-2) var(--s-3);
+  gap: var(--s-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -187,6 +191,11 @@
   display: grid;
   grid-template-columns: subgrid;
   align-items: baseline;
+}
+
+.datos--frases .datos__fila {
+  display: flex;
+  gap: var(--s-2);
 }
 
 .datos__cifra {

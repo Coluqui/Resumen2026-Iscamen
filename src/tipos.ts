@@ -39,6 +39,8 @@ export interface Titulo {
   lineas: string[];
   /** Índice de la línea protagonista dentro de `lineas` (define el cuadro invisible). */
   protagonista: number;
+  /** Índice de la línea que va en verde claro. Solo en la portada y el cierre. */
+  destacada?: number;
 }
 
 export interface Cifra {
