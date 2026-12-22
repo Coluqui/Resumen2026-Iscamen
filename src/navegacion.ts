@@ -523,6 +523,8 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     const accion = acciones[evento.key];
     if (!accion) return;
     evento.preventDefault();
+    // Con la tecla apretada, un solo paso: si no, saltea capítulos y llena el historial.
+    if (evento.repeat) return;
     accion();
   });
 
@@ -534,6 +536,8 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     type: "wheel",
     tolerance: RUEDA.tolerancia,
     preventDefault: true,
+    // Ctrl + rueda (o pellizcar en el trackpad) es el zoom del navegador: no se toca.
+    ignoreCheck: (evento) => (evento as WheelEvent).ctrlKey,
     onChange(self) {
       if (ruedaBloqueada) return;
       const delta = Math.abs(self.deltaX) > Math.abs(self.deltaY) ? self.deltaX : self.deltaY;
