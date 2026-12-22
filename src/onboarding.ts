@@ -201,16 +201,17 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
 
     const texto = segunDispositivo(conocido ? textos.deslizarCorto : textos.deslizar);
     // Fuera de la portada solo hay lugar para una línea sin tapar contenido.
+    const clase = enPortada ? "" : "indicacion--chica";
     const textoSub = enPortada && !conocido ? segunDispositivo(textos.deslizarSub) : "";
 
     // Movimiento reducido: solo el texto fijo, con la flecha quieta.
     if (reducido.matches) {
-      guion.call(() => mostrar(texto, textoSub), undefined, 0.01);
+      guion.call(() => mostrar(texto, textoSub, clase), undefined, 0.01);
       if (conocido) guion.call(ocultar, undefined, GUION.visitaCorta);
       return;
     }
     if (enPortada) entradaPortada();
-    guion.call(() => mostrar(texto, textoSub), undefined, GUION.indicacion);
+    guion.call(() => mostrar(texto, textoSub, clase), undefined, GUION.indicacion);
     if (conocido) {
       guion.call(ocultar, undefined, GUION.indicacion + GUION.visitaCorta);
       return;
