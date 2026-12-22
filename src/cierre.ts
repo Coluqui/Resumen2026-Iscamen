@@ -1,16 +1,16 @@
-// Cierre (04-composicion.md): el logo entra una sola vez, la primera vez que se llega.
+// Cierre (04-composicion.md): los logos entran juntos, una sola vez, la primera vez que se llega.
 import { gsap } from "gsap";
 
 const NOMBRE_EN = 0.15;
 const leerToken = (nombre: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nombre));
 const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/** Oculta el logo y devuelve la función que lo hace entrar. */
+/** Oculta los logos y devuelve la función que los hace entrar. */
 export function prepararLogo(panel: HTMLElement): () => void {
-  const parte = (nombre: string) => panel.querySelector(`.logo__${nombre}`);
+  const parte = (nombre: string) => [...panel.querySelectorAll(`.logo--cierre .logo__${nombre}`)];
   const [simbolo, nombre] = [parte("simbolo"), parte("nombre")];
-  if (reducido.matches || !simbolo || !nombre) return () => undefined;
-  gsap.set([simbolo, nombre], { opacity: 0 });
+  if (reducido.matches || simbolo.length === 0) return () => undefined;
+  gsap.set([...simbolo, ...nombre], { opacity: 0 });
   let entro = false;
   return () => {
     if (entro) return;

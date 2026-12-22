@@ -101,4 +101,4 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 - [ ] Selección final de fotos y videos (tratados en Photoshop)
 - [ ] Dominio y hosting
 - [ ] Textos finales
-- [ ] Logos que van al cierre (¿ISCAMEN solo, o también Gobierno de Mendoza?)
+- [x] Logos que van al cierre: ISCAMEN y Gobierno de Mendoza

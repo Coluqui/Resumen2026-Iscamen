@@ -124,6 +124,11 @@
   font-synthesis: none;
 }
 
+/* En la portada y el cierre el título usa 3 de las 4 columnas: el mismo ancho que en los capítulos. */
+.capitulo:is([data-tipo="portada"], [data-tipo="cierre"]) .titulo {
+  grid-column: 1 / span 3;
+}
+
 .titulo__linea {
   display: block;
   white-space: nowrap;

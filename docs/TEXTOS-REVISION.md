@@ -178,7 +178,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 |---|---|
 | Título | SEGUIMOS / **CUIDANDO** / MENDOZA |
 | Bajada | Gracias por recorrer nuestro 2026. |
-| Logos | ISCAMEN (falta definir si va también Gobierno de Mendoza) |
+| Logos | ISCAMEN y Gobierno de Mendoza |
 | Enlace | Conocé más → https://www.iscamen.com.ar |
 | Texto para compartir | Mirá el Resumen 2026 de ISCAMEN · #ISCAMEN2026 |
 
@@ -200,7 +200,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 
 ## Pendientes ⚠
 1. ~~**Mosca estéril:** período de los 1.316.139.924 exportados.~~ Confirmado por Franco el 22/12/2026: son solo de 2026.
-2. **Logos del cierre:** ¿solo ISCAMEN o también Gobierno de Mendoza?
+2. ~~**Logos del cierre.**~~ Definido por Franco el 22/12/2026: ISCAMEN y Gobierno de Mendoza.
 3. **Fotos (etapa 6):** revisar los textos alternativos. Sin usar en la carpeta: `Biocontenedores 1.jpg` (se ven menores y no hay autorización de imagen), `Exportación.jpg` y `Exportación 2.jpg` (Adiviná va sin fotos).
 4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 13), qué es la crisopa (05), qué son los Biocontenedores (07) y para qué sirve el Laboratorio de Cannabis y Cáñamo (11).
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta al capítulo 03.

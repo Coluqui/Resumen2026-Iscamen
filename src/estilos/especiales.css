@@ -162,21 +162,41 @@
 
 /* ---------- Cierre ---------- */
 
+/* Cuatro bloques (título, bajada, logos y botones) con el mismo aire entre ellos. */
+.capitulo[data-tipo="cierre"] .capitulo__contenido {
+  grid-template-rows: repeat(4, auto);
+  align-content: space-evenly;
+}
+
+.capitulo[data-tipo="cierre"] .capitulo__contenido > * {
+  grid-row: auto;
+  margin-block: 0;
+}
+
+.capitulo[data-tipo="cierre"] .bajada {
+  text-wrap: balance;
+}
+
+/* Orden vertical del Manual (p. 7): ISCAMEN y, a la derecha, Mendoza. */
 .capitulo__contenido > .logo--cierre {
-  /* Centrado entre la bajada y los botones, con el mismo aire arriba y abajo. */
-  grid-row: 7;
-  place-self: center;
-  margin-bottom: 0;
-  padding-block: var(--s-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-7);
 }
 
 .logo--cierre svg {
-  display: block;
+  flex: none;
+  /* El nombre entra desde abajo: sin esto se vería cortado. */
+  overflow: visible;
   width: var(--logo-cierre);
 }
 
+.logo--cierre svg + svg {
+  width: var(--logo-mendoza);
+}
+
 .acciones {
-  grid-row: 8;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -255,9 +275,4 @@
   .compartir:active {
     transform: none;
   }
-}
-
-/* En el cierre, el aire elástico es la fila del logo: así su alto cuenta al ajustar el capítulo. */
-.capitulo__contenido:has(> .logo--cierre) {
-  grid-template-rows: auto auto auto auto auto 0 minmax(auto, 1fr) auto;
 }

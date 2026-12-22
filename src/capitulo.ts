@@ -10,6 +10,7 @@ import { crearAdivina } from "./adivina";
 import { formatearCifra } from "./contador";
 import logoIscamen from "./logos/iscamen-horizontal.svg?raw";
 import logoIscamenVertical from "./logos/iscamen-vertical.svg?raw";
+import logoMendoza from "./logos/mendoza-vertical.svg?raw";
 import { type AnclaMancha, medirAncla, medirAnclaVelada } from "./manchas";
 import { crearFoto } from "./medios";
 import { prepararTarjetas } from "./secuencia";
@@ -81,8 +82,8 @@ function crearRotulo(capitulo: Capitulo): HTMLElement {
   return rotulo;
 }
 
-/** Logos por el nombre que usa contenido.json. Son SVG propios, en línea para tomar el verde del token. */
-const LOGOS: Record<string, string> = { iscamen: logoIscamen, "iscamen-vertical": logoIscamenVertical };
+/** Logos por el nombre que usa contenido.json. En línea: los de ISCAMEN toman el verde del token; el de Mendoza trae sus colores. */
+const LOGOS: Record<string, string> = { iscamen: logoIscamen, "iscamen-vertical": logoIscamenVertical, "mendoza-vertical": logoMendoza };
 
 function crearLogos(nombres: string[], enCierre = false): HTMLElement {
   const logos = elemento("div", `logo${enCierre ? " logo--cierre" : ""}`);

@@ -1,15 +1,36 @@
 /* Onboarding (07-onboarding.md). Nada recibe toques: el tap pasa siempre al capítulo. */
 
-/* La portada reserva el lugar de la indicación de dos líneas, siempre: sin saltos de layout. */
-.capitulo[data-id="portada"] .capitulo__contenido {
-  padding-bottom: calc(var(--zona-abajo) + var(--lh-cuerpo) + var(--s-3));
+/* El mismo aire entre la foto, la indicación y el indicador de capítulos. */
+:root {
+  --indicacion-aire: var(--s-6);
+  --indicacion-abajo: calc((var(--zona-abajo) + env(safe-area-inset-bottom) + var(--barra-progreso)) / 2 + var(--indicacion-aire));
 }
 
-/* Apoyada sobre el indicador de capítulos. Una línea entra justa en la zona reservada. */
+.capitulo[data-id="portada"] {
+  --ritmo-medios: var(--s-5);
+}
+
+/* Pantallas bajas (menos de 2,1 veces su ancho de alto, como en capitulo.ts): un escalón menos, para la foto. */
+@media (min-aspect-ratio: 10 / 21) {
+  :root {
+    --indicacion-aire: var(--s-5);
+  }
+
+  .capitulo[data-id="portada"] {
+    --ritmo-medios: var(--s-4);
+  }
+}
+
+/* La portada reserva el lugar de la indicación de dos líneas, siempre: sin saltos de layout. */
+.capitulo[data-id="portada"] .capitulo__contenido {
+  padding-bottom: calc(var(--indicacion-abajo) + var(--t-rotulo) + var(--lh-cuerpo) + var(--indicacion-aire));
+}
+
+/* Sobre el indicador de capítulos. */
 .indicacion {
   position: absolute;
   inset-inline: var(--grilla-margen);
-  bottom: calc((var(--zona-abajo) + env(safe-area-inset-bottom) + var(--barra-progreso)) / 2 + var(--s-1));
+  bottom: var(--indicacion-abajo);
   text-align: center;
   opacity: 0;
   pointer-events: none;

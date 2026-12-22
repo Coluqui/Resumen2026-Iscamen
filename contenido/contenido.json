@@ -275,7 +275,7 @@
       "tipo": "cierre",
       "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1, "destacada": 2 },
       "bajada": "Gracias por recorrer nuestro 2026.",
-      "logos": ["iscamen-vertical"],
+      "logos": ["iscamen-vertical", "mendoza-vertical"],
       "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },
       "compartir": {
         "texto": "Mirá el Resumen 2026 de ISCAMEN",
