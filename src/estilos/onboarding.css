@@ -6,7 +6,10 @@
   --indicacion-abajo: calc((var(--zona-abajo) + env(safe-area-inset-bottom) + var(--barra-progreso)) / 2 + var(--indicacion-aire));
 }
 
-.capitulo[data-id="portada"] {
+/* En la portada el aire no se compacta: se achica la foto. */
+.capitulo[data-id="portada"][data-ajuste] {
+  --ritmo-titulo: var(--s-5);
+  --ritmo-bajada: var(--s-5);
   --ritmo-medios: var(--s-5);
 }
 
@@ -16,7 +19,9 @@
     --indicacion-aire: var(--s-5);
   }
 
-  .capitulo[data-id="portada"] {
+  .capitulo[data-id="portada"][data-ajuste] {
+    --ritmo-titulo: var(--s-4);
+    --ritmo-bajada: var(--s-4);
     --ritmo-medios: var(--s-4);
   }
 }

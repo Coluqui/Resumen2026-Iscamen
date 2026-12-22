@@ -87,8 +87,8 @@
 
   /* Logo */
   --logo-portada: 200px;  /* ancho del logo horizontal en la portada */
-  --logo-cierre: 140px;   /* ancho del logo vertical en el cierre */
-  --logo-mendoza: 78px;   /* el de Mendoza: 0,56 del de ISCAMEN, la relación del Manual (p. 7) */
+  --logo-cierre: 120px;   /* ancho del logo vertical en el cierre */
+  --logo-mendoza: 58px;   /* ancho del de Mendoza: más angosto, para que los dos pesen parecido */
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
