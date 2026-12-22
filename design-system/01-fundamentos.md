@@ -22,15 +22,16 @@ Es el recurso protagonista. Una forma orgánica de color que vive detrás del co
 ## Tipografía
 | Rol | Token | Fuente / peso | Tamaño / interlineado |
 |---|---|---|---|
-| Cifra héroe | `--t-cifra` | Bebas Pro Black | `clamp(88px, 30vw, 160px)` / 0.85 |
-| Título protagonista | `--t-titulo-xl` | Bebas Pro Bold | se calcula para llenar la columna maestra |
-| Título secundario | `--t-titulo` | Bebas Pro Bold | se calcula según la protagonista |
-| Rótulo de capítulo | `--t-rotulo` | Bebas Pro Bold | 18 px, tracking +0.08em, mayúsculas |
-| Conector ("DE", "Y") | `--t-conector` | Bebas Pro Bold | 28 px, verde claro, filete arriba |
+| Cifra héroe | `--t-cifra` | Bebas Neue | `clamp(88px, 30vw, 160px)` / 0.85 |
+| Título protagonista | `--t-titulo-xl` | Bebas Neue | se calcula para llenar la columna maestra |
+| Título secundario | `--t-titulo` | Bebas Neue | se calcula según la protagonista |
+| Rótulo de capítulo | `--t-rotulo` | Bebas Neue | 18 px, tracking +0.08em, mayúsculas |
+| Conector ("DE", "Y") | `--t-conector` | Bebas Neue | 28 px, verde claro, filete arriba |
 | Bajada | `--t-bajada` | Rubik Medium | 20 / 28 |
 | Cuerpo | `--t-cuerpo` | Rubik Regular | 16 / 24 (piso) |
 | Fuente del dato / epígrafe | `--t-nota` | Rubik Regular | 14 / 20 (única excepción) |
 
+- **Bebas Neue** reemplaza a Bebas Pro por decisión de Franco Colucci (22/12/2026). Es de uso libre y tiene un solo peso: la jerarquía de los títulos la dan el tamaño y el color.
 - Para resaltar en el cuerpo, se pasa a Rubik SemiBold o Bold.
 - **Texto en negativo** (blanco sobre la mancha): un peso más.
 - Las cifras van con `font-variant-numeric: tabular-nums` y punto de miles (130.000).

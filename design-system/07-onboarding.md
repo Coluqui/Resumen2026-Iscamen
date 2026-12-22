@@ -14,7 +14,7 @@
 | 1400 | **Asomada:** la timeline maestra avanza sola hasta el 14 % del camino hacia el capítulo 1 (600 ms, `iscaInOut`), con todas las capas a su velocidad de parallax: la mancha se queda atrás, la foto se desplaza en su marco y asoma el borde del capítulo 1 |
 | 2000 | Vuelve a la portada con un rebote suave (500 ms, `iscaOut` con un 4 % de sobrepaso) |
 | 1400 | Al mismo tiempo aparece el **ícono de gesto** (un dedo, del set de íconos) que recorre de derecha a izquierda con una estela punteada, sincronizado con la asomada |
-| 1600 | Aparece la indicación de texto: rótulo **"DESLIZÁ PARA EMPEZAR"** (Bebas Pro, 18 px) y debajo "y tocá para ir descubriendo" (Rubik, 16 px), en la zona inferior y sobre el indicador de capítulos |
+| 1600 | Aparece la indicación de texto: rótulo **"DESLIZÁ PARA EMPEZAR"** (Bebas Neue, 18 px) y debajo "y tocá para ir descubriendo" (Rubik, 16 px), en la zona inferior y sobre el indicador de capítulos |
 
 - Si en **4 segundos** no hay interacción, la asomada se repite **una sola vez más**. Después, la indicación queda quieta (sin loops infinitos).
 - La flecha del rótulo tiene un desplazamiento sutil de 4 px cada 3 segundos, solo mientras no haya interacción.
@@ -26,7 +26,7 @@
 
 ## Paso 3: enseñar a descubrir (capítulo 1)
 - El capítulo 1 llega velado. A los 600 ms de llegar aparece un **velo blanco transparente** (`--velo-opacidad`) sobre todo el capítulo, menos la pregunta, que queda a pleno.
-- Sobre la mancha, el **ícono de gesto grande** (96 px) toca dos veces, con un círculo verde claro que se expande, y queda quieto. Debajo, **"TOCÁ PARA DESCUBRIR"** (Bebas Pro, `--t-ensenanza`).
+- Sobre la mancha, el **ícono de gesto grande** (96 px) toca dos veces, con un círculo verde claro que se expande, y queda quieto. Debajo, **"TOCÁ PARA DESCUBRIR"** (Bebas Neue, `--t-ensenanza`).
 - El velo no recibe toques: el primer tap descubre el capítulo y el velo se va en 150 ms. **No vuelve a aparecer en los capítulos siguientes.**
 - Si la persona desliza sin descubrir, no pasa nada malo: en el capítulo 2 la indicación de tap aparece una última vez, más chica.
 

@@ -9,7 +9,7 @@
 ## 1. Qué es
 Un **resumen del año** de ISCAMEN (Instituto de Sanidad y Calidad Agropecuaria Mendoza) en una landing interactiva para abrir desde el celular. Cuenta lo que hizo el Instituto en 2026, con datos, imágenes y algún video. El usuario lo va **descubriendo** a medida que baja y toca.
 
-No es un "wrapped" ni copia ese formato. Es un resumen institucional con identidad propia: fondo blanco, el color dentro de "la mancha", Bebas Pro, Rubik y estilo grabado.
+No es un "wrapped" ni copia ese formato. Es un resumen institucional con identidad propia: fondo blanco, el color dentro de "la mancha", Bebas Neue, Rubik y estilo grabado.
 
 ## 2. Objetivos
 | Objetivo | Cómo lo medimos |
@@ -82,7 +82,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 - **Vite + TypeScript**, sin framework (es una sola página, y así queda más liviana).
 - **GSAP**, con Draggable, Inertia, Observer, MorphSVG, SplitText, CustomEase y Flip. No se suman otras librerías de animación ni de carrusel.
 - **Sharp** para las imágenes y **FFmpeg** para los videos, con el script `scripts/optimizar-medios.mjs`.
-- Fuentes: Rubik (Google Fonts) y Bebas Pro (kit de Adobe Fonts).
+- Fuentes: Rubik y Bebas Neue (Google Fonts).
 
 ## 9. Riesgos
 | Riesgo | Mitigación |
@@ -93,7 +93,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 | Contenido que no entra en celulares chicos | Reglas de ajuste del panel (ver `04-composicion.md`) |
 | Las cifras pueden llegar tarde | Contenido separado del código en `contenido.json` |
 | Imágenes muy pesadas | Script de optimización obligatorio y presupuesto de peso por sección |
-| Licencia web de Bebas Pro | Usar el kit de Adobe Fonts; si no se puede, elegir una alternativa aprobada |
+| Licencia web de Bebas Pro | Resuelto el 22/12/2026: Franco aprobó Bebas Neue, que es de uso libre |
 
 ## 10. Pendientes
 - [ ] Pendientes de confirmación de `docs/DATOS-2026.md` (período de la mosca estéril, programa de mosquito, unidades de agroecología, barreras sanitarias)

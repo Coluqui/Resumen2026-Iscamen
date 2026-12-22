@@ -1,5 +1,5 @@
 /* Base: tokens y reset mínimo. Todos los valores salen de tokens.css.
-   Las fuentes (Rubik y Bebas Pro) se cargan con <link> en index.html, no con @import,
+   Las fuentes (Rubik y Bebas Neue) se cargan con <link> en index.html, no con @import,
    para que no frenen el primer render ni el arranque del JS. */
 
 @import "../../design-system/tokens.css";

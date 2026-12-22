@@ -21,8 +21,8 @@
   --granulado-opacidad: 0.08;
 
   /* Tipografía
-     Bebas Pro: verificá el nombre CSS exacto del kit de Adobe Fonts */
-  --f-titulo: "bebas-neue-pro", "Bebas Neue Pro", "Bebas Pro", "Bebas Neue", Impact, sans-serif;
+     Bebas Neue tiene un solo peso: en los títulos, --w-bold y --w-black se ven iguales */
+  --f-titulo: "Bebas Neue", Impact, sans-serif;
   --f-cuerpo: "Rubik", system-ui, sans-serif;
 
   --w-regular: 400;
