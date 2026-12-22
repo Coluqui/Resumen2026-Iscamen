@@ -29,7 +29,11 @@
   font-synthesis: none;
 }
 
-/* Fuera de la portada comparte la zona de abajo con la nota: más chica, para no tocarla. */
+/* Fuera de la portada va más chica y debajo del indicador de capítulos: arriba está la nota. */
+.indicacion--chica {
+  bottom: calc((var(--zona-abajo) + env(safe-area-inset-bottom) - var(--barra-progreso)) / 2 - var(--s-1) - var(--t-cuerpo));
+}
+
 .indicacion--chica .indicacion__rotulo {
   height: var(--t-cuerpo);
   font-size: var(--t-cuerpo);
