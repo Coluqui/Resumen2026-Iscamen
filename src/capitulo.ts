@@ -32,8 +32,8 @@ const AJUSTES = ["imagen-1-1", "bajada-chica", "ritmo-compacto", "datos-chicos",
  * lugar es para la foto (o la mancha, si no hay). Depende de la pantalla y no del capítulo, así todos se comportan igual.
  */
 const PANTALLA_BAJA = 2.1;
-/** Por debajo de esta fracción de la columna, la principal no aguanta secundarias encima. */
-const MINIMO_CON_SECUNDARIAS = 0.75;
+/** Si la principal es más baja que esta fracción de la columna, no aguanta secundarias encima. */
+const MINIMO_CON_SECUNDARIAS = 0.5;
 /**
  * Alto mínimo para la mancha en los capítulos sin fotos, como fracción del ancho. Si no llega, en
  * Adiviná se compacta el ritmo.
@@ -137,6 +137,13 @@ function crearContadorFotos(textos: TextosNavegacion): HTMLElement {
   return boton;
 }
 
+/** Botón redondo, solo con su ícono: el nombre se ve al pasar el mouse o con el foco, y siempre lo dice el lector. */
+function redondo<E extends HTMLElement>(control: E, icono: Element, texto: string): E {
+  control.classList.add("redondo");
+  control.append(icono, elemento("span", "redondo__texto", texto));
+  return control;
+}
+
 function crearAcciones(capitulo: Capitulo): HTMLElement {
   const acciones = elemento("div", "acciones");
   if (capitulo.compartir) {
@@ -144,26 +151,19 @@ function crearAcciones(capitulo: Capitulo): HTMLElement {
     boton.type = "button";
     const iconos = elemento("span", "compartir__iconos");
     iconos.append(crearIconoUI("ic-compartir", "compartir__icono"), crearIconoUI("ic-check", "compartir__check"));
-    boton.append(iconos, elemento("span", "compartir__texto", capitulo.compartir.boton));
-    // Reserva el ancho del texto más largo (salvo el del error, que es raro): el botón no cambia de tamaño ni empuja al enlace.
-    const { boton: texto, compartido, copiado } = capitulo.compartir;
-    // Un renglón por texto: la columna toma el ancho del mayor (especiales.css).
-    boton.dataset.reserva = [texto, compartido, copiado].join("\n");
-    acciones.append(boton);
+    acciones.append(redondo(boton, iconos, capitulo.compartir.boton));
+  }
+  if (capitulo.volver) {
+    const boton = elemento("button", "volver");
+    boton.type = "button";
+    acciones.append(redondo(boton, crearIconoUI("ic-flecha", "volver__icono"), capitulo.volver));
   }
   if (capitulo.enlace) {
-    const enlace = elemento("a", "enlace", capitulo.enlace.texto);
+    const enlace = elemento("a", "enlace");
     Object.assign(enlace, { href: capitulo.enlace.url, target: "_blank", rel: "noopener" });
-    acciones.append(enlace);
+    acciones.append(redondo(enlace, crearIconoUI("ic-info", "enlace__icono"), capitulo.enlace.texto));
   }
   return acciones;
-}
-
-function crearVolver(texto: string): HTMLElement {
-  const boton = elemento("button", "volver");
-  boton.type = "button";
-  boton.append(crearIconoUI("ic-flecha", "volver__icono"), elemento("span", "volver__texto", texto));
-  return boton;
 }
 
 function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
@@ -276,7 +276,6 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   if (capitulo.tipo === "cierre") {
     if (capitulo.logos) contenido.append(crearLogos(capitulo.logos, true));
     contenido.append(crearAcciones(capitulo));
-    if (capitulo.volver) contenido.append(crearVolver(capitulo.volver));
   }
 
   panel.append(contenido);
@@ -359,6 +358,7 @@ function agregarAjuste(panel: HTMLElement, ajuste: string): void {
 export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   panel.dataset.ajuste = "";
   panel.style.removeProperty("--medio-lado");
+  panel.style.removeProperty("--medio-alto");
 
   const contenido = panel.querySelector<HTMLElement>(".capitulo__contenido");
   const titulo = panel.querySelector<HTMLElement>(".titulo");
@@ -388,12 +388,17 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
       if (!principal) break;
       // Nunca negativo: CSS lo descartaría y la imagen volvería a su tamaño completo, tapando la nota.
       const lado = Math.max(0, Math.floor(principal.getBoundingClientRect().height - sobra));
-      panel.style.setProperty("--medio-lado", `${lado}px`);
+      // La portada achica la foto entera (pedido de Franco); los capítulos conservan el ancho.
+      if (panel.dataset.tipo === "portada") panel.style.setProperty("--medio-lado", `${lado}px`);
+      else {
+        panel.style.setProperty("--medio-alto", `${lado}px`);
+        agregarAjuste(panel, "foto-apaisada");
+      }
     }
     agregarAjuste(panel, ajuste);
   }
 
-  if (principal && principal.getBoundingClientRect().width < ancho * MINIMO_CON_SECUNDARIAS) agregarAjuste(panel, "sin-secundaria");
+  if (principal && principal.getBoundingClientRect().height < ancho * MINIMO_CON_SECUNDARIAS) agregarAjuste(panel, "sin-secundaria");
 
   if (panel.dataset.tipo === "interactivo") {
     const arriba = panel.querySelector(".bajada")?.getBoundingClientRect().bottom ?? 0;

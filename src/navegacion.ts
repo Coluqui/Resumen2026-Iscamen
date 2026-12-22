@@ -493,6 +493,11 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     if (!activar({ x, y })) paso(1);
   }
 
+  /** Las flechas hacen lo mismo que el tap: sin esto pasaban de largo y las fotos no se veían nunca. */
+  function adelante(): void {
+    if (!activar()) paso(1);
+  }
+
   function activar(punto?: { x: number; y: number }): boolean {
     if (!alTocar?.(destino, punto)) return false;
     // Si el toque frenó una transición, sigue hacia su destino mientras se descubre.
@@ -517,7 +522,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
     const objetivo = evento.target instanceof Element ? evento.target : null;
     if (objetivo?.closest("input, textarea, select, [contenteditable]")) return;
     const acciones: Record<string, () => void> = {
-      ArrowRight: () => paso(1),
+      ArrowRight: adelante,
       ArrowLeft: () => paso(-1),
       Home: () => irA(0),
       End: () => irA(ultimo),
@@ -581,7 +586,7 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
 
   return {
     irA,
-    avanzar: () => paso(1),
+    avanzar: adelante,
     retroceder: () => paso(-1),
     asomar,
     abrirMancha,

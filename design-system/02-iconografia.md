@@ -11,7 +11,7 @@
 ## Tamaños
 | Tamaño | Uso | Capas |
 |---|---|---|
-| 24 px | Interfaz: compartir, cerrar, flechas, sonido | Solo contorno |
+| 24 px | Interfaz: compartir, más información, cerrar, flechas, sonido | Solo contorno |
 | 48 px | Junto a cifras y rótulos | Las tres capas |
 | 96 px | Ilustrativo, dentro de un capítulo | Las tres capas |
 

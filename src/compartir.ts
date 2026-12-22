@@ -29,7 +29,7 @@ async function compartir(datos: ShareData): Promise<Resultado> {
 }
 
 export function iniciarCompartir(boton: HTMLButtonElement, datos: Compartir, meta: Meta, anunciar: (texto: string) => void): void {
-  const texto = boton.querySelector<HTMLElement>(".compartir__texto");
+  const texto = boton.querySelector<HTMLElement>(".redondo__texto");
   const icono = boton.querySelector(".compartir__icono");
   const check = boton.querySelector(".compartir__check");
   const trazo = boton.querySelector(".compartir__check path");
@@ -39,6 +39,7 @@ export function iniciarCompartir(boton: HTMLButtonElement, datos: Compartir, met
   let vuelta: gsap.core.Tween | null = null;
 
   function volver(): void {
+    boton.toggleAttribute("data-confirma", false);
     if (texto) texto.textContent = datos.boton;
     gsap.set(check, { opacity: 0 });
     gsap.set(icono, { opacity: 1 });
@@ -50,6 +51,8 @@ export function iniciarCompartir(boton: HTMLButtonElement, datos: Compartir, met
     vuelta?.kill();
     const mensaje = datos[resultado];
     texto.textContent = mensaje;
+    // En el celular no hay hover: la confirmación se muestra sola.
+    boton.toggleAttribute("data-confirma", true);
     anunciar(mensaje);
     if (resultado !== "error") {
       const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

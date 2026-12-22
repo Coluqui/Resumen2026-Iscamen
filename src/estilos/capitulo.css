@@ -238,6 +238,7 @@
 .medio {
   position: relative;
   overflow: hidden;
+  border-radius: var(--radio-foto);
 }
 
 /* Solo si falta optimizar una foto: marco gris y un rayado con el nombre del archivo. */
@@ -325,6 +326,12 @@
 
 .capitulo[data-ajuste~="imagen-1-1"] .medio--principal {
   aspect-ratio: var(--ratio-secundaria);
+}
+
+/* La foto conserva el ancho de la columna y cede alto: se ve más que un cuadrado chico. */
+.capitulo[data-ajuste~="foto-apaisada"] :is(.medio--principal, .medio--tarjeta) {
+  height: var(--medio-alto);
+  aspect-ratio: auto;
 }
 
 .capitulo[data-ajuste~="sin-secundaria"] .medio--secundaria {

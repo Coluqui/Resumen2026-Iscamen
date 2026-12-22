@@ -313,7 +313,7 @@
       "bajada": "Gracias por recorrer nuestro 2026.",
       "logos": ["iscamen-vertical", "mendoza-vertical"],
       "volver": "Volver al inicio",
-      "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },
+      "enlace": { "texto": "Conocé más", "url": "https://iscamen.com.ar" },
       "compartir": {
         "texto": "Mirá el Resumen 2026 de ISCAMEN",
         "boton": "Compartir",

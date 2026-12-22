@@ -9,10 +9,11 @@ Un solo protagonista por momento. Nunca se anima nada sin motivo.
 |---|---|---|
 | **Tap** en cualquier lugar (o en el disparador) | Lo descubre | Avanza, desde cualquier lado de la pantalla |
 | **Swipe horizontal** | Solo vuelve. Hacia adelante resiste y regresa | igual |
-| **Teclado** (escritorio) | Enter o espacio: descubre · ← →: navegan | ← →: navegan |
+| **Teclado** (escritorio) | Enter, espacio o →: descubre · ←: vuelve | →: avanza · ←: vuelve |
 | **Rueda o trackpad** (escritorio) | Solo vuelve (GSAP Observer), un capítulo por gesto | igual |
 
 - **Un tap es un tap:** el dedo se puede correr hasta 10 px. El slider, Compartir y los enlaces hacen lo suyo y no avanzan. (Tap para avanzar y swipe para volver: pedido de Franco del 22/12/2026.)
+- **Las flechas de pantalla y → hacen lo mismo que el tap:** primero descubren y después avanzan. Si pasaran de largo, las fotos no se verían nunca.
 - **Interrumpible:** un tap durante una coreografía la completa al instante (`tl.progress(1)`). Un swipe durante una transición la redirige. Nunca se bloquea el input.
 - **No hay scroll vertical.** Cada capítulo entra completo en `100svh`.
 - **Estado en la URL** (`#capitulo-3`): al recargar o compartir se abre en ese capítulo, y el botón Atrás del navegador vuelve al capítulo anterior.
@@ -85,7 +86,8 @@ Las duraciones se leen siempre con `leerDuracion()` de `src/tokens.ts`: el build
 | Feedback de tap | Un círculo verde claro muy sutil se expande desde el punto del toque (de 0.6 a 1, con opacidad de 0.25 a 0, en 300 ms). Así el usuario sabe que el tap se registró |
 | Disparador del capítulo 1 | No se mueve. El tap lo enseña el velo, con el dedo que toca dos veces sobre la mancha (ver `07-onboarding.md`, paso 3) |
 | Indicador de capítulos | Abajo, segmentos de 3 px: el activo en verde claro y el resto en negro al 15 %. Se actualiza en vivo durante el arrastre |
-| Botón Compartir | 0.97 al presionar; al compartir, el ícono confirma con un check que se dibuja en 250 ms |
+| Botones del cierre | 0.97 al presionar, y el nombre aparece en `--d-micro` con el mouse o el foco |
+| Botón Compartir | al compartir, el ícono confirma con un check que se dibuja en 250 ms |
 | Slider "Adiviná" | Mientras se arrastra el slider, el swipe de capítulo se desactiva. Al soltar, una vibración de 8 ms (`navigator.vibrate`, solo Android) y se revela la cifra real con contador |
 | Hover | Solo dentro de `@media (hover: hover) and (pointer: fine)` |
 

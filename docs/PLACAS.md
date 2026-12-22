@@ -362,10 +362,9 @@ No lleva fotos.
 | Título | SEGUIMOS / CUIDANDO / MENDOZA |
 | Bajada | Gracias por recorrer nuestro 2026. |
 | Logos | ISCAMEN vertical y Gobierno de Mendoza vertical |
-| Botón | Compartir |
+| Botones | Tres redondos, solo con ícono: Compartir, Volver al inicio y Conocé más |
 | Texto al compartir | Mirá el Resumen 2026 de ISCAMEN |
-| Enlace | Conocé más (https://www.iscamen.com.ar) |
-| Botón chico | Volver al inicio |
+| Enlace | Conocé más (https://iscamen.com.ar) |
 
 **Fotos**
 

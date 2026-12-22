@@ -74,6 +74,9 @@
   --ratio-secundaria: 1 / 1;
   --ratio-galeria: 3 / 4;
 
+  /* Esquinas de las fotos */
+  --radio-foto: 8px;
+
   /* Secuencia M4 y Adiviná */
   --slider-pulgar: 32px;
   --slider-riel: 8px;
@@ -82,8 +85,8 @@
   --velo-opacidad: 72%;   /* el velo blanco que enseña a tocar (07-onboarding.md) */
   --t-ensenanza: 36px;
 
-  /* Botón chico (el área de toque sigue siendo de 48 px) */
-  --boton-chico: 40px;
+  /* Botones redondos del cierre */
+  --boton-redondo: 48px;
 
   /* Logo */
   --logo-portada: 200px;  /* ancho del logo horizontal en la portada */
@@ -115,6 +118,13 @@
   /* Zonas reservadas del panel */
   --zona-arriba: calc(56px + env(safe-area-inset-top));
   --zona-abajo: calc(48px + env(safe-area-inset-bottom));
+}
+
+/* Escritorio: en una notebook baja la columna se angosta con el alto, así los títulos no le comen el lugar a las fotos. */
+@media (min-width: 640px) {
+  :root {
+    --ancho-max: clamp(320px, 56svh, 480px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

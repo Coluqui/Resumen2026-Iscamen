@@ -162,9 +162,9 @@
 
 /* ---------- Cierre ---------- */
 
-/* Cinco bloques (título, bajada, logos, botones y volver) con el mismo aire entre ellos. */
+/* Cuatro bloques (título, bajada, logos y botones) con el mismo aire entre ellos. */
 .capitulo[data-tipo="cierre"] .capitulo__contenido {
-  grid-template-rows: repeat(5, auto);
+  grid-template-rows: repeat(4, auto);
   align-content: space-evenly;
 }
 
@@ -196,66 +196,65 @@
   width: var(--logo-mendoza);
 }
 
-/* Pantallas bajas (como en onboarding.css): logos un poco más chicos y menos margen arriba, para el aire. */
-@media (min-aspect-ratio: 10 / 21) {
-  .capitulo[data-tipo="cierre"] .capitulo__contenido {
-    padding-top: calc(var(--s-6) + env(safe-area-inset-top));
-  }
-
-  .logo--cierre svg {
-    width: calc(var(--logo-cierre) * 5 / 6);
-  }
-
-  .logo--cierre svg + svg {
-    width: calc(var(--logo-mendoza) * 5 / 6);
-  }
-}
-
+/* Tres botones redondos, centrados y solo con ícono. */
 .acciones {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
+  justify-content: center;
+  gap: var(--s-5);
 }
 
-.compartir {
+.redondo {
   position: relative;
-  display: inline-grid;
-  grid-template-columns: auto auto;
-  align-content: center;
-  align-items: center;
-  column-gap: var(--s-2);
-  height: var(--boton-chico);
-  padding-inline: var(--s-4);
+  display: grid;
+  place-items: center;
+  width: var(--boton-redondo);
+  height: var(--boton-redondo);
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: var(--c-verde);
   color: var(--c-blanco);
-  font-weight: var(--w-semibold);
+  text-decoration: none;
   transition: transform var(--d-micro) var(--ease-out);
 }
 
-/* El área de toque: 48 px de alto. */
-.compartir::before {
-  content: "";
-  position: absolute;
-  inset: calc((var(--boton-chico) - var(--s-7)) / 2) 0;
-}
-
-.compartir:active {
+.redondo:active {
   transform: scale(0.97);
 }
 
-.compartir__texto {
-  text-align: left;
+.redondo .icono {
+  color: inherit;
 }
 
-.compartir::after {
-  content: attr(data-reserva) / "";
-  white-space: pre;
-  grid-column: 2;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
+/* El nombre, debajo del botón: con el mouse, con el foco o como confirmación de Compartir. */
+.redondo__texto {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--c-negro);
+  font-size: var(--t-cuerpo);
+  line-height: var(--lh-cuerpo);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--d-micro) var(--ease-out);
+}
+
+.redondo:focus-visible .redondo__texto,
+.redondo[data-confirma] .redondo__texto {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .redondo:hover .redondo__texto {
+    opacity: 1;
+  }
+
+  /* Un solo nombre a la vez. */
+  .acciones:has(.redondo:hover) .redondo:not(:hover) .redondo__texto {
+    opacity: 0;
+  }
 }
 
 .compartir__iconos {
@@ -264,61 +263,18 @@
 
 .compartir__iconos > .icono {
   grid-area: 1 / 1;
-  color: inherit;
 }
 
 .compartir__check {
   opacity: 0;
 }
 
-/* Volver al inicio: chico y centrado, el último bloque. */
-.volver {
-  position: relative;
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--c-negro);
-  line-height: var(--lh-cuerpo);
-  transition: transform var(--d-micro) var(--ease-out);
-}
-
-/* El área de toque: 48 px de alto. */
-.volver::before {
-  content: "";
-  position: absolute;
-  inset: calc((var(--lh-cuerpo) - var(--s-7)) / 2) calc(var(--s-3) * -1);
-}
-
-.volver:active {
-  transform: scale(0.97);
-}
-
 .volver__icono {
-  color: inherit;
   transform: scaleX(-1);
 }
 
-.enlace {
-  display: inline-flex;
-  align-items: center;
-  height: var(--s-7);
-  color: var(--c-verde);
-  font-weight: var(--w-semibold);
-  text-underline-offset: var(--s-1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .enlace:hover {
-    text-decoration-thickness: var(--barra-progreso);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :is(.compartir, .volver):active {
+  .redondo:active {
     transform: none;
   }
 }

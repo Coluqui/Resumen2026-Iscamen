@@ -14,6 +14,8 @@
 .medio--tarjeta:not(.medio--principal) {
   position: absolute;
   border: var(--s-1) solid var(--c-blanco);
+  /* Con el filete por fuera, la foto queda con el mismo radio que la principal. */
+  border-radius: calc(var(--radio-foto) + var(--s-1));
 }
 
 /* ---------- M2: una secundaria de 2 columnas, del lado opuesto ---------- */
@@ -21,6 +23,8 @@
 .capitulo[data-variante="M2"] .medio--secundaria {
   bottom: var(--s-5);
   width: calc(2 * var(--columna) + var(--grilla-medianil));
+  /* Con la principal apaisada, nunca llega a la bajada. */
+  max-height: calc(100% - var(--s-5));
 }
 
 .capitulo[data-columna="3-izquierda"] .medio--secundaria {
