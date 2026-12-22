@@ -29,7 +29,7 @@ const AJUSTES = ["imagen-1-1", "bajada-chica", "ritmo-compacto", "datos-chicos",
 
 /**
  * Pantalla baja: menos de estas veces su ancho de alto. Ahí la pregunta se va al descubrir y su
- * lugar es para la foto. Depende de la pantalla y no del capítulo, así todos se comportan igual.
+ * lugar es para la foto (o la mancha, si no hay). Depende de la pantalla y no del capítulo, así todos se comportan igual.
  */
 const PANTALLA_BAJA = 2.1;
 /** Por debajo de esta fracción de la columna, la principal no aguanta secundarias encima. */
@@ -366,7 +366,7 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   if (cifra) ajustarCifra(cifra, ancho);
 
   const datos = panel.querySelector<HTMLElement>(".datos");
-  if ((principal || datos) && panel.querySelector(".disparador") && baja) {
+  if (panel.dataset.tipo !== "interactivo" && panel.querySelector(".disparador") && baja) {
     agregarAjuste(panel, "sin-pregunta");
   }
 

@@ -63,12 +63,25 @@ Las cifras se muestran con el formato final (punto de miles, coma decimal y unid
 | Medios | `Trampas inteligentes 2.jpg` · `Trampas inteligentes 1.jpg` |
 | Textos alternativos | Personal de ISCAMEN explica una trampa inteligente bajo un parral. · Personal de ISCAMEN coloca una trampa inteligente en un viñedo. |
 
-No entraron en la bajada: 47 trampas previstas, 588 trampas de carpocapsa y grafolita, 54 sitios de grados día, +9.800 registros y 2 ciclos de alerta. (No se usa el 83,3 % del tablero.)
+No entraron en la bajada las 47 trampas previstas. La red de carpocapsa y grafolita tiene su propio capítulo (05). (No se usa el 83,3 % del tablero.)
 
-## 05 · Agroecología (M1, 3 columnas a la izquierda)
+## 05 · Carpocapsa y grafolita (M0 con lista de datos, 3 columnas a la izquierda)
 | Campo | Texto |
 |---|---|
-| Rótulo | 05 · AGROECOLOGÍA (`ic-plaga`) |
+| Rótulo | 05 · CARPOCAPSA Y GRAFOLITA (`ic-polilla`) |
+| Disparador | ¿Con cuántas trampas seguimos a la carpocapsa y la grafolita? |
+| Título | **TRAMPAS** / DE MONITOREO |
+| Cifra | 588 |
+| Bajada | Con monitoreo semanal: |
+| Lista | 267 grafolita en carozo · 195 carpocapsa en nogales · 126 carpocapsa en pepita · 54 sitios de grados día · +9.800 registros analizados · 2 ciclos de alerta |
+| Nota | Carozo y pepita: frutales. Fuente: ISCAMEN · 2026 |
+
+Pedido por Franco el 22/12/2026. No hay fotos de este tema en la carpeta de originales.
+
+## 06 · Agroecología (M1, 3 columnas a la derecha)
+| Campo | Texto |
+|---|---|
+| Rótulo | 06 · AGROECOLOGÍA (`ic-plaga`) |
 | Disparador | ¿Cuántos huevos de crisopa liberamos en espacios verdes urbanos? |
 | Título | **HUEVOS** / DE CRISOPA |
 | Cifra | 472.000 |
@@ -79,10 +92,10 @@ No entraron en la bajada: 47 trampas previstas, 588 trampas de carpocapsa y graf
 
 Los 1.915 huevos de coccinélidos son 1.400 de Capital y 515 de Godoy Cruz.
 
-## 06 · Refugios de insectos (M4, 3 columnas a la derecha)
+## 07 · Refugios de insectos (M4, 3 columnas a la izquierda)
 | Campo | Texto |
 |---|---|
-| Rótulo | 06 · REFUGIOS DE INSECTOS (`ic-refugio`) |
+| Rótulo | 07 · REFUGIOS DE INSECTOS (`ic-refugio`) |
 | Disparador | ¿Cuántos espacios verdes de Capital tienen refugios de insectos? |
 | Título | **ESPACIOS** / CON REFUGIOS |
 | Cifra | 40 |
@@ -91,10 +104,10 @@ Los 1.915 huevos de coccinélidos son 1.400 de Capital y 515 de Godoy Cruz.
 | Medios | `Refugio 2.jpg` · `Refugio 1.jpg` |
 | Textos alternativos | Personal de ISCAMEN junto a un refugio de insectos, en una plaza. · Dos personas firman un documento al aire libre. |
 
-## 07 · Biocontenedores (M1, 3 columnas a la izquierda)
+## 08 · Biocontenedores (M1, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 07 · BIOCONTENEDORES (`ic-capacitacion`) |
+| Rótulo | 08 · BIOCONTENEDORES (`ic-capacitacion`) |
 | Disparador | ¿A cuántos alumnos llegamos con los Biocontenedores? |
 | Título | **ALUMNOS** / ALCANZADOS |
 | Cifra | 36.000 |
@@ -103,10 +116,10 @@ Los 1.915 huevos de coccinélidos son 1.400 de Capital y 515 de Godoy Cruz.
 | Medios | `Biocontenedores 2.jpg` |
 | Textos alternativos | Cajas del Biocontenedor de ISCAMEN. |
 
-## 08 · Capacitación (M4, 3 columnas a la derecha)
+## 09 · Capacitación (M4, 3 columnas a la izquierda)
 | Campo | Texto |
 |---|---|
-| Rótulo | 08 · CAPACITACIÓN (`ic-persona-tecnica`) |
+| Rótulo | 09 · CAPACITACIÓN (`ic-persona-tecnica`) |
 | Disparador | ¿A cuántas personas capacitamos en maquinaria agrícola? |
 | Título | **CAPACITADOS** / EN MAQUINARIA |
 | Cifra | 863 |
@@ -115,12 +128,24 @@ Los 1.915 huevos de coccinélidos son 1.400 de Capital y 515 de Godoy Cruz.
 | Medios | `maquinaria 3.jpg` · `maquinaria 1.jpg` · `maquinaria 2.jpg` · `maquinaria 4.jpg` |
 | Textos alternativos | Personal de ISCAMEN explica junto a una pulverizadora y una pizarra. · Dos personas toman medidas con una cinta en un monte frutal. · Público en una charla dentro de un galpón. · Tractor con pulverizadora entre las hileras de un monte frutal. |
 
-El título dice "en maquinaria" a propósito: así no se lee como un total de personas capacitadas (la regla "No sumar"). No entraron: 17 talleres y 2 jornadas (las 863 personas son del programa completo, no solo de los talleres), 637 en huerto urbano y la primera edición de "ISCAMEN hace Escuela".
+El título dice "en maquinaria" a propósito: así no se lee como un total de personas capacitadas (la regla "No sumar"). No entraron: 17 talleres y 2 jornadas (las 863 personas son del programa completo, no solo de los talleres) y la primera edición de "ISCAMEN hace Escuela".
 
-## 09 · Agroquímicos (M3, 3 columnas a la izquierda)
+## 10 · Huerto urbano (M0, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 09 · AGROQUÍMICOS (`ic-envase`) |
+| Rótulo | 10 · HUERTO URBANO (`ic-huerto`, provisorio) |
+| Disparador | ¿A cuántas personas capacitamos en huerto urbano? |
+| Título | **CAPACITADOS** / EN HUERTO |
+| Cifra | 637 |
+| Bajada | En nuestro ciclo de capacitación online. |
+| Nota | Fuente: ISCAMEN · 2026 |
+
+Pedido por Franco el 22/12/2026, que aclaró que la capacitación es online. No hay fotos de este tema en la carpeta de originales.
+
+## 11 · Agroquímicos (M3, 3 columnas a la izquierda)
+| Campo | Texto |
+|---|---|
+| Rótulo | 11 · AGROQUÍMICOS (`ic-envase`) |
 | Disparador | ¿Cuántos kilos de envases vacíos de agroquímicos recuperamos? |
 | Título | **ENVASES** / RECUPERADOS |
 | Cifra | 58.759 kg |
@@ -129,10 +154,10 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Medios | `Agroquímicos 3.jpg` · `Agroquímicos 1.jpg` · `Agroquímicos 2.jpg` |
 | Textos alternativos | Fardos de envases vacíos apilados en un galpón. · Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos. · Vista desde arriba del centro de acopio, con personas entre los fardos. |
 
-## 10 · Barreras sanitarias (M0 con lista de datos, 3 columnas a la derecha)
+## 12 · Barreras sanitarias (M0 con lista de datos, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 10 · BARRERAS SANITARIAS (`ic-barrera`) |
+| Rótulo | 12 · BARRERAS SANITARIAS (`ic-barrera`) |
 | Disparador | ¿Cuántos vehículos controlamos en las barreras sanitarias? |
 | Título | **VEHÍCULOS** / CONTROLADOS |
 | Cifra | 1.800.560 |
@@ -140,10 +165,10 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Lista | 42.000 kg decomisados · 148.800 kg rechazados · 853 kg en aeropuerto · 2.000 infracciones · 2.392 intervenciones · 114 galpones de ajo |
 | Nota | Aeropuerto: cabotaje. Intervenciones: camiones de uva, aceituna y térmicos. Fuente: ISCAMEN · 2026 |
 
-## 11 · Laboratorio de Cannabis y Cáñamo (M4, 3 columnas a la izquierda), hito sin cifra
+## 13 · Laboratorio de Cannabis y Cáñamo (M4, 3 columnas a la izquierda), hito sin cifra
 | Campo | Texto |
 |---|---|
-| Rótulo | 11 · CANNABIS Y CÁÑAMO (`ic-laboratorio`) |
+| Rótulo | 13 · CANNABIS Y CÁÑAMO (`ic-laboratorio`) |
 | Disparador | ¿Qué inauguramos este año? |
 | Título | **LABORATORIO** / DE CANNABIS / Y CÁÑAMO |
 | Bajada | Lo inauguramos en 2026. (Falta una frase del área sobre la función del laboratorio.) |
@@ -151,10 +176,10 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Medios | `Laboratorio Cannabis 1.jpg` · `Laboratorio Cannabis 2.jpg` · `Laboratorio Cannabis 3.jpg` |
 | Textos alternativos | Corte de cinta en la inauguración del laboratorio de cannabis. · Una persona con guantes observa un tubo de ensayo a contraluz. · Dos personas trabajan con los equipos del laboratorio. |
 
-## 12 · Visitas a Bioplanta (M0 con lista de datos, 3 columnas a la derecha)
+## 14 · Visitas a Bioplanta (M0 con lista de datos, 3 columnas a la derecha)
 | Campo | Texto |
 |---|---|
-| Rótulo | 12 · VISITAS A BIOPLANTA (`ic-capacitacion`, provisorio) |
+| Rótulo | 14 · VISITAS A BIOPLANTA (`ic-capacitacion`, provisorio) |
 | Disparador | ¿Cuántos estudiantes visitaron la Bioplanta y los laboratorios? |
 | Título | **ESTUDIANTES** / DE VISITA |
 | Cifra | 954 |
@@ -162,10 +187,10 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Lista | 20 instituciones · +250 puntos de contacto · 156 edificios desinsectados · 5 vínculos por pasantías |
 | Nota | Visitas con registro. Edificios escolares. Fuente: ISCAMEN · 2026 |
 
-## 13 · Adiviná el dato (M0, interactivo)
+## 15 · Adiviná el dato (M0, interactivo)
 | Campo | Texto |
 |---|---|
-| Rótulo | 13 · ADIVINÁ EL DATO |
+| Rótulo | 15 · ADIVINÁ EL DATO |
 | Disparador | ¿Cuántas moscas estériles creés que enviamos fuera de Mendoza? |
 | Slider | De 0 a 3.000 millones, en pasos de 10 millones. Respuesta: **1.316.139.924** |
 | Bajada (al revelar) | Las enviamos a la Patagonia, Chile y San Luis. |
@@ -173,7 +198,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 
 **Escala del slider:** el JSON guarda la respuesta exacta. La interfaz va a mostrar el valor del slider en millones (por ejemplo, "1.320 millones": es una lectura del slider, no la respuesta), porque nadie estima una cifra de 10 dígitos. Con un máximo de 3.000 millones, la respuesta queda cerca del 44 % del recorrido, así que no se adivina yendo a un extremo. Los pasos de 10 millones dan 300 posiciones: un arrastre fino, pero manejable con el dedo. Al revelar se muestra solo la cifra exacta, 1.316.139.924.
 
-## 14 · Cierre (M0, columna completa)
+## 16 · Cierre (M0, columna completa)
 | Campo | Texto |
 |---|---|
 | Título | SEGUIMOS / **CUIDANDO** / MENDOZA |
@@ -202,7 +227,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 1. ~~**Mosca estéril:** período de los 1.316.139.924 exportados.~~ Confirmado por Franco el 22/12/2026: son solo de 2026.
 2. ~~**Logos del cierre.**~~ Definido por Franco el 22/12/2026: ISCAMEN y Gobierno de Mendoza.
 3. **Fotos (etapa 6):** revisar los textos alternativos. Sin usar en la carpeta: `Biocontenedores 1.jpg` (se ven menores y no hay autorización de imagen), `Exportación.jpg` y `Exportación 2.jpg` (Adiviná va sin fotos).
-4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 13), qué es la crisopa (05), qué son los Biocontenedores (07) y para qué sirve el Laboratorio de Cannabis y Cáñamo (11).
+4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 15), qué es la crisopa (06), qué son los Biocontenedores (08) y para qué sirve el Laboratorio de Cannabis y Cáñamo (13).
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta al capítulo 03.
 6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
 
@@ -210,8 +235,8 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 - **Íconos:** `ic-plaga` (Agroecología), `ic-refugio`, `ic-barrera`, `ic-capacitacion` (Biocontenedores) y `ic-persona-tecnica` (capacitación) son provisorios. El set no tiene un ícono de insecto benéfico ni de educación ambiental.
 - **Largo de la bajada:** las bajadas se acortaron para entrar en 2 líneas, tomando como referencia unos 24 caracteres por línea en 3 columnas y 32 en columna completa. Es una estimación: se confirma en la Etapa 1 con la tipografía real.
 - **Propuesta para el sistema:** marcar conectores en el título ("DE", "EN", "Y"), que 01-fundamentos.md trata aparte (28 px, verde claro, filete) y hoy quedan dentro de una línea que se escala.
-- **Capítulo 08:** el título "CAPACITADOS" usa masculino genérico. La opción neutra que propuso la revisión es "PERSONAS / EN MAQUINARIA".
-- **Propuesta para el sistema:** sumar a cada capítulo un campo `apoyo` (una lista de 1 a 3 cifras chicas con su etiqueta). Así entrarían los datos que hoy quedan afuera (588 trampas, 54 sitios, 637 en huerto, etc.) sin alargar la bajada. La lista `datos` de Barreras sanitarias (pedida el 22/12/2026) ya resuelve el caso sin fotos; falta decidir si se usa también en capítulos con fotos.
+- **Capítulo 09:** el título "CAPACITADOS" usa masculino genérico. La opción neutra que propuso la revisión es "PERSONAS / EN MAQUINARIA".
+- **Propuesta para el sistema:** sumar a cada capítulo un campo `apoyo` (una lista de 1 a 3 cifras chicas con su etiqueta). Así entrarían los datos que hoy quedan afuera (17 talleres, 47 trampas previstas, etc.) sin alargar la bajada. La lista `datos` de Barreras sanitarias (pedida el 22/12/2026) ya resuelve el caso sin fotos; falta decidir si se usa también en capítulos con fotos.
 
 ### Propuestas de la auditoría (etapa 7, sin aplicar)
 - **Propuesta para el sistema:** celular acostado. En 844 × 390 el contenido no entra. Un aviso breve para girar el teléfono lo resuelve sin rediseñar cada capítulo.

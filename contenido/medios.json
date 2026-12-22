@@ -102,7 +102,7 @@
   },
   "Crisopas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/05-agroecologia-01",
+    "base": "/media/06-agroecologia-01",
     "anchos": [
       480,
       828,
@@ -113,7 +113,7 @@
   },
   "Refugio 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-refugios-01",
+    "base": "/media/07-refugios-01",
     "anchos": [
       480,
       828,
@@ -124,7 +124,7 @@
   },
   "Refugio 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-refugios-02",
+    "base": "/media/07-refugios-02",
     "anchos": [
       480,
       828,
@@ -135,7 +135,7 @@
   },
   "Biocontenedores 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-biocontenedores-01",
+    "base": "/media/08-biocontenedores-01",
     "anchos": [
       480,
       828,
@@ -146,7 +146,7 @@
   },
   "maquinaria 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-capacitacion-01",
+    "base": "/media/09-capacitacion-01",
     "anchos": [
       480,
       835
@@ -156,7 +156,7 @@
   },
   "maquinaria 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-capacitacion-02",
+    "base": "/media/09-capacitacion-02",
     "anchos": [
       480,
       835
@@ -166,7 +166,7 @@
   },
   "maquinaria 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-capacitacion-03",
+    "base": "/media/09-capacitacion-03",
     "anchos": [
       480,
       835
@@ -176,7 +176,7 @@
   },
   "maquinaria 4.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-capacitacion-04",
+    "base": "/media/09-capacitacion-04",
     "anchos": [
       480,
       835
@@ -186,7 +186,7 @@
   },
   "Agroquímicos 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-agroquimicos-01",
+    "base": "/media/11-agroquimicos-01",
     "anchos": [
       480,
       668
@@ -196,7 +196,7 @@
   },
   "Agroquímicos 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-agroquimicos-02",
+    "base": "/media/11-agroquimicos-02",
     "anchos": [
       480,
       720
@@ -206,7 +206,7 @@
   },
   "Agroquímicos 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-agroquimicos-03",
+    "base": "/media/11-agroquimicos-03",
     "anchos": [
       480,
       720
@@ -216,7 +216,7 @@
   },
   "Laboratorio Cannabis 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-cannabis-01",
+    "base": "/media/13-cannabis-01",
     "anchos": [
       480,
       742
@@ -226,7 +226,7 @@
   },
   "Laboratorio Cannabis 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-cannabis-02",
+    "base": "/media/13-cannabis-02",
     "anchos": [
       480,
       835
@@ -236,7 +236,7 @@
   },
   "Laboratorio Cannabis 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-cannabis-03",
+    "base": "/media/13-cannabis-03",
     "anchos": [
       480,
       835

@@ -120,6 +120,21 @@
       <circle cx="41" cy="25" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
     </g>
   </symbol>
+  <symbol id="ic-huerto" viewBox="0 0 48 48">
+    <g class="ic-mancha"><ellipse cx="27" cy="20" rx="15" ry="12" /></g>
+    <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 31h24l-3 11H15z" />
+      <path d="M24 31V17" />
+      <path d="M24 24c-8 1-13-3-13-10 8-1 13 3 13 10z" />
+      <path d="M24 18c0-7 4-11 12-11 0 8-4 12-12 11z" />
+    </g>
+    <g class="ic-puntos">
+      <circle cx="7" cy="28" r="1.5" />
+      <circle cx="41" cy="25" r="1.5" />
+      <circle cx="41" cy="37" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </g>
+  </symbol>
+
   <symbol id="ic-envase" viewBox="0 0 48 48">
     <g class="ic-mancha"><path d="M17 20h20v23H17z" /></g>
     <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

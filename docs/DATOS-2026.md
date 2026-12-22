@@ -109,6 +109,8 @@ Lugares visitados: Bioplanta, Laboratorio Central y Laboratorio km 8. Temas: Man
 |---|---|
 | Personas capacitadas en el ciclo | **637** |
 
+Franco Colucci aclaró el 22/12/2026 que es una capacitación online.
+
 ## 11. Envases vacíos de fitosanitarios
 | Dato | Cifra |
 |---|---|
@@ -161,16 +163,18 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 01 | lobesia | Lobesia botrana | 130.000 ha protegidas | +9.000 productores asistidos | M3 |
 | 02 | aedes | Aedes aegypti | 1.125.000 machos estériles liberados en Guaymallén | — | M3 |
 | 03 | adulto-frio | Adulto frío | 735.360.950 insectos liberados con adulto frío | 303.724.410 liberados en baldes | M1 |
-| 04 | trampas | Trampas inteligentes | 94,5 % de precisión de la IA | 30 trampas inteligentes instaladas de 47 previstas · 588 trampas de carpocapsa y grafolita · 54 sitios de grados día · 2 ciclos de alertas | M2 |
-| 05 | agroecologia | Agroecología | 472.000 huevos de crisopa | 1.915 huevos de coccinélidos · crisopa por municipio | M1 |
-| 06 | refugios | Refugios de insectos | 40 espacios verdes con refugios en Capital | 15 refugios en San Martín · 3 en Godoy Cruz | M4 |
-| 07 | biocontenedores | Biocontenedores | 36.000 alumnos | 857 escuelas · +450 docentes | M1 |
-| 08 | capacitacion | Capacitación | 863 personas en 11 departamentos | 17 talleres · 637 en huerto urbano | M4 |
-| 09 | agroquimicos | Agroquímicos | 58.759 kg | Casi 60 toneladas recicladas | M3 |
-| 10 | barreras | Barreras sanitarias | 1.800.560 vehículos controlados | Los otros seis datos de la sección 14, en lista | M0 + lista |
-| 11 | cannabis | Laboratorio de Cannabis y Cáñamo | Hito (sin cifra) | Inauguración 2026 | M4 |
-| 12 | visitas | Visitas a Bioplanta | 954 estudiantes de visita | 20 instituciones · +250 puntos de contacto · 156 edificios escolares desinsectados · 5 vinculaciones por pasantías | M0 + lista |
-| 13 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 | Patagonia, Chile y San Luis | M0 |
-| 14 | cierre | Cierre | — | — | M0 |
+| 04 | trampas | Trampas inteligentes | 94,5 % de precisión de la IA | 30 trampas inteligentes instaladas de 47 previstas | M2 |
+| 05 | carpocapsa | Carpocapsa y grafolita | 588 trampas | 267 de grafolita · 195 y 126 de carpocapsa · 54 sitios de grados día · +9.800 registros · 2 ciclos de alerta | M0 + lista |
+| 06 | agroecologia | Agroecología | 472.000 huevos de crisopa | 1.915 huevos de coccinélidos · crisopa por municipio | M1 |
+| 07 | refugios | Refugios de insectos | 40 espacios verdes con refugios en Capital | 15 refugios en San Martín · 3 en Godoy Cruz | M4 |
+| 08 | biocontenedores | Biocontenedores | 36.000 alumnos | 857 escuelas · +450 docentes | M1 |
+| 09 | capacitacion | Capacitación | 863 personas en 11 departamentos | 17 talleres | M4 |
+| 10 | huerto | Huerto urbano | 637 personas capacitadas | Ciclo online | M0 |
+| 11 | agroquimicos | Agroquímicos | 58.759 kg | Casi 60 toneladas recicladas | M3 |
+| 12 | barreras | Barreras sanitarias | 1.800.560 vehículos controlados | Los otros seis datos de la sección 14, en lista | M0 + lista |
+| 13 | cannabis | Laboratorio de Cannabis y Cáñamo | Hito (sin cifra) | Inauguración 2026 | M4 |
+| 14 | visitas | Visitas a Bioplanta | 954 estudiantes de visita | 20 instituciones · +250 puntos de contacto · 156 edificios escolares desinsectados · 5 vinculaciones por pasantías | M0 + lista |
+| 15 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 | Patagonia, Chile y San Luis | M0 |
+| 16 | cierre | Cierre | — | — | M0 |
 
 Los 1.316 millones exportados quedan reservados para el capítulo interactivo, y los 5.810 millones del PROCEM quedan fuera de la landing: son moscas y no corresponden al capítulo de Aedes aegypti.
