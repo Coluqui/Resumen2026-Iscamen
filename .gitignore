@@ -1,5 +1,9 @@
 node_modules/
 dist/
+
+# Paquetes para el servidor (se arman con lo que hay en dist/)
+entrega/
+*.rar
 .env
 .env.*
 !.env.example

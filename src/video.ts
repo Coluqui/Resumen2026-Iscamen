@@ -6,7 +6,7 @@ export const esVideo = (archivo: string) => /\.(mp4|mov|webm)$/i.test(archivo);
 
 /** Rutas que genera scripts/optimizar-medios.mjs. */
 export function crearVideo(archivo: string): HTMLVideoElement {
-  const base = `/media/${archivo.replace(/\.[^.]+$/, "")}`;
+  const base = `${import.meta.env.BASE_URL}media/${archivo.replace(/\.[^.]+$/, "")}`;
   const video = Object.assign(document.createElement("video"), {
     muted: true,
     loop: true,

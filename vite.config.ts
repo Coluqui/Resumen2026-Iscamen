@@ -12,6 +12,8 @@ if (sitio !== "" && !/^https:\/\/.+\/$/.test(sitio)) {
 }
 
 export default defineConfig({
+  // Rutas relativas: el sitio funciona en la raíz de un dominio o dentro de una carpeta.
+  base: "./",
   plugins: [
     {
       name: "metadatos-desde-contenido",

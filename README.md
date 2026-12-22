@@ -26,6 +26,14 @@ public/media/              acá se generan los medios optimizados
 
 Para comprobar que las skills cargaron, escribí `/skills` en Claude Code: tienen que aparecer las 13 (las 12 del stack más `resumen-iscamen`).
 
+## Ramas
+- `main`: la versión estable, la que se publica. No se trabaja directo acá.
+- `desarrollo`: donde se juntan y se prueban los cambios.
+- Una rama por cambio, que sale de `desarrollo` (por ejemplo, `cambio/textos-cierre`). Cuando está aprobado se une a `desarrollo`, y de ahí a `main`.
+
+## Publicar
+`npm run build` deja en `dist/` todo lo que va al servidor. Funciona en la raíz de un dominio o en una carpeta. Con el dominio definitivo, completar antes `meta.sitio` en `contenido.json`.
+
 ## Medios
 - Los nombres de los archivos de la carpeta local tienen que coincidir con los de `contenido.json` (por ejemplo, `01-lobesia-01.jpg`).
 - Para generarlos optimizados, corré `node scripts/optimizar-medios.mjs`. Los originales no se tocan.
