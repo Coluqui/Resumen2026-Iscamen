@@ -33,7 +33,7 @@
 ## Visitas siguientes
 - Se guarda `isca-onboarding = visto` en localStorage recién cuando la persona descubre un capítulo (con movimiento reducido, cuando pasa de capítulo). Si se va antes, la próxima vez lo ve completo. (Envuelto en try/catch; si falla, se asume primera visita).
 - **Visitas siguientes:** sin asomada ni ícono de gesto. Solo el rótulo "DESLIZÁ" durante 2 segundos.
-- Si se entra con un `#capitulo-n` en la URL (por ejemplo, desde un enlace compartido): sin asomada. En la primera visita, el velo del tap aparece en ese capítulo; si no hay nada para descubrir, aparece la indicación de deslizar. En el cierre no aparece ninguna.
+- Si se entra con un `#capitulo-n` en la URL (por ejemplo, desde un enlace compartido): sin asomada. En la primera visita, el velo del tap aparece en ese capítulo; si no hay nada para descubrir, aparece la indicación de deslizar, más chica y debajo del indicador de capítulos, para no tocar la nota. En el cierre no aparece ninguna.
 - Para probar: en desarrollo (`npm run dev`) sale siempre completo. En cualquier entorno, `?onboarding=1` muestra la primera visita y `?onboarding=0`, las siguientes.
 
 ## Escritorio

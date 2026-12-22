@@ -80,7 +80,7 @@ Factores de velocidad respecto del desplazamiento del panel:
 | Elemento | Comportamiento |
 |---|---|
 | Feedback de tap | Un círculo verde claro muy sutil se expande desde el punto del toque (de 0.6 a 1, con opacidad de 0.25 a 0, en 300 ms). Así el usuario sabe que el tap se registró |
-| Disparador del capítulo 1 | Antes del primer tap, un pulso único (escala de 1 a 1.03 y vuelta, 600 ms) |
+| Disparador del capítulo 1 | No se mueve. El tap lo enseña el velo, con el dedo que toca dos veces sobre la mancha (ver `07-onboarding.md`, paso 3) |
 | Indicador de capítulos | Abajo, segmentos de 3 px: el activo en verde claro y el resto en negro al 15 %. Se actualiza en vivo durante el arrastre |
 | Botón Compartir | 0.97 al presionar; al compartir, el ícono confirma con un check que se dibuja en 250 ms |
 | Slider "Adiviná" | Mientras se arrastra el slider, el swipe de capítulo se desactiva. Al soltar, una vibración de 8 ms (`navigator.vibrate`, solo Android) y se revela la cifra real con contador |
