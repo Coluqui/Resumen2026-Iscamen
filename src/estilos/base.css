@@ -15,6 +15,10 @@
 }
 
 html {
+  /* Fondo blanco siempre: el modo oscuro automático de Android no invierte los colores. */
+  color-scheme: only light;
+  /* El toque ya tiene su propio círculo (toque.ts). */
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
