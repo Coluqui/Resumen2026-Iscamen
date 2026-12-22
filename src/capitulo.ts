@@ -156,7 +156,7 @@ function crearAcciones(capitulo: Capitulo): HTMLElement {
 }
 
 function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
-  const titulo = elemento("h2", "titulo");
+  const titulo = elemento(capitulo.tipo === "portada" ? "h1" : "h2", "titulo");
   titulo.id = id;
   // Las líneas son bloques: sin esto, el lector de pantalla las lee pegadas.
   if (capitulo.titulo) titulo.setAttribute("aria-label", capitulo.titulo.lineas.join(" "));

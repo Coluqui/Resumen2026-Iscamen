@@ -115,7 +115,7 @@
   border: 0;
 }
 
-.adivina__entrada[aria-readonly="true"] {
+.adivina__entrada:disabled {
   pointer-events: none;
 }
 

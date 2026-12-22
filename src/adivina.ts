@@ -80,7 +80,6 @@ export function iniciarAdivina(panel: HTMLElement, slider: Slider, alRevelar: ()
     const n = Number(entrada.value);
     panel.dataset.estimacion = String((n - min) / (max - min));
     panel.dataset.real = String((slider.respuesta - min) / (max - min));
-    entrada.setAttribute("aria-readonly", "true");
     valor.textContent = conNumero(textos.dijiste, n, divisor);
     valor.removeAttribute("aria-hidden");
     // El foco vuelve al panel, así las flechas del teclado navegan de nuevo.
@@ -88,6 +87,8 @@ export function iniciarAdivina(panel: HTMLElement, slider: Slider, alRevelar: ()
       panel.tabIndex = -1;
       panel.focus({ preventScroll: true });
     }
+    // Ya respondió: con el teclado tampoco se puede cambiar lo que dijo.
+    entrada.disabled = true;
     alRevelar();
   }
 
