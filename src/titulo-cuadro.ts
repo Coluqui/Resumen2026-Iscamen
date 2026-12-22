@@ -20,6 +20,10 @@ interface Metricas {
   descenso: number;
   /** Altura de mayúscula. */
   mayuscula: number;
+  /** Cuánto sube la tinta por encima de la mayúscula (tildes, Ñ). */
+  sobre: number;
+  /** Cuánto baja la tinta de la línea base (la cola de la Q). */
+  bajo: number;
 }
 
 let lienzo: CanvasRenderingContext2D | null = null;
@@ -63,17 +67,25 @@ function medir(texto: string, elemento: HTMLElement): Metricas {
     ascenso: linea.fontBoundingBoxAscent,
     descenso: linea.fontBoundingBoxDescent,
     mayuscula: mayuscula.actualBoundingBoxAscent,
+    sobre: Math.max(0, linea.actualBoundingBoxAscent - mayuscula.actualBoundingBoxAscent),
+    bajo: Math.max(0, linea.actualBoundingBoxDescent),
   };
 }
 
 /**
  * Ajusta las líneas del título al ancho dado. Cada `.titulo__linea` contiene un
  * `.titulo__texto`. La separación entre líneas (0,08 em de la protagonista) la pone el CSS
- * con `row-gap`, por eso el contenedor toma el tamaño de la protagonista.
+ * con `row-gap`, por eso el contenedor toma el tamaño de la protagonista. Si entre dos líneas
+ * hay una tilde, una Ñ o la cola de una Q, se agranda lo justo para que no se pisen, y en
+ * todo el título por igual: el interlineado siempre es parejo.
  */
 export function ajustarTitulo(contenedor: HTMLElement, ancho: number): void {
   const lineas = [...contenedor.querySelectorAll<HTMLElement>(".titulo__linea")];
   let tamanoProtagonista = 0;
+  /** Lo que baja la tinta de la línea anterior, y el lugar que piden las tildes, en px. */
+  let bajoAnterior: number | null = null;
+  let invasion = 0;
+  contenedor.style.rowGap = "";
 
   for (const linea of lineas) {
     const texto = linea.querySelector<HTMLElement>(".titulo__texto");
@@ -93,10 +105,18 @@ export function ajustarTitulo(contenedor: HTMLElement, ancho: number): void {
     // Corre el texto para que la tinta, y no el origen del glifo, toque el borde.
     texto.style.marginLeft = `${m.izquierda * k}px`;
 
+    if (bajoAnterior !== null) invasion = Math.max(invasion, bajoAnterior + m.sobre * k);
+    bajoAnterior = m.bajo * k;
+
     if (linea.classList.contains("titulo__linea--protagonista")) tamanoProtagonista = tamano;
   }
 
-  if (tamanoProtagonista > 0) contenedor.style.fontSize = `${tamanoProtagonista}px`;
+  if (tamanoProtagonista === 0) return;
+  contenedor.style.fontSize = `${tamanoProtagonista}px`;
+  const estilo = getComputedStyle(contenedor);
+  const separacion = parseFloat(estilo.rowGap);
+  const aire = parseFloat(estilo.getPropertyValue("--titulo-aire-tilde")) * tamanoProtagonista;
+  if (invasion + aire > separacion) contenedor.style.rowGap = `${invasion + aire}px`;
 }
 
 /**

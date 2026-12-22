@@ -283,7 +283,7 @@ TAREA:
 2. La alternancia de columna maestra (izquierda/derecha) y la migración de la mancha hacia el lado opuesto.
 3. Las formas de mancha propias de cada capítulo en manchas.ts (entre 4 y 6 variantes orgánicas, nunca un círculo solo).
 4. El capítulo interactivo "Adiviná el dato": slider accesible (input range estilizado, con teclado), el swipe desactivado mientras se arrastra el slider, vibración de 8 ms en Android al soltar, revelación con contador y una barra que muestra la diferencia entre la estimación y el dato real.
-5. La portada y el cierre según 04-composicion.md (el logo SOLO en el cierre, con su área de resguardo; compartir con Web Share API y copiar enlace como respaldo, con un check que se dibuja).
+5. La portada y el cierre según 04-composicion.md (el logo solo en la portada y en el cierre, con su área de resguardo; compartir con Web Share API y copiar enlace como respaldo, con un check que se dibuja).
 6. Las reglas de ajuste para 360×640 en todas las variantes.
 
 AL TERMINAR: capturas de cada capítulo descubierto en 390×844 y 360×640, y frená.
@@ -295,7 +295,7 @@ Lanzá DOS subagentes revisores con contexto limpio:
 
 SUBAGENTE A
 ROL: Sos QA visual de layouts responsivos. Revisás con capturas en 360×640, 375×667, 390×844, 412×915 y 430×932.
-REVISÁ: que todo entre sin scroll en todos los tamaños; el ancho compartido medido en cada variante; la coherencia entre capítulos (mismo esqueleto, mismo ritmo); imágenes solo en 4:5, 1:1 o 3:4; superposiciones de M2 y M3 sin tapar texto; logo solo en el cierre.
+REVISÁ: que todo entre sin scroll en todos los tamaños; el ancho compartido medido en cada variante; la coherencia entre capítulos (mismo esqueleto, mismo ritmo); imágenes solo en 4:5, 1:1 o 3:4; superposiciones de M2 y M3 sin tapar texto; logo solo en la portada y en el cierre.
 
 SUBAGENTE B
 ROL: Sos especialista en accesibilidad de componentes interactivos (ARIA Authoring Practices).

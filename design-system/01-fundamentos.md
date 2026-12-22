@@ -40,7 +40,7 @@ Es el recurso protagonista. Una forma orgánica de color que vive detrás del co
 2. La protagonista ocupa **el ancho completo de la columna maestra** (ver `04-composicion.md`).
 3. Cada una de las otras líneas se escala para ocupar ese mismo ancho.
 4. El tamaño se calcula con JS después de `document.fonts.ready` y se recalcula en `resize` (con debounce).
-5. El interlineado es parejo: la caja mide la altura de mayúscula y hay 0,08 em de separación.
+5. El interlineado es parejo: la caja mide la altura de mayúscula y hay 0,08 em de separación. Si una tilde, una Ñ o la cola de una Q tocaría otra línea, la separación crece lo justo (0,05 em de aire) y en todas las líneas del título por igual.
 
 ## Espaciado
 Escala de 4/8: `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-5` 24 · `--s-6` 32 · `--s-7` 48 · `--s-8` 64 · `--s-9` 96 · `--s-10` 128.

@@ -1,0 +1,108 @@
+/* Onboarding (07-onboarding.md). Nada recibe toques: el tap pasa siempre al capítulo. */
+
+/* La portada reserva el lugar de la indicación de dos líneas, siempre: sin saltos de layout. */
+.capitulo[data-id="portada"] .capitulo__contenido {
+  padding-bottom: calc(var(--zona-abajo) + var(--lh-cuerpo) + var(--s-3));
+}
+
+/* Apoyada sobre el indicador de capítulos. Una línea entra justa en la zona reservada. */
+.indicacion {
+  position: absolute;
+  inset-inline: var(--grilla-margen);
+  bottom: calc((var(--zona-abajo) + env(safe-area-inset-bottom) + var(--barra-progreso)) / 2 + var(--s-1));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.indicacion__rotulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: var(--t-rotulo);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-rotulo);
+  letter-spacing: var(--ls-rotulo);
+  line-height: 1;
+  font-synthesis: none;
+}
+
+.indicacion--chica .indicacion__rotulo {
+  font-size: var(--t-cuerpo);
+}
+
+/* La flecha es de deslizar: al enseñar a tocar no va. */
+.indicacion--tocar .icono {
+  display: none;
+}
+
+/* El dedo y su estela, sobre la parte baja de la portada. */
+.gesto {
+  position: absolute;
+  bottom: calc(var(--zona-abajo) + var(--s-8));
+  left: 50%;
+  pointer-events: none;
+}
+
+.gesto__dedo {
+  position: relative;
+  opacity: 0;
+}
+
+/* Los puntos quedan sobre el recorrido de la yema; onboarding.ts los separa. */
+.gesto__punto {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-4);
+  width: var(--s-1);
+  height: var(--s-1);
+  border-radius: 50%;
+  background: var(--c-verde);
+  opacity: 0;
+}
+
+/* El velo que enseña a tocar: blanco y transparente, con un recorte sobre la pregunta. */
+.ensenanza {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ensenanza__fondo {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c-blanco) var(--velo-opacidad), transparent);
+}
+
+/* La yema del dedo está en (19, 9) de los 48 de la grilla del ícono. */
+.ensenanza__dedo {
+  position: absolute;
+  margin: calc(var(--s-9) * -9 / 48) 0 0 calc(var(--s-9) * -19 / 48);
+  transform-origin: 40% 19%;
+}
+
+.ensenanza__texto {
+  position: absolute;
+  inset-inline: var(--grilla-margen);
+  bottom: calc(var(--zona-abajo) + var(--s-3));
+  text-align: center;
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-ensenanza);
+  line-height: 1;
+  font-synthesis: none;
+}
+
+/* Círculo de toque: feedback de cada tap (toque.ts) y enseñanza del capítulo 1. */
+.toque {
+  position: absolute;
+  width: var(--s-9);
+  height: var(--s-9);
+  margin: calc(var(--s-9) / -2) 0 0 calc(var(--s-9) / -2);
+  border-radius: 50%;
+  background: var(--c-verde-claro);
+  opacity: 0;
+  pointer-events: none;
+}

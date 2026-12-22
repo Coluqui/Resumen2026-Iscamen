@@ -1,18 +1,49 @@
 // Panel de capítulo: esqueleto fijo de 04-composicion.md y reglas de ajuste.
-// Estados velado → descubierto → secuencia: en la etapa 1 se renderiza solo "descubierto".
-import { crearMancha, posicionarMancha } from "./manchas";
-import type { Capitulo, Cifra, Medio, Ratio } from "./tipos";
+// Estados: velado (rótulo, disparador y mancha chica; el resto reserva su lugar) → descubierto.
+// En M4, después viene la secuencia de fotos (secuencia.ts).
+//
+// Las capas con parallax se marcan con data-capa (ver parallax.ts). La mancha ya no vive
+// en el panel: es una sola, global (manchas.ts), y el panel solo dice dónde va la suya.
+import { gsap } from "gsap";
+
+import { crearAdivina } from "./adivina";
+import { formatearCifra } from "./contador";
+import logoIscamen from "./logos/iscamen-horizontal.svg?raw";
+import logoIscamenVertical from "./logos/iscamen-vertical.svg?raw";
+import { type AnclaMancha, medirAncla, medirAnclaVelada } from "./manchas";
+import { crearFoto } from "./medios";
+import { prepararTarjetas } from "./secuencia";
+import type { Capitulo, Cifra, DatoLista, Medio, Ratio, TextosNavegacion } from "./tipos";
 import { ajustarCifra, ajustarTitulo } from "./titulo-cuadro";
+import { crearVideo, esVideo } from "./video";
 
 export type EstadoCapitulo = "velado" | "descubierto" | "secuencia";
 
 /**
  * Reglas de ajuste de 04-composicion.md, en orden. Se aplican de a una, solo mientras el
- * contenido no entre en el panel.
+ * contenido no entre en el panel. Las secundarias (M2 y M3) van superpuestas a la principal y no
+ * suman alto, así que ocultarlas no hace lugar: se ocultan al final, si la principal quedó chica.
  */
-const AJUSTES = ["imagen-1-1", "sin-secundaria", "bajada-chica", "ritmo-compacto", "imagen-al-resto"] as const;
+const AJUSTES = ["imagen-1-1", "bajada-chica", "ritmo-compacto", "datos-chicos", "imagen-al-resto"] as const;
 
-const formatoCifra = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+/**
+ * Pantalla baja: menos de estas veces su ancho de alto. Ahí la pregunta se va al descubrir y su
+ * lugar es para la foto. Depende de la pantalla y no del capítulo, así todos se comportan igual.
+ */
+const PANTALLA_BAJA = 2.1;
+/** Por debajo de esta fracción de la columna, la principal no aguanta secundarias encima. */
+const MINIMO_CON_SECUNDARIAS = 0.75;
+/**
+ * Alto mínimo para la mancha en los capítulos sin fotos, como fracción del ancho. Si no llega, en
+ * Adiviná se compacta el ritmo.
+ */
+const MINIMO_MANCHA = 0.35;
+
+/** Dónde va la mancha del capítulo en cada estado. */
+export interface AnclasCapitulo {
+  final: AnclaMancha;
+  velada: AnclaMancha;
+}
 
 const RATIO_CSS: Record<Ratio, string> = {
   "4:5": "var(--ratio-principal)",
@@ -32,16 +63,96 @@ function crearRotulo(capitulo: Capitulo): HTMLElement {
   if (capitulo.icono) {
     const icono = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icono.setAttribute("class", "rotulo__icono icono icono--48");
+    icono.dataset.capa = "acentos";
     icono.setAttribute("aria-hidden", "true");
     icono.setAttribute("focusable", "false");
-    const uso = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    uso.setAttribute("href", `#${capitulo.icono}`);
-    icono.append(uso);
+    // Se copian los trazos del sprite (y no un <use>) para poder animarlos por separado.
+    const simbolo = document.getElementById(capitulo.icono);
+    if (simbolo) {
+      icono.setAttribute("viewBox", simbolo.getAttribute("viewBox") ?? "");
+      icono.append(...[...simbolo.children].map((hijo) => hijo.cloneNode(true)));
+      // Con largo 1, todos los trazos se dibujan igual (coreografia.ts).
+      for (const trazo of icono.querySelectorAll(".ic-contorno *")) trazo.setAttribute("pathLength", "1");
+    }
     rotulo.append(icono);
   }
   const texto = [capitulo.numero, capitulo.rotulo].filter(Boolean).join(" · ");
   rotulo.append(elemento("span", "rotulo__texto", texto));
   return rotulo;
+}
+
+/** Logos por el nombre que usa contenido.json. Son SVG propios, en línea para tomar el verde del token. */
+const LOGOS: Record<string, string> = { iscamen: logoIscamen, "iscamen-vertical": logoIscamenVertical };
+
+function crearLogos(nombres: string[], enCierre = false): HTMLElement {
+  const logos = elemento("div", `logo${enCierre ? " logo--cierre" : ""}`);
+  logos.innerHTML = nombres.map((nombre) => LOGOS[nombre] ?? "").join("");
+  return logos;
+}
+
+/** La pregunta es un botón real: con teclado o lector de pantalla, descubre el capítulo. */
+function crearDisparador(texto: string): HTMLElement {
+  const disparador = elemento("p", "disparador");
+  const boton = elemento("button", "disparador__boton", texto);
+  boton.type = "button";
+  boton.setAttribute("aria-expanded", "false");
+  // Para Draggable no cuenta como botón: se puede empezar un swipe desde acá.
+  boton.dataset.clickable = "false";
+  disparador.append(boton);
+  return disparador;
+}
+
+/** En el interactivo, la pregunta es la etiqueta del slider: se responde moviéndolo. */
+function crearPregunta(texto: string, idSlider: string): HTMLElement {
+  const disparador = elemento("p", "disparador");
+  const etiqueta = elemento("label", "disparador__pregunta", texto);
+  etiqueta.htmlFor = idSlider;
+  disparador.append(etiqueta);
+  return disparador;
+}
+
+function crearIconoUI(id: string, clase: string): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", `icono icono--24 ${clase}`);
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const simbolo = document.getElementById(id);
+  if (simbolo) svg.append(...[...simbolo.children].map((hijo) => hijo.cloneNode(true)));
+  for (const trazo of svg.querySelectorAll("path")) trazo.setAttribute("pathLength", "1");
+  return svg;
+}
+
+/** Contador de la secuencia ("1/3"). Como el disparador, no frena un swipe que empiece ahí. */
+function crearContadorFotos(textos: TextosNavegacion): HTMLElement {
+  const boton = elemento("button", "secuencia");
+  boton.type = "button";
+  boton.dataset.clickable = "false";
+  const numero = elemento("span", "secuencia__numero");
+  boton.append(elemento("span", "solo-lector", `${textos.foto}: `), numero);
+  return boton;
+}
+
+function crearAcciones(capitulo: Capitulo): HTMLElement {
+  const acciones = elemento("div", "acciones");
+  if (capitulo.compartir) {
+    const boton = elemento("button", "compartir");
+    boton.type = "button";
+    const iconos = elemento("span", "compartir__iconos");
+    iconos.append(crearIconoUI("ic-compartir", "compartir__icono"), crearIconoUI("ic-check", "compartir__check"));
+    boton.append(iconos, elemento("span", "compartir__texto", capitulo.compartir.boton));
+    // Reserva el ancho del texto más largo (salvo el del error, que es raro): el botón no cambia de tamaño ni empuja al enlace.
+    const { boton: texto, compartido, copiado } = capitulo.compartir;
+    // Un renglón por texto: la columna toma el ancho del mayor (especiales.css).
+    boton.dataset.reserva = [texto, compartido, copiado].join("\n");
+    acciones.append(boton);
+  }
+  if (capitulo.enlace) {
+    const enlace = elemento("a", "enlace", capitulo.enlace.texto);
+    Object.assign(enlace, { href: capitulo.enlace.url, target: "_blank", rel: "noopener" });
+    acciones.append(enlace);
+  }
+  return acciones;
 }
 
 function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
@@ -60,37 +171,73 @@ function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
 
 function crearCifra(cifra: Cifra): HTMLElement {
   const contenedor = elemento("p", "cifra");
-  const dato = elemento("data", "cifra__valor", `${cifra.prefijo}${formatoCifra.format(cifra.valor)}${cifra.sufijo}`);
+  const dato = elemento("data", "cifra__valor", formatearCifra(cifra));
   dato.value = String(cifra.valor);
   contenedor.append(dato);
   return contenedor;
 }
 
-/** Placeholder de la etapa 1: un marco con la proporción del medio, hasta tener las fotos. */
-function crearMedio(medio: Medio, rol: "principal" | "secundaria"): HTMLElement {
-  const marco = elemento("div", `medio medio--${rol} medio--placeholder`);
-  marco.setAttribute("role", "img");
-  marco.setAttribute("aria-label", medio.alt);
+/** Los datos de apoyo, en el lugar de las fotos. */
+function crearDatos(datos: DatoLista[]): HTMLElement {
+  const lista = elemento("ul", "datos");
+  // Safari deja de anunciar la lista si no tiene viñetas.
+  lista.setAttribute("role", "list");
+  for (const dato of datos) {
+    const fila = elemento("li", "datos__fila");
+    fila.append(elemento("span", "datos__cifra", formatearCifra(dato)), " ", elemento("span", "datos__etiqueta", dato.etiqueta));
+    lista.append(fila);
+  }
+  return lista;
+}
+
+/**
+ * Un marco con la proporción del medio y, adentro, la foto, más ancha que el marco para que se
+ * vea el desplazamiento interno del parallax. Si falta optimizar la foto, un rayado con su nombre.
+ */
+function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta"): HTMLElement {
+  const marco = elemento("div", `medio medio--${rol}`);
   marco.style.setProperty("--medio-ratio", RATIO_CSS[medio.ratio]);
-  marco.dataset.archivo = medio.archivo;
+  // La principal se queda con el panel y su foto se desplaza adentro; la secundaria se adelanta entera.
+  if (rol === "secundaria") marco.dataset.capa = "secundaria";
+  const foto = elemento("div", "medio__foto");
+  const real = crearFoto(medio.archivo, medio.alt);
+  if (real) {
+    foto.style.backgroundImage = `url("${real.placeholder}")`;
+    foto.append(real.imagen);
+    // Si el marco es más bajo que la foto (1:1 en pantallas chicas), se conserva el foco.
+    if (Array.isArray(medio.foco)) marco.style.setProperty("--foco-y", `${medio.foco[1] * 100}%`);
+  } else {
+    marco.classList.add("medio--placeholder");
+    marco.setAttribute("role", "img");
+    marco.setAttribute("aria-label", medio.alt);
+    foto.textContent = medio.archivo;
+  }
+  if (rol !== "secundaria") foto.dataset.capa = "foto-marco";
+  marco.append(foto);
+  if (esVideo(medio.archivo)) marco.append(crearVideo(medio.archivo));
   return marco;
 }
 
-export function renderizarCapitulo(capitulo: Capitulo, indice: number): HTMLElement {
+export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: TextosNavegacion): HTMLElement {
   const panel = elemento("section", "capitulo");
-  panel.id = `capitulo-${indice}`;
+  // No se llama "capitulo-n" a propósito: si el id coincidiera con el #capitulo-n de la URL,
+  // el navegador haría scroll hasta el panel y rompería el layout de transforms.
+  panel.id = `panel-${indice}`;
+  panel.dataset.indice = String(indice);
   panel.dataset.id = capitulo.id;
   panel.dataset.columna = capitulo.columna;
   panel.dataset.variante = capitulo.variante;
-  panel.dataset.estado = "descubierto" satisfies EstadoCapitulo;
+  if (capitulo.tipo) panel.dataset.tipo = capitulo.tipo;
+  panel.dataset.estado = (capitulo.disparador ? "velado" : "descubierto") satisfies EstadoCapitulo;
   panel.dataset.ajuste = "";
-
-  const fondo = elemento("div", "capitulo__fondo");
-  fondo.append(crearMancha(capitulo.id));
 
   const contenido = elemento("div", "capitulo__contenido");
   if (capitulo.rotulo) contenido.append(crearRotulo(capitulo));
-  if (capitulo.disparador) contenido.append(elemento("p", "disparador", capitulo.disparador));
+  if (capitulo.logos && capitulo.tipo === "portada") contenido.append(crearLogos(capitulo.logos));
+  if (capitulo.slider) {
+    const idSlider = `${panel.id}-slider`;
+    contenido.append(crearPregunta(capitulo.disparador ?? "", idSlider), crearAdivina(capitulo.slider, idSlider));
+  } else if (capitulo.disparador) contenido.append(crearDisparador(capitulo.disparador));
   if (capitulo.titulo) {
     const idTitulo = `${panel.id}-titulo`;
     contenido.append(crearTitulo(capitulo, idTitulo));
@@ -98,18 +245,82 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number): HTMLElem
   }
   if (capitulo.cifra) contenido.append(crearCifra(capitulo.cifra));
   contenido.append(elemento("p", "bajada", capitulo.bajada));
+  if (capitulo.datos) contenido.append(crearDatos(capitulo.datos));
 
   if (capitulo.medios.length > 0) {
     const medios = elemento("div", "medios");
-    const [principal, ...secundarias] = capitulo.medios;
+    const [principal, ...resto] = capitulo.medios;
+    const enSecuencia = capitulo.variante === "M4";
     medios.append(crearMedio(principal, "principal"));
-    for (const medio of secundarias) medios.append(crearMedio(medio, "secundaria"));
+    for (const medio of resto) medios.append(crearMedio(medio, enSecuencia ? "tarjeta" : "secundaria"));
+    if (enSecuencia) medios.firstElementChild?.classList.add("medio--tarjeta");
     contenido.append(medios);
+    if (enSecuencia && resto.length > 0) contenido.append(crearContadorFotos(textos));
   }
   if (capitulo.nota) contenido.append(elemento("p", "nota", capitulo.nota));
+  if (capitulo.tipo === "cierre") {
+    if (capitulo.logos) contenido.append(crearLogos(capitulo.logos, true));
+    contenido.append(crearAcciones(capitulo));
+  }
 
-  panel.append(fondo, contenido);
+  panel.append(contenido);
+  if (capitulo.variante === "M4") prepararTarjetas(panel);
   return panel;
+}
+
+export const estaVelado = (panel: HTMLElement) => panel.dataset.estado === "velado";
+
+/** Lo que el velo corre de su lugar definitivo. */
+export const corridosPorElVelo = (panel: HTMLElement) => [...panel.querySelectorAll<HTMLElement>(".disparador, .rotulo__texto")];
+
+/** En pantallas bajas, la pregunta no queda como antetítulo. */
+export const sinPregunta = (panel: HTMLElement) => (panel.dataset.ajuste ?? "").split(" ").includes("sin-pregunta");
+
+function limpiarVelo(panel: HTMLElement): void {
+  const corridos = corridosPorElVelo(panel);
+  if (corridos.length > 0) gsap.set(corridos, { clearProps: "transform" });
+}
+
+/** Pasa a "descubierto". Con `directo`, el disparador va a su lugar sin animarse. */
+export function quitarVelo(panel: HTMLElement, directo = false): void {
+  panel.dataset.estado = "descubierto" satisfies EstadoCapitulo;
+  panel.querySelector(".disparador__boton")?.setAttribute("aria-expanded", "true");
+  if (directo) limpiarVelo(panel);
+}
+
+/**
+ * Velado, el disparador se ve más grande y centrado entre el rótulo y la mancha, y el rótulo
+ * se alinea a su borde (el ícono todavía no está). Es solo un
+ * transform sobre su lugar definitivo (la técnica FLIP): así no hay saltos de layout ni
+ * cambian los cortes de línea cuando sube.
+ */
+function ubicarDisparadorVelado(panel: HTMLElement, contenido: HTMLElement, marco: DOMRect, velada: AnclaMancha): void {
+  const disparador = panel.querySelector<HTMLElement>(".disparador");
+  const boton = disparador?.firstElementChild;
+  // En el interactivo la pregunta no se mueve: abajo está el slider.
+  if (!disparador || !boton || panel.dataset.tipo === "interactivo") return;
+  const estilo = getComputedStyle(contenido);
+  const derecha = contenido.getBoundingClientRect().right - parseFloat(estilo.paddingRight);
+  const util = derecha - contenido.getBoundingClientRect().left - parseFloat(estilo.paddingLeft);
+
+  const rango = document.createRange();
+  rango.selectNodeContents(boton);
+  const texto = rango.getBoundingClientRect();
+  const caja = disparador.getBoundingClientRect();
+  const deseada = parseFloat(estilo.getPropertyValue("--t-disparador-velado")) / parseFloat(getComputedStyle(disparador).fontSize);
+  const escala = Math.max(1, Math.min(deseada, util / texto.width));
+
+  const arriba = panel.querySelector(".rotulo")?.getBoundingClientRect().bottom ?? caja.top;
+  const libre = marco.top + velada.y - arriba - caja.height * escala;
+  const x = Math.min(0, derecha - (caja.left + texto.width * escala));
+  const rotulo = panel.querySelector(".rotulo__texto");
+  if (rotulo) gsap.set(rotulo, { x: caja.left + x - rotulo.getBoundingClientRect().left });
+  gsap.set(disparador, {
+    transformOrigin: "0 0",
+    scale: escala,
+    x,
+    y: Math.max(0, arriba + libre / 2 - caja.top),
+  });
 }
 
 /** Cuántos px se pasa el contenido del área útil del panel (0 si entra). */
@@ -126,10 +337,10 @@ function agregarAjuste(panel: HTMLElement, ajuste: string): void {
 }
 
 /**
- * Calcula el cuadro invisible, la cifra y las reglas de ajuste, y ubica la mancha.
- * Se llama después de cargar las fuentes y en cada resize.
+ * Calcula el cuadro invisible, la cifra y las reglas de ajuste, y devuelve dónde va la
+ * mancha del capítulo. Se llama después de cargar las fuentes y en cada resize.
  */
-export function ajustarCapitulo(panel: HTMLElement): void {
+export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   panel.dataset.ajuste = "";
   panel.style.removeProperty("--medio-lado");
 
@@ -137,31 +348,60 @@ export function ajustarCapitulo(panel: HTMLElement): void {
   const titulo = panel.querySelector<HTMLElement>(".titulo");
   const cifra = panel.querySelector<HTMLElement>(".cifra__valor");
   const principal = panel.querySelector<HTMLElement>(".medio--principal");
-  if (!contenido) return;
+  if (!contenido) throw new Error("capitulo.ts: el panel no tiene .capitulo__contenido");
+  // Se mide todo en su lugar definitivo.
+  limpiarVelo(panel);
 
   // El ancho de la columna maestra: lo da la grilla en cualquier bloque de la columna.
-  const ancho = (titulo ?? contenido).getBoundingClientRect().width;
+  const ancho = (titulo ?? panel.querySelector(".bajada") ?? contenido).getBoundingClientRect().width;
   if (titulo) ajustarTitulo(titulo, ancho);
   if (cifra) ajustarCifra(cifra, ancho);
+
+  const pantalla = contenido.getBoundingClientRect();
+  const datos = panel.querySelector<HTMLElement>(".datos");
+  if ((principal || datos) && panel.querySelector(".disparador") && pantalla.height < pantalla.width * PANTALLA_BAJA) {
+    agregarAjuste(panel, "sin-pregunta");
+  }
 
   for (const ajuste of AJUSTES) {
     const sobra = desborde(contenido);
     if (sobra === 0) break;
     if (ajuste === "imagen-al-resto") {
       if (!principal) break;
-      const lado = Math.floor(principal.getBoundingClientRect().height - sobra);
+      // Nunca negativo: CSS lo descartaría y la imagen volvería a su tamaño completo, tapando la nota.
+      const lado = Math.max(0, Math.floor(principal.getBoundingClientRect().height - sobra));
       panel.style.setProperty("--medio-lado", `${lado}px`);
     }
     agregarAjuste(panel, ajuste);
   }
 
-  const mancha = panel.querySelector<SVGSVGElement>(".mancha");
-  if (mancha) {
-    // Franja libre de texto: entre el final de la bajada y el principio de la nota.
-    const marco = panel.getBoundingClientRect();
-    const bajada = panel.querySelector(".bajada")?.getBoundingClientRect();
-    const nota = panel.querySelector(".nota")?.getBoundingClientRect();
-    const franja = bajada && nota ? { arriba: bajada.bottom - marco.top, abajo: nota.top - marco.top } : undefined;
-    posicionarMancha(mancha, panel, principal ?? contenido, panel.dataset.columna as Capitulo["columna"], franja);
+  if (principal && principal.getBoundingClientRect().width < ancho * MINIMO_CON_SECUNDARIAS) agregarAjuste(panel, "sin-secundaria");
+
+  if (panel.dataset.tipo === "interactivo") {
+    const arriba = panel.querySelector(".bajada")?.getBoundingClientRect().bottom ?? 0;
+    const abajo = panel.querySelector(".nota")?.getBoundingClientRect().top ?? Infinity;
+    if (abajo - arriba < panel.getBoundingClientRect().width * MINIMO_MANCHA) agregarAjuste(panel, "ritmo-compacto");
   }
+
+  // Franja libre de texto: entre el final de la bajada y el principio de la nota. Con imagen
+  // y sin nota (la portada), hasta el final del área útil: debajo va la indicación.
+  const marco = panel.getBoundingClientRect();
+  const bajada = panel.querySelector(".bajada")?.getBoundingClientRect();
+  const nota = panel.querySelector(".nota")?.getBoundingClientRect();
+  const fondo = marco.bottom - parseFloat(getComputedStyle(contenido).paddingBottom);
+  const logo = panel.querySelector(".capitulo__contenido > .logo--cierre")?.getBoundingClientRect();
+  const limite = nota?.top ?? (principal ? fondo : undefined);
+  const franja = bajada && limite !== undefined ? { arriba: bajada.bottom - marco.top, abajo: limite - marco.top } : undefined;
+  const final = medirAncla(panel, principal ?? datos ?? contenido, panel.dataset.columna as Capitulo["columna"], franja);
+  // Al lado de una lista de datos, la mancha se queda en la columna libre: nunca debajo del texto.
+  if (datos) {
+    const lista = datos.getBoundingClientRect();
+    const aire = parseFloat(getComputedStyle(contenido).getPropertyValue("--s-4"));
+    final.x = panel.dataset.columna === "3-derecha" ? lista.left - marco.left - aire - final.ancho : lista.right - marco.left + aire;
+  }
+  // En el cierre la mancha desaparece: se achica hasta perderse detrás del logo.
+  if (logo) Object.assign(final, { x: logo.left + logo.width / 2 - marco.left, y: logo.top + logo.height / 2 - marco.top, ancho: 0 });
+  const velada = medirAnclaVelada(final, contenido, fondo - marco.top);
+  if (estaVelado(panel)) ubicarDisparadorVelado(panel, contenido, marco, velada);
+  return { final, velada };
 }

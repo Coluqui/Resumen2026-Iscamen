@@ -3,7 +3,7 @@
 **Objetivo:** que en los primeros 5 segundos la persona entienda dos gestos: **deslizar** para pasar de capítulo y **tocar** para descubrir. Además, que vea el parallax funcionando desde el primer movimiento.
 
 **Principios**
-- Nada de pantallas de tutorial, modales, carteles que tapen ni pasos de "Siguiente".
+- Nada de pantallas de tutorial, modales ni pasos de "Siguiente". La única capa es el velo transparente del paso 3: deja ver el capítulo, no bloquea ningún toque y se va con el primer contacto.
 - Se enseña **mostrando**: la interfaz hace el gesto sola una vez y después se lo deja al usuario.
 - Apenas la persona interactúa, la indicación desaparece. El primer gesto real tiene que sentirse como un logro.
 
@@ -14,7 +14,7 @@
 | 1400 | **Asomada:** la timeline maestra avanza sola hasta el 14 % del camino hacia el capítulo 1 (600 ms, `iscaInOut`), con todas las capas a su velocidad de parallax: la mancha se queda atrás, la foto se desplaza en su marco y asoma el borde del capítulo 1 |
 | 2000 | Vuelve a la portada con un rebote suave (500 ms, `iscaOut` con un 4 % de sobrepaso) |
 | 1400 | Al mismo tiempo aparece el **ícono de gesto** (un dedo, del set de íconos) que recorre de derecha a izquierda con una estela punteada, sincronizado con la asomada |
-| 1600 | Aparece la indicación de texto: rótulo **"DESLIZÁ PARA EMPEZAR"** (Bebas Pro, 18 px) y debajo "o tocá la pantalla" (Rubik, 16 px), en la zona inferior y sobre el indicador de capítulos |
+| 1600 | Aparece la indicación de texto: rótulo **"DESLIZÁ PARA EMPEZAR"** (Bebas Pro, 18 px) y debajo "y tocá para ir descubriendo" (Rubik, 16 px), en la zona inferior y sobre el indicador de capítulos |
 
 - Si en **4 segundos** no hay interacción, la asomada se repite **una sola vez más**. Después, la indicación queda quieta (sin loops infinitos).
 - La flecha del rótulo tiene un desplazamiento sutil de 4 px cada 3 segundos, solo mientras no haya interacción.
@@ -25,15 +25,16 @@
 - **Si toca en lugar de deslizar:** también avanza (la misma transición con parallax), así que ningún gesto "falla".
 
 ## Paso 3: enseñar a descubrir (capítulo 1)
-- El capítulo 1 llega velado. A los 600 ms de llegar, **el disparador late una vez** (escala de 1 a 1.03 y vuelta, 600 ms) y aparece **"TOCÁ PARA DESCUBRIR"** en lugar del rótulo inferior.
-- Un círculo de toque (verde claro, 30 % de opacidad) se expande una vez sobre el disparador, como si alguien lo tocara.
-- Al primer tap, el capítulo se descubre y la indicación se va. **No vuelve a aparecer en los capítulos siguientes.**
+- El capítulo 1 llega velado. A los 600 ms de llegar aparece un **velo blanco transparente** (`--velo-opacidad`) sobre todo el capítulo, menos la pregunta, que queda a pleno.
+- Sobre la mancha, el **ícono de gesto grande** (96 px) toca dos veces, con un círculo verde claro que se expande, y queda quieto. Debajo, **"TOCÁ PARA DESCUBRIR"** (Bebas Pro, `--t-ensenanza`).
+- El velo no recibe toques: el primer tap descubre el capítulo y el velo se va en 150 ms. **No vuelve a aparecer en los capítulos siguientes.**
 - Si la persona desliza sin descubrir, no pasa nada malo: en el capítulo 2 la indicación de tap aparece una última vez, más chica.
 
 ## Visitas siguientes
-- Se guarda `isca-onboarding = visto` en localStorage (envuelto en try/catch; si falla, se asume primera visita).
+- Se guarda `isca-onboarding = visto` en localStorage recién cuando la persona descubre un capítulo (con movimiento reducido, cuando pasa de capítulo). Si se va antes, la próxima vez lo ve completo. (Envuelto en try/catch; si falla, se asume primera visita).
 - **Visitas siguientes:** sin asomada ni ícono de gesto. Solo el rótulo "DESLIZÁ" durante 2 segundos.
-- Si se entra con un `#capitulo-n` en la URL (por ejemplo, desde un enlace compartido): sin asomada, y la indicación de deslizar aparece en ese capítulo.
+- Si se entra con un `#capitulo-n` en la URL (por ejemplo, desde un enlace compartido): sin asomada. En la primera visita, el velo del tap aparece en ese capítulo; si no hay nada para descubrir, aparece la indicación de deslizar. En el cierre no aparece ninguna.
+- Para probar: en desarrollo (`npm run dev`) sale siempre completo. En cualquier entorno, `?onboarding=1` muestra la primera visita y `?onboarding=0`, las siguientes.
 
 ## Escritorio
 El texto cambia a **"USÁ LAS FLECHAS O DESLIZÁ"**, y aparecen las flechas ← → como botones visibles en los bordes del escenario.
@@ -50,7 +51,7 @@ Sin asomada, sin ícono animado y sin latidos. La indicación de texto queda fij
 | Clave | Mobile | Escritorio |
 |---|---|---|
 | `deslizar` | DESLIZÁ PARA EMPEZAR | USÁ LAS FLECHAS O DESLIZÁ |
-| `deslizarSub` | o tocá la pantalla | — |
+| `deslizarSub` | y tocá para ir descubriendo | y hacé clic para ir descubriendo |
 | `descubrir` | TOCÁ PARA DESCUBRIR | HACÉ CLIC PARA DESCUBRIR |
 | `lector` | Resumen en {n} capítulos. Deslizá o usá las flechas para avanzar. | igual |
 

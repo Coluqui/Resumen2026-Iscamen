@@ -31,11 +31,11 @@ Solo **4:5** (principal), **1:1** (secundaria) y **3:4** (galería). Nada horizo
 ## Variantes de medios
 | Variante | Medios | Disposición |
 |---|---|---|
-| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo y en el cierre |
+| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo, en Barreras sanitarias y Visitas a Bioplanta (con una lista de datos en el lugar de las fotos) y en el cierre (sin mancha) |
 | **M1** | 1 imagen | Imagen 4:5 en la columna maestra |
 | **M2** | 2 imágenes | Principal 4:5 en la columna maestra, más una secundaria 1:1 de 2 columnas, superpuesta 48 px del lado opuesto (con más profundidad en el parallax) |
 | **M3** | 3 imágenes | Principal 4:5, más dos 1:1 de 2 columnas debajo y escalonadas (desfase vertical de 48 px) |
-| **M4** | Secuencia de 3 a 6 | Collage apilado de tarjetas 3:4 de 3 columnas, levemente rotadas (±3°) y desplazadas. Al descubrir aparece la primera; cada tap en la mitad derecha suma la siguiente encima. Después de la última, el tap avanza de capítulo. Un contador chico indica la posición ("2/5") |
+| **M4** | Secuencia de 2 a 6 | Collage apilado de tarjetas 3:4 de 3 columnas, levemente rotadas (±3°) y desplazadas. Al descubrir aparece la primera; cada tap en la mitad derecha suma la siguiente encima. Después de la última, el tap avanza de capítulo. Un contador chico indica la posición ("2/5") |
 | **MV** | Video | Igual que M1, pero con video 4:5 en loop, silenciado y con poster |
 
 Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre dentro de la columna maestra.
@@ -43,6 +43,7 @@ Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre d
 ## Cada capítulo es un panel
 - Los capítulos son paneles de `100vw × 100svh`, uno al lado del otro. **Todo el capítulo entra en pantalla, sin scroll vertical.**
 - **Zona reservada:** arriba, 56 px más el safe area para la barra de progreso; abajo, 48 px más el safe area para el indicador de capítulos.
+- **Pantallas bajas** (menos de 2,1 veces su ancho de alto): en los capítulos con foto, el disparador no queda como antetítulo. Al descubrir se funde, y su lugar es para la foto.
 - Si el contenido no entra en un celular chico (por ejemplo, 360 × 640), se ajusta en este orden y solo hasta que entre: (1) la imagen principal baja de 4:5 a 1:1; (2) la secundaria se oculta; (3) la bajada pasa a 18/26; (4) cada paso del ritmo vertical baja un escalón de la escala (24 → 12, 32 → 16, 16 → 8, 12 → 8); (5) la imagen principal 1:1 se achica hasta el alto que queda, pegada al borde de la columna maestra. Nunca se reduce el cuerpo por debajo de 16 px.
 - La mancha nunca pasa por debajo de texto en negro: queda dentro de la franja entre la bajada y la nota, y se achica si hace falta.
 
@@ -51,6 +52,9 @@ Rótulo → disparador 24 · disparador → título 32 · título → cifra 16 �
 
 Los bloques se distribuyen verticalmente de forma pareja dentro del panel: si sobra espacio, va entre la bajada y los medios.
 
+## Lista de datos
+Para un capítulo sin fotos y con varias cifras (campo `datos` del JSON; hoy, Barreras sanitarias y Visitas a Bioplanta). Va en el lugar de los medios: una fila por dato, con la cifra en Bebas verde (`--t-dato`) y la etiqueta en Rubik de 16 px, en una sola línea. Las filas se reparten el alto libre. La mancha queda al costado, en la columna libre, nunca debajo del texto. Si no entra, se achican las cifras (`--t-dato-ajuste`) y se junta el espacio.
+
 ## Portada y cierre
-- **Portada:** el título "RESUMEN 2026" en cuadro invisible, con "RESUMEN" como protagonista. Debajo, la mancha principal y la indicación "Tocá o deslizá" con una flecha hacia la derecha. El logo no va acá.
-- **Cierre:** frase de cierre en cuadro invisible, logo ISCAMEN con su área de resguardo (y el del Gobierno de Mendoza, si corresponde), botón Compartir y enlace a la web.
+- **Portada:** el título "RESUMEN 2026" en cuadro invisible, con "RESUMEN" como protagonista. Debajo, la mancha principal y la indicación "Tocá o deslizá" con una flecha hacia la derecha. Arriba, en el lugar del rótulo, va el logo horizontal de ISCAMEN en verde.
+- **Cierre:** frase de cierre en cuadro invisible, logo vertical de ISCAMEN en verde, centrado entre la bajada y los botones (el mismo aire arriba y abajo) y con su área de resguardo (y el del Gobierno de Mendoza, si corresponde). No hay mancha: al llegar, se achica hasta desaparecer. Debajo, en una misma línea: a la izquierda el botón Compartir, chico (40 px de alto, con área de toque de 48 px) y con el ícono de compartir; a la derecha, el enlace "Conocé más".

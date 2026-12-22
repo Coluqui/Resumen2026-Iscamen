@@ -55,3 +55,21 @@
   line-height: var(--lh-nota);
   color: var(--c-negro);
 }
+
+.debug-fps {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + var(--s-1));
+  right: var(--s-2);
+  z-index: 3;
+  padding: var(--s-1) var(--s-2);
+  background: var(--c-negro);
+  color: var(--c-blanco);
+  font-size: var(--t-nota);
+  line-height: var(--lh-nota);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.debug-fps[data-bajo="true"] {
+  background: var(--c-verde);
+}

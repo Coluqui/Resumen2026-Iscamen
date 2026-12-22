@@ -1,0 +1,257 @@
+/* Capítulos especiales: "Adiviná el dato" y el cierre. Los valores salen de tokens.css. */
+
+/* ---------- Adiviná el dato ---------- */
+
+.capitulo:focus {
+  outline: none;
+}
+
+.capitulo[data-tipo="interactivo"] .capitulo__contenido {
+  grid-template-rows: auto auto auto auto auto minmax(var(--ritmo-medios), 1fr) auto auto;
+}
+
+.disparador__pregunta {
+  display: block;
+  font-size: var(--t-disparador-velado);
+  line-height: var(--lh-bajada);
+}
+
+.adivina {
+  position: relative;
+  grid-row: 3;
+  margin-top: var(--ritmo-titulo);
+}
+
+.adivina__valor {
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-conector);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+.adivina__barra {
+  position: relative;
+  height: var(--s-7);
+}
+
+.adivina__barra::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--slider-riel) / 2);
+  inset-inline: 0;
+  height: var(--slider-riel);
+  border-radius: var(--slider-riel);
+  background: color-mix(in srgb, var(--c-negro) 15%, transparent);
+}
+
+/* El centro del pulgar recorre el riel, que es un pulgar más corto que la barra. Las marcas y
+   el tramo miden lo mismo que el riel: así xPercent es directamente la posición. */
+.adivina__riel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--slider-pulgar) / 2);
+}
+
+.adivina__marca,
+.adivina__tramo {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 100%;
+}
+
+.adivina__tramo {
+  top: calc(50% - var(--slider-riel) / 2);
+  height: var(--slider-riel);
+  background: var(--c-verde-claro);
+}
+
+.adivina__marca::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--slider-pulgar) / 2);
+  left: calc(var(--slider-pulgar) / -2);
+  width: var(--slider-pulgar);
+  height: var(--slider-pulgar);
+  border: var(--s-1) solid var(--c-blanco);
+  border-radius: 50%;
+  background: var(--c-negro);
+}
+
+.adivina__marca--real::before {
+  background: var(--c-verde);
+}
+
+.capitulo[data-estado="velado"] :is(.adivina__tramo, .adivina__marca--real) {
+  visibility: hidden;
+}
+
+/* El control real: invisible, encima de la barra. */
+.adivina__entrada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.adivina__entrada::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--slider-pulgar);
+  height: var(--s-7);
+}
+
+.adivina__entrada::-moz-range-thumb {
+  width: var(--slider-pulgar);
+  height: var(--s-7);
+  border: 0;
+}
+
+.adivina__entrada[aria-readonly="true"] {
+  pointer-events: none;
+}
+
+.adivina__barra:has(.adivina__entrada:focus-visible) .adivina__marca--propia::before {
+  outline: var(--barra-progreso) solid var(--c-verde);
+}
+
+/* No ocupa lugar: va donde después aparece la cifra. */
+.adivina__ayuda {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+}
+
+/* Revelado, la instrucción ya no hace falta. */
+.capitulo:not([data-estado="velado"]) .adivina__ayuda {
+  visibility: hidden;
+}
+
+.adivina__ver {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  background: var(--c-negro);
+  color: var(--c-blanco);
+  font-weight: var(--w-semibold);
+}
+
+/* Para teclado y lectores: aparece al recibir foco. */
+.adivina__ver:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.capitulo:not([data-estado="velado"]) .adivina__ver {
+  display: none;
+}
+
+/* ---------- Cierre ---------- */
+
+.capitulo__contenido > .logo--cierre {
+  /* Centrado entre la bajada y los botones, con el mismo aire arriba y abajo. */
+  grid-row: 7;
+  place-self: center;
+  margin-bottom: 0;
+  padding-block: var(--s-5);
+}
+
+.logo--cierre svg {
+  display: block;
+  width: var(--logo-cierre);
+}
+
+.acciones {
+  grid-row: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.compartir {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--s-2);
+  height: var(--boton-chico);
+  padding-inline: var(--s-4);
+  border: 0;
+  background: var(--c-verde);
+  color: var(--c-blanco);
+  font-weight: var(--w-semibold);
+  transition: transform var(--d-micro) var(--ease-out);
+}
+
+/* El área de toque: 48 px de alto. */
+.compartir::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--boton-chico) - var(--s-7)) / 2) 0;
+}
+
+.compartir:active {
+  transform: scale(0.97);
+}
+
+.compartir__texto {
+  text-align: left;
+}
+
+.compartir::after {
+  content: attr(data-reserva) / "";
+  white-space: pre;
+  grid-column: 2;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.compartir__iconos {
+  display: grid;
+}
+
+.compartir__iconos > .icono {
+  grid-area: 1 / 1;
+  color: inherit;
+}
+
+.compartir__check {
+  opacity: 0;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  height: var(--s-7);
+  color: var(--c-verde);
+  font-weight: var(--w-semibold);
+  text-underline-offset: var(--s-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compartir:active {
+    transform: none;
+  }
+}
+
+/* En el cierre, el aire elástico es la fila del logo: así su alto cuenta al ajustar el capítulo. */
+.capitulo__contenido:has(> .logo--cierre) {
+  grid-template-rows: auto auto auto auto auto 0 minmax(auto, 1fr) auto;
+}

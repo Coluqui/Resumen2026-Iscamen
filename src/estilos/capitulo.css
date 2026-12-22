@@ -15,11 +15,13 @@
   --ritmo-medios: var(--s-6);
   --ritmo-nota: var(--s-3);
 
-  position: relative;
+  /* Los paneles se apilan en la pista y la navegación los corre con transform (navegacion.ts).
+     Sin fondo propio: el blanco es el de la página y la mancha global pasa por detrás. */
+  position: absolute;
+  inset: 0;
   width: 100vw;
   height: 100svh;
   overflow: hidden;
-  background: var(--c-fondo);
 }
 
 .capitulo[data-columna="3-izquierda"] {
@@ -28,13 +30,6 @@
 
 .capitulo[data-columna="3-derecha"] {
   --maestra: 2 / span 3;
-}
-
-/* Capa 0: la mancha, detrás de todo. */
-.capitulo__fondo {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
 }
 
 /* Capa de contenido: grilla de 4 columnas dentro de las zonas reservadas.
@@ -80,6 +75,19 @@
   flex: none;
 }
 
+/* El logo de la portada va en el lugar del rótulo. */
+.logo {
+  grid-row: 1;
+  /* Área de resguardo: el título no se le pega ni con el ritmo compacto. */
+  margin-bottom: var(--s-4);
+  color: var(--c-verde);
+}
+
+.logo svg {
+  width: var(--logo-portada);
+  height: auto;
+}
+
 /* ---------- [02] Disparador (en "descubierto" queda arriba como antetítulo) ---------- */
 
 .disparador {
@@ -91,12 +99,24 @@
   text-wrap: balance;
 }
 
+/* El botón no se nota: es el texto del disparador, activable con teclado. */
+.disparador__boton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-wrap: inherit;
+}
+
 /* ---------- [03] Título: cuadro invisible (las medidas las pone titulo-cuadro.ts) ---------- */
 
 .titulo {
   grid-row: 3;
   display: flex;
   flex-direction: column;
+  /* titulo-cuadro.ts la agranda si una tilde o la Ñ tocaría la línea de arriba. */
   row-gap: var(--titulo-separacion);
   margin-top: var(--ritmo-titulo);
   font-family: var(--f-titulo);
@@ -144,6 +164,53 @@
   line-height: var(--lh-bajada);
 }
 
+/* ---------- [06] Lista de datos (en lugar de los medios) ---------- */
+
+/* Arranca pegada a la bajada, que la presenta, y reparte entre las filas el alto que sobra. */
+.capitulo__contenido:has(> .datos) {
+  grid-template-rows: auto auto auto auto auto var(--ritmo-medios) minmax(auto, 1fr) auto;
+}
+
+.datos {
+  grid-row: 7;
+  align-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datos__fila {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.datos__cifra {
+  color: var(--c-verde);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-dato);
+  line-height: 1;
+  white-space: nowrap;
+  font-synthesis: none;
+}
+
+.datos__etiqueta {
+  line-height: 1;
+}
+
+.capitulo[data-ajuste~="datos-chicos"] .datos {
+  row-gap: var(--s-1);
+}
+
+.capitulo[data-ajuste~="datos-chicos"] .datos__cifra {
+  font-size: var(--t-dato-ajuste);
+}
+
 /* ---------- [06] Medios ---------- */
 
 .medios {
@@ -158,16 +225,63 @@
   width: var(--medio-lado, 100%);
 }
 
-/* Etapa 1: marco gris con el nombre del archivo, hasta tener las fotos. */
-.medio--placeholder {
+/* La secundaria y las tarjetas se ubican en variantes.css. */
+.medio {
   position: relative;
-  display: grid;
-  place-items: center;
+  overflow: hidden;
+}
+
+/* Solo si falta optimizar una foto: marco gris y un rayado con el nombre del archivo. */
+.medio--placeholder {
   background: color-mix(in srgb, var(--c-negro) 12%, var(--c-blanco));
 }
 
-.medio--placeholder::after {
-  content: attr(data-archivo);
+.medio video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La foto es --px-foto-recorrido más ancha de cada lado, para que el parallax la corra dentro
+   del marco sin dejar huecos. De fondo, el placeholder borroso hasta que carga. */
+.medio__foto {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--px-foto-recorrido) * -100%);
+  background: 50% var(--foco-y, 50%) / cover no-repeat;
+}
+
+/* La secundaria se adelanta entera: su foto no se corre adentro. */
+.medio--secundaria .medio__foto {
+  inset-inline: 0;
+}
+
+.medio__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--foco-y, 50%);
+  opacity: 0;
+  transition: opacity var(--d-micro) var(--ease-out);
+  pointer-events: none;
+}
+
+.medio__img[data-lista] {
+  opacity: 1;
+}
+
+.medio--placeholder .medio__foto {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 var(--s-3),
+    color-mix(in srgb, var(--c-negro) 6%, transparent) var(--s-3) var(--s-5)
+  );
   font-size: var(--t-nota);
   line-height: var(--lh-nota);
 }
@@ -181,7 +295,24 @@
   line-height: var(--lh-nota);
 }
 
+/* ---------- Velado: el resto se oculta, pero reserva su lugar (CLS = 0) ---------- */
+
+.capitulo[data-estado="velado"] :is(.titulo, .cifra, .bajada, .datos, .medios, .nota, .secuencia, .rotulo__icono) {
+  visibility: hidden;
+}
+
 /* ---------- Reglas de ajuste (las activa capitulo.ts, en orden) ---------- */
+
+/* La pregunta no reserva lugar: velada se ve igual, y al descubrir se funde (coreografia.ts). */
+.capitulo[data-ajuste~="sin-pregunta"] .disparador {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+
+.capitulo[data-ajuste~="sin-pregunta"]:not([data-estado="velado"]) .disparador {
+  visibility: hidden;
+}
 
 .capitulo[data-ajuste~="imagen-1-1"] .medio--principal {
   aspect-ratio: var(--ratio-secundaria);
@@ -206,10 +337,11 @@
   --ritmo-nota: var(--s-2);
 }
 
-/* ---------- La mancha ---------- */
+/* ---------- La mancha (una sola, global: ver navegacion.css) ---------- */
 
 .mancha {
-  position: absolute;
+  /* Su tamaño lo fija manchas.ts; el ancla que la contiene no tiene ancho propio. */
+  max-width: none;
   overflow: visible;
 }
 
@@ -229,8 +361,8 @@
   opacity: var(--punteado-opacidad);
 }
 
+/* El relleno es el patrón de ruido (atributo fill en manchas.ts). */
 .mancha__grano {
-  fill: var(--c-negro);
   opacity: var(--granulado-opacidad);
 }
 
@@ -247,13 +379,27 @@
   color: var(--c-negro);
 }
 
+.icono--24 {
+  width: var(--s-5);
+  height: var(--s-5);
+}
+
 .icono--48 {
   width: var(--s-7);
   height: var(--s-7);
 }
 
+.icono--96 {
+  width: var(--s-9);
+  height: var(--s-9);
+}
+
 .ic-mancha {
   fill: var(--c-verde-claro);
+}
+
+.ic-relleno {
+  fill: var(--c-blanco);
 }
 
 /* Con color + currentColor, el anillo conserva su fill="none" del sprite. */

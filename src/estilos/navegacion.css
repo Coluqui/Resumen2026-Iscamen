@@ -1,0 +1,225 @@
+/* Escena y navegación horizontal (05-motion.md §1, §4, §7 y §9).
+   Todos los valores salen de tokens.css. */
+
+/* No hay scroll: ni vertical ni horizontal. Los gestos los maneja GSAP. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.escena {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-fondo);
+}
+
+/* ---------- Capa 0: la mancha global ---------- */
+
+/* La capa no recorta: se corre con el parallax y la escena recorta por ella. */
+.mancha-capa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.mancha-ancla {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* ---------- Pista de paneles ---------- */
+
+.pista {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Solo el capítulo actual y sus dos vecinos se pintan. */
+.capitulo:not([data-montado]) {
+  content-visibility: hidden;
+}
+
+/* Al medir (arranque y resize) se pintan todos, para que el layout sea real. */
+.escena[data-midiendo] .capitulo {
+  content-visibility: visible;
+}
+
+/* will-change solo durante el movimiento. */
+.pista[data-moviendo] .capitulo[data-montado],
+.pista[data-moviendo] .capitulo[data-montado] [data-capa],
+.mancha-capa[data-moviendo],
+.mancha-capa[data-moviendo] .mancha-ancla {
+  will-change: transform;
+}
+
+/* ---------- Bordes del gesto "atrás" del sistema ---------- */
+
+.borde-gesto {
+  position: absolute;
+  inset-block: 0;
+  width: var(--swipe-borde);
+  touch-action: none;
+}
+
+.borde-gesto--izquierda {
+  left: 0;
+}
+
+.borde-gesto--derecha {
+  right: 0;
+}
+
+/* ---------- Indicador de capítulos ---------- */
+
+.indicador {
+  --indicador-separacion: var(--s-1);
+
+  position: absolute;
+  /* Centrado en la zona reservada de abajo (48 px + safe area). */
+  bottom: calc((var(--zona-abajo) + env(safe-area-inset-bottom) - var(--barra-progreso)) / 2);
+  left: 50%;
+  display: flex;
+  gap: var(--indicador-separacion);
+  width: min(100vw, var(--ancho-max));
+  height: var(--barra-progreso);
+  padding-inline: var(--grilla-margen);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.indicador__segmento {
+  flex: 1;
+  background: color-mix(in srgb, var(--c-negro) 15%, transparent);
+}
+
+.indicador__activo {
+  position: absolute;
+  top: 0;
+  left: var(--grilla-margen);
+  width: calc(
+    (100% - 2 * var(--grilla-margen) - (var(--indicador-total) - 1) * var(--indicador-separacion)) / var(--indicador-total)
+  );
+  height: 100%;
+  background: var(--c-verde-claro);
+}
+
+/* ---------- Accesibilidad ---------- */
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botones reales para teclado y lectores: ocultos hasta recibir foco. */
+.nav-accesible {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--s-2));
+  z-index: 2;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  background: var(--c-negro);
+  color: var(--c-blanco);
+  font-weight: var(--w-semibold);
+}
+
+.nav-accesible--anterior {
+  left: var(--grilla-margen);
+}
+
+.nav-accesible--siguiente {
+  right: var(--grilla-margen);
+}
+
+.nav-accesible .icono {
+  display: none;
+}
+
+.nav-accesible:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Escritorio (07-onboarding.md): flechas visibles a los costados de la columna. 640 px es
+   el ancho desde el que entran sin pisar el contenido (480 + dos flechas con su aire);
+   un @media no puede leer var(). */
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .nav-accesible,
+  .nav-accesible:not(:focus-visible) {
+    display: grid;
+    place-items: center;
+    top: 50%;
+    width: var(--s-7);
+    height: var(--s-7);
+    margin-top: calc(var(--s-7) / -2);
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    background: var(--c-fondo);
+    transition: transform var(--d-micro) var(--ease-out);
+  }
+
+  .nav-accesible--anterior {
+    left: calc(50% - var(--ancho-max) / 2 - var(--s-8));
+  }
+
+  .nav-accesible--siguiente {
+    right: calc(50% - var(--ancho-max) / 2 - var(--s-8));
+  }
+
+  .nav-accesible .icono {
+    display: block;
+  }
+
+  .nav-accesible--anterior .icono {
+    transform: scaleX(-1);
+  }
+
+  .nav-accesible__texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav-accesible[aria-disabled="true"] {
+    opacity: 0.25;
+  }
+
+  .nav-accesible--anterior:not([aria-disabled="true"]):hover {
+    transform: translateX(calc(var(--s-1) * -1));
+  }
+
+  .nav-accesible--siguiente:not([aria-disabled="true"]):hover {
+    transform: translateX(var(--s-1));
+  }
+
+  .nav-accesible:not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-accesible:not([aria-disabled="true"]):is(:hover, :active) {
+    transform: none;
+  }
+}

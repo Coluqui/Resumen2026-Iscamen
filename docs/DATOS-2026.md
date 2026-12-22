@@ -12,6 +12,8 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 - `Para_Franco_Carpocapsa_y_Grafolita.docx`: red de monitoreo de carpocapsa y grafolita.
 - Mensajes de Franco Fonés del 16/12/2026 (Biocontenedores, maquinaria, envases, Lobesia, huerto, insectos estériles, mosquito, cannabis, trampas y agroecología).
 - Captura del tablero "Trampas Inteligentes".
+- Mensaje de Franco Colucci del 22/12/2026 (Aedes aegypti, refugios de insectos y barreras sanitarias).
+- Mensajes de Franco Fonés del 22/12/2026 (adulto frío). Venían con un audio que todavía no está transcripto.
 
 ---
 
@@ -32,13 +34,13 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 
 ⚠ La fuente dice "hasta la actualidad": falta confirmar si es 2026 o un acumulado histórico.
 
-## 3. Mosquito: machos estériles liberados ⚠
+## 3. Aedes aegypti: mosquitos machos estériles liberados
 | Dato | Cifra |
 |---|---|
 | Machos estériles liberados | **1.125.000** (más de un millón) |
 | Lugar | Guaymallén |
 
-⚠ Confirmar el nombre de la especie o el programa (la fuente dice "mosquito rojo").
+Franco Colucci definió el 22/12/2026 que el capítulo se llama "Aedes Aegypti" (la fuente original decía "mosquito rojo").
 
 ## 4. Trampas inteligentes + IA
 | Dato | Cifra |
@@ -64,15 +66,16 @@ Texto de la fuente (base para la bajada): el sistema cuenta con 30 dispositivos 
 
 La red de trampeo abarca las áreas bajo riego de la provincia, con monitoreo semanal.
 
-## 6. Agroecología: control biológico en espacios urbanos ⚠
-| Municipio | Refugios | Huevos de crisopa | Coccinélidos |
+## 6. Agroecología y refugios de insectos
+| Municipio | Espacios con refugios o refugios | Huevos de crisopa | Huevos de coccinélidos |
 |---|---|---|---|
-| Capital | 40 espacios verdes con refugios (3 años de liberaciones) | 277.000 | 1.400 |
-| San Martín | 15 | 150.000 | — |
-| Godoy Cruz | 3 (recientes) | 45.000 | 515 |
-| **Total** | **58** ⚠ | **472.000** | **1.915** ⚠ |
+| Capital | **40 espacios verdes con refugios** (3 años de liberaciones) | 277.000 (en 2026) | 1.400 |
+| San Martín | 15 refugios | 150.000 | — |
+| Godoy Cruz | 3 refugios (recientes) | 45.000 | 515 |
+| **Total** | no se suma | **472.000** (suma verificada) | **1.915** (suma verificada) |
 
-⚠ Falta confirmar la unidad de los coccinélidos (Godoy Cruz dice "515 h": ¿huevos?) y si los 40 de Capital son refugios o espacios verdes.
+Datos confirmados por Franco Colucci el 22/12/2026. Los 40 de Capital son **espacios verdes con refugios**, no refugios: no se suman con los 15 y los 3.
+Franco también confirmó que los coccinélidos ("515 h") son huevos. La fuente fecha en 2026 solo los huevos de Capital; los de San Martín y Godoy Cruz no tienen fecha explícita.
 
 ## 7. Biocontenedores (educación ambiental)
 | Dato | Cifra |
@@ -85,7 +88,7 @@ La red de trampeo abarca las áreas bajo riego de la provincia, con monitoreo se
 | Dato | Cifra |
 |---|---|
 | Puntos de contacto (visitas, capacitaciones, pasantías, exposiciones y desinsectaciones) | **+250** |
-| Estudiantes registrados en visitas | **954** (20 instituciones; la suma está verificada) |
+| Estudiantes registrados en visitas | **954** (20 instituciones; la suma está verificada; el informe lo llama "subtotal estimado", porque otras instituciones visitaron sin registrar la cantidad) |
 | Edificios escolares desinsectados | **156** |
 | Vinculaciones por pasantías | 5 |
 | Hito | Primera edición de "ISCAMEN hace Escuela" (San Martín) |
@@ -113,37 +116,60 @@ Lugares visitados: Bioplanta, Laboratorio Central y Laboratorio km 8. Temas: Man
 ## 12. Hito: Laboratorio de Cannabis y Cáñamo
 Inauguración del laboratorio. No hay cifra: se usa como hito del año.
 
+## 13. Adulto frío
+| Dato | Cifra |
+|---|---|
+| **Liberados con adulto frío** | **735.360.950** |
+| Liberados en baldes | 303.724.410 |
+| Total de adultos liberados, entre TAF y TIE | 1.039.085.360 (suma verificada; la fuente dice "más de mil millones de adultos hasta el momento entre TAF y TIE") |
+
+Franco Colucci aclaró el 22/12/2026 qué es cada cifra: la primera, adulto frío; la segunda, baldes. También confirmó que son solo de 2026.
+
+La fuente también nombra "Cedaf", sin explicarlo.
+⚠ Contrastar con la sección 2: ahí figuran 5.810.136.158 para el PROCEM y 1.316.139.924 exportados, más que este total.
+
+## 14. Barreras sanitarias
+| Dato | Cifra |
+|---|---|
+| **Vehículos controlados durante 2026** | **1.800.560** |
+| Decomisos | 42.000 kg |
+| Productos rechazados | 148.800 kg |
+| Decomisos en cabotaje, Aeropuerto de Mendoza | 853 kg |
+| Infracciones labradas | 2.000 |
+| Intervenciones de camiones (uva, aceituna y camiones térmicos) | 2.392 |
+| Galpones de ajo registrados | 114 |
+
+Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte de los 42.000 kg: no se suman.
+
 ---
 
 ## No sumar
 No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), porque se pueden superponer. Un total de "personas capacitadas" solo se usa si lo valida el área.
 
-## Sin datos
-- **Barreras sanitarias:** no llegaron cifras. No se incluye hasta tenerlas.
-
 ## Pendientes de confirmación
 1. El período de las cifras de mosca estéril (¿2026 o histórico?).
-2. El nombre correcto del programa de mosquito.
-3. La unidad de los coccinélidos.
-4. Si los 40 de Capital son refugios o espacios verdes.
-5. Si va un total de personas capacitadas.
-6. Los datos de barreras sanitarias.
+2. Si va un total de personas capacitadas.
+3. Adulto frío: cómo se relaciona con las cifras de mosca estéril.
 
 ---
 
-## Estructura de capítulos (PROPUESTA, pendiente de aprobación de Franco)
+## Estructura de capítulos (nombres y altas según el pedido de Franco del 22/12/2026)
 | # | id | Capítulo | Cifra protagonista | Datos de apoyo | Variante |
 |---|---|---|---|---|---|
 | 00 | portada | Resumen 2026 | — | — | M1 |
-| 01 | lobesia | Lobesia botrana | 130.000 ha protegidas | +9.000 productores asistidos | M2 |
-| 02 | insectos-esteriles | Insectos estériles | 1.125.000 machos estériles de mosquito liberados en Guaymallén ⚠ | 5.810 millones para el PROCEM ⚠ | M3 |
-| 03 | vigilancia | Vigilancia inteligente | 94,5 % de precisión de la IA | 30 trampas inteligentes instaladas de 47 previstas · 588 trampas de carpocapsa y grafolita · 54 sitios de grados día · 2 ciclos de alertas | M2 |
-| 04 | control-biologico | Control biológico urbano | 472.000 huevos de crisopa | 58 refugios ⚠ en Capital, San Martín y Godoy Cruz | M4 |
-| 05 | biocontenedores | Biocontenedores | 36.000 alumnos | 857 escuelas · +450 docentes | M4 |
-| 06 | capacitacion | Capacitación | 863 personas en 11 departamentos | 17 talleres · 637 en huerto urbano · 954 estudiantes en visitas · +250 puntos de contacto | M3 |
-| 07 | envases | Envases vacíos | 58.759 kg | Casi 60 toneladas recicladas | M1 |
-| 08 | cannabis | Laboratorio de Cannabis y Cáñamo | Hito (sin cifra) | Inauguración 2026 | M1 |
-| 09 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 ⚠ | Patagonia, Chile y San Luis | M0 |
-| 10 | cierre | Cierre | — | — | M0 |
+| 01 | lobesia | Lobesia botrana | 130.000 ha protegidas | +9.000 productores asistidos | M3 |
+| 02 | aedes | Aedes aegypti | 1.125.000 machos estériles liberados en Guaymallén | — | M3 |
+| 03 | adulto-frio | Adulto frío | 735.360.950 insectos liberados con adulto frío | 303.724.410 liberados en baldes | M1 |
+| 04 | trampas | Trampas inteligentes | 94,5 % de precisión de la IA | 30 trampas inteligentes instaladas de 47 previstas · 588 trampas de carpocapsa y grafolita · 54 sitios de grados día · 2 ciclos de alertas | M2 |
+| 05 | agroecologia | Agroecología | 472.000 huevos de crisopa | 1.915 huevos de coccinélidos · crisopa por municipio | M1 |
+| 06 | refugios | Refugios de insectos | 40 espacios verdes con refugios en Capital | 15 refugios en San Martín · 3 en Godoy Cruz | M4 |
+| 07 | biocontenedores | Biocontenedores | 36.000 alumnos | 857 escuelas · +450 docentes | M1 |
+| 08 | capacitacion | Capacitación | 863 personas en 11 departamentos | 17 talleres · 637 en huerto urbano | M4 |
+| 09 | agroquimicos | Agroquímicos | 58.759 kg | Casi 60 toneladas recicladas | M3 |
+| 10 | barreras | Barreras sanitarias | 1.800.560 vehículos controlados | Los otros seis datos de la sección 14, en lista | M0 + lista |
+| 11 | cannabis | Laboratorio de Cannabis y Cáñamo | Hito (sin cifra) | Inauguración 2026 | M4 |
+| 12 | visitas | Visitas a Bioplanta | 954 estudiantes de visita | 20 instituciones · +250 puntos de contacto · 156 edificios escolares desinsectados · 5 vinculaciones por pasantías | M0 + lista |
+| 13 | adivina | Adiviná el dato | ¿Cuántos insectos estériles exportamos? → 1.316.139.924 ⚠ | Patagonia, Chile y San Luis | M0 |
+| 14 | cierre | Cierre | — | — | M0 |
 
-Los 1.316 millones exportados quedan reservados para el capítulo interactivo, y por eso no se repiten en el capítulo 02.
+Los 1.316 millones exportados quedan reservados para el capítulo interactivo, y los 5.810 millones del PROCEM quedan fuera de la landing: son moscas y no corresponden al capítulo de Aedes aegypti.

@@ -12,7 +12,8 @@ export default defineConfig({
       transformIndexHtml: (html) =>
         html
           .replaceAll("%META_TITULO%", escapar(contenido.meta.titulo))
-          .replaceAll("%META_DESCRIPCION%", escapar(contenido.meta.descripcion)),
+          .replaceAll("%META_DESCRIPCION%", escapar(contenido.meta.descripcion))
+          .replaceAll("%META_IMAGEN%", escapar(contenido.meta.imagenCompartir)),
     },
   ],
 });

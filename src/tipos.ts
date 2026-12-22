@@ -16,9 +16,23 @@ export interface Meta {
 export interface Onboarding {
   deslizar: TextoPorDispositivo;
   deslizarSub: TextoPorDispositivo;
+  /** Versión corta para quienes ya vinieron. */
+  deslizarCorto: TextoPorDispositivo;
   descubrir: TextoPorDispositivo;
   /** Texto para lectores de pantalla. {n} se reemplaza por la cantidad de capítulos. */
   lector: string;
+}
+
+/** Textos de la navegación para lectores de pantalla y teclado. */
+export interface TextosNavegacion {
+  anterior: string;
+  siguiente: string;
+  /** Se anuncia al cambiar de capítulo. {n}, {total} y {nombre} se reemplazan. */
+  anuncio: string;
+  /** Botón que suma la foto siguiente en una secuencia (M4). */
+  foto: string;
+  /** Se anuncia al sumar una foto. {n}, {total} y {alt} se reemplazan. */
+  anuncioFoto: string;
 }
 
 export interface Titulo {
@@ -40,10 +54,20 @@ export interface Slider {
   paso: number;
   respuesta: number;
   aConfirmar: boolean;
+  /** El valor del slider se muestra dividido por esto (1.000.000 = en millones). */
+  divisor: number;
+  /** En `valor` y `dijiste`, {n} se reemplaza por el número elegido. */
+  textos: { valor: string; instruccion: string; ver: string; dijiste: string };
+}
+
+/** Una fila de la lista de datos: la cifra y qué es. */
+export interface DatoLista extends Cifra {
+  etiqueta: string;
 }
 
 export type Ratio = "4:5" | "1:1" | "3:4";
-export type Foco = "centro" | "arriba" | "abajo" | "izquierda" | "derecha" | "auto";
+/** Una palabra, o el punto [x, y] de la foto que tiene que quedar en el centro, de 0 a 1. */
+export type Foco = "centro" | "arriba" | "abajo" | "izquierda" | "derecha" | [number, number];
 
 export interface Medio {
   /** Nombre exacto del archivo en RUTA_ORIGINALES (.jpg o .mp4). */
@@ -59,7 +83,13 @@ export interface Enlace {
 }
 
 export interface Compartir {
+  /** Lo que se comparte. */
   texto: string;
+  boton: string;
+  /** Confirmaciones según cómo terminó. */
+  compartido: string;
+  copiado: string;
+  error: string;
 }
 
 export type TipoCapitulo = "portada" | "interactivo" | "cierre";
@@ -79,6 +109,8 @@ export interface Capitulo {
   cifra?: Cifra;
   slider?: Slider;
   bajada: string;
+  /** Lista de datos de apoyo, en el lugar de las fotos (M0). */
+  datos?: DatoLista[];
   nota?: string;
   logos?: string[];
   enlace?: Enlace;
@@ -92,5 +124,6 @@ export interface Contenido {
   _nota?: string;
   meta: Meta;
   onboarding: Onboarding;
+  navegacion: TextosNavegacion;
   capitulos: Capitulo[];
 }

@@ -26,7 +26,7 @@ Si una skill sugiere otra estética, fuentes, fondo oscuro o color a pantalla co
 - **Interfaz:** ease-out y 250 ms o menos. **Narrativa:** curvas y tiempos de `05-motion.md`.
 - **`prefers-reduced-motion`** siempre implementado.
 - **Accesibilidad:** botones reales, foco visible, `alt` en todas las imágenes, contraste AA y navegación con teclado.
-- **Logo:** solo en el cierre, nunca al principio.
+- **Logo:** en la portada (horizontal, en verde) y en el cierre (vertical, en verde y centrado). En ningún otro capítulo.
 
 ## Medios
 - Los originales están en la carpeta local definida en `.env` (`RUTA_ORIGINALES`). **Solo lectura:** nunca los modifiques, muevas ni borres, y nunca los subas al repo.
@@ -81,4 +81,4 @@ Las 12 skills ya vienen instaladas en `.claude/skills/` (versiones fijadas en `s
 - [ ] `review-animations` sin hallazgos graves; `prefers-reduced-motion` probado
 - [ ] Imágenes en `<picture>` dentro del presupuesto de peso; carga inicial de 1 MB o menos
 - [ ] Textos en voseo y sin errores
-- [ ] Logo solo en el cierre
+- [ ] Logo solo en la portada y en el cierre

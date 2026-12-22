@@ -1,6 +1,41 @@
 // Modo debug (?debug=1): dibuja la grilla de 4 columnas, las zonas reservadas y el contorno
-// de la columna maestra, y muestra qué reglas de ajuste se aplicaron. Solo herramienta.
+// de la columna maestra, muestra qué reglas de ajuste se aplicaron y cuenta los FPS.
+// Solo herramienta.
 import "./estilos/debug.css";
+
+/** Cada cuánto se actualiza el contador de FPS, en ms. */
+const INTERVALO_FPS = 500;
+
+/**
+ * Contador de FPS en pantalla: cuadros reales por segundo (requestAnimationFrame) y el peor
+ * cuadro del intervalo, que es lo que se siente como tirón.
+ */
+export function iniciarFps(contenedor: HTMLElement): void {
+  const etiqueta = document.createElement("div");
+  etiqueta.className = "debug-fps";
+  etiqueta.setAttribute("aria-hidden", "true");
+  contenedor.append(etiqueta);
+
+  let cuadros = 0;
+  let desde = performance.now();
+  let anterior = desde;
+  let peor = 0;
+  const contar = (ahora: number) => {
+    cuadros++;
+    peor = Math.max(peor, ahora - anterior);
+    anterior = ahora;
+    if (ahora - desde >= INTERVALO_FPS) {
+      const fps = Math.round((cuadros * 1000) / (ahora - desde));
+      etiqueta.textContent = `${fps} fps · peor ${peor.toFixed(0)} ms`;
+      etiqueta.dataset.bajo = String(fps < 55);
+      cuadros = 0;
+      peor = 0;
+      desde = ahora;
+    }
+    requestAnimationFrame(contar);
+  };
+  requestAnimationFrame(contar);
+}
 
 export function dibujarDebug(panel: HTMLElement): void {
   const capa = document.createElement("div");

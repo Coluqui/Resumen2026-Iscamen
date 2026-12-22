@@ -1,1 +1,103 @@
-/* Variantes M0 a M4 y MV (etapa 5). */
+/* Variantes de medios (04-composicion.md). M1 y MV son la imagen principal sola, en la
+   columna maestra (capitulo.css). Acá van M2, M3 y M4. Los valores salen de tokens.css. */
+
+.medios {
+  position: relative;
+  /* Una columna de la grilla, medida desde adentro de una columna maestra de 3. */
+  --columna: calc((100% - 2 * var(--grilla-medianil)) / 3);
+  /* Del borde de la maestra al margen opuesto: la columna libre y su medianil. */
+  --lado-libre: calc(-1 * (var(--columna) + var(--grilla-medianil)));
+}
+
+/* El filete blanco separa las fotos que se superponen. */
+.medio--secundaria,
+.medio--tarjeta:not(.medio--principal) {
+  position: absolute;
+  border: var(--s-1) solid var(--c-blanco);
+}
+
+/* ---------- M2: una secundaria de 2 columnas, del lado opuesto ---------- */
+
+.capitulo[data-variante="M2"] .medio--secundaria {
+  bottom: var(--s-5);
+  width: calc(2 * var(--columna) + var(--grilla-medianil));
+}
+
+.capitulo[data-columna="3-izquierda"] .medio--secundaria {
+  right: var(--lado-libre);
+}
+
+.capitulo[data-columna="3-derecha"] .medio--secundaria {
+  left: var(--lado-libre);
+}
+
+/* ---------- M3: dos secundarias escalonadas, con 48 px de desfase ----------
+   En un panel sin scroll no entran debajo de la principal: van superpuestas, del lado
+   opuesto, y entre las dos completan el alto de la principal. */
+
+.capitulo[data-variante="M3"] .medio--secundaria {
+  height: calc((100% - var(--s-3)) / 2);
+}
+
+.capitulo[data-variante="M3"] .medio--secundaria:nth-child(2) {
+  top: 0;
+}
+
+.capitulo[data-variante="M3"] .medio--secundaria:nth-child(3) {
+  bottom: 0;
+}
+
+.capitulo[data-variante="M3"][data-columna="3-izquierda"] .medio--secundaria:nth-child(3) {
+  right: calc(var(--lado-libre) + var(--s-7));
+}
+
+.capitulo[data-variante="M3"][data-columna="3-derecha"] .medio--secundaria:nth-child(3) {
+  left: calc(var(--lado-libre) + var(--s-7));
+}
+
+/* ---------- M4: tarjetas apiladas (los giros los pone secuencia.ts) ---------- */
+
+.medio--tarjeta:not(.medio--principal) {
+  top: 0;
+  left: 0;
+  width: var(--medio-lado, 100%);
+}
+
+.capitulo[data-ajuste~="imagen-1-1"] .medio--tarjeta {
+  aspect-ratio: var(--ratio-secundaria);
+}
+
+.medio--tarjeta[data-pendiente] {
+  visibility: hidden;
+}
+
+/* El contador va a la altura de la nota, en la columna libre. */
+.capitulo__contenido > .secuencia {
+  position: relative;
+  grid-row: 8;
+  grid-column: 4;
+  align-self: start;
+  justify-self: end;
+  margin-top: var(--ritmo-nota);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-rotulo);
+  letter-spacing: var(--ls-rotulo);
+  line-height: var(--lh-nota);
+  font-synthesis: none;
+}
+
+.capitulo[data-columna="3-derecha"] .capitulo__contenido > .secuencia {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* Área de toque de 44 px o más. */
+.secuencia::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--s-3) * -1) calc(var(--s-3) * -1);
+}

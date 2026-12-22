@@ -1,7 +1,11 @@
-// Arranque: estilos, contenido tipado y registro de plugins y curvas de GSAP.
+// Arranque: estilos, contenido tipado, registro de plugins y curvas de GSAP, y armado de
+// la escena (mancha global, pista de paneles, indicador y navegación).
 import "./estilos/base.css";
 import "./estilos/capitulo.css";
 import "./estilos/variantes.css";
+import "./estilos/navegacion.css";
+import "./estilos/onboarding.css";
+import "./estilos/especiales.css";
 
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -14,10 +18,22 @@ import { SplitText } from "gsap/SplitText";
 
 import datos from "../contenido/contenido.json";
 import { ajustarCapitulo, renderizarCapitulo } from "./capitulo";
+import { prepararLogo } from "./cierre";
+import { iniciarCompartir } from "./compartir";
+import { formatearCifra } from "./contador";
 import { registrarCurvas } from "./curvas";
+import { iniciarDescubrimiento } from "./descubrimiento";
 import sprite from "./iconos/sprite.svg?raw";
+import { crearIndicador } from "./indicador";
+import { anchoBase, configurarMancha, crearMancha, trazadoMancha } from "./manchas";
+import { cargarFotos, medirFotos } from "./medios";
+import { iniciarNavegacion, type Navegacion } from "./navegacion";
+import { crearIcono, iniciarOnboarding } from "./onboarding";
+import { olvidarCapas } from "./parallax";
 import type { Capitulo } from "./tipos";
 import { cargarFuentes } from "./titulo-cuadro";
+import { mostrarToque } from "./toque";
+import { actualizarVideos } from "./video";
 import { validarContenido } from "./validar-contenido";
 
 gsap.registerPlugin(Draggable, InertiaPlugin, Observer, MorphSVGPlugin, SplitText, CustomEase, Flip);
@@ -25,6 +41,8 @@ gsap.registerPlugin(Draggable, InertiaPlugin, Observer, MorphSVGPlugin, SplitTex
 export const contenido = validarContenido(datos);
 
 registrarCurvas();
+
+const REDUCIDO = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Espera entre el último resize y el recálculo del layout. */
 const ESPERA_RESIZE_MS = 150;
@@ -37,33 +55,169 @@ function conEspera(funcion: () => void, ms: number): () => void {
   };
 }
 
+/** La respuesta de "Adiviná" se muestra como la cifra de cualquier otro capítulo. */
+function conCifra(capitulo: Capitulo): Capitulo {
+  if (!capitulo.slider) return capitulo;
+  const { respuesta: valor, aConfirmar } = capitulo.slider;
+  return { ...capitulo, cifra: { valor, prefijo: "", sufijo: "", aConfirmar } };
+}
+
+function nombreDe(capitulo: Capitulo): string {
+  return capitulo.rotulo ?? capitulo.titulo?.lineas.join(" ") ?? "";
+}
+
+/** Lo que se lee en voz alta al descubrir: el título, la cifra y la bajada. */
+function resumenDe(capitulo: Capitulo): string {
+  const cifra = capitulo.cifra && formatearCifra(capitulo.cifra);
+  const datos = capitulo.datos?.map((dato) => `${formatearCifra(dato)} ${dato.etiqueta}`).join(", ");
+  return [capitulo.titulo?.lineas.join(" "), cifra, capitulo.bajada, datos].filter(Boolean).join(". ");
+}
+
+function boton(clase: string, texto: string, alTocar: () => void): HTMLButtonElement {
+  const elemento = Object.assign(document.createElement("button"), { type: "button", className: clase });
+  // En escritorio se ve la flecha; el texto queda para lectores (navegacion.css).
+  const etiqueta = Object.assign(document.createElement("span"), { className: "nav-accesible__texto", textContent: texto });
+  elemento.append(crearIcono("ic-flecha", "24"), etiqueta);
+  elemento.addEventListener("click", alTocar);
+  return elemento;
+}
+
 async function arrancar(): Promise<void> {
   const app = document.querySelector<HTMLElement>("#app");
-  const lobesia = contenido.capitulos.find((capitulo) => capitulo.id === "lobesia");
-  if (!app || !lobesia) return;
+  if (!app) return;
+  app.classList.add("escena");
 
   // El sprite va en línea para que <use> y los estilos de las capas funcionen.
   document.body.insertAdjacentHTML("afterbegin", sprite);
 
-  // Etapa 1: se fuerza la variante M1 (solo la imagen principal). En la etapa 5 se usa
-  // la variante que dice contenido.json.
-  const capitulo: Capitulo = { ...lobesia, variante: "M1", medios: lobesia.medios.slice(0, 1) };
-  const panel = renderizarCapitulo(capitulo, 1);
-  app.append(panel);
+  const capitulos = contenido.capitulos.map(conCifra);
+  const total = capitulos.length;
+
+  const mancha = crearMancha();
+  const pista = Object.assign(document.createElement("div"), { className: "pista" });
+  const paneles = capitulos.map((capitulo, i) => renderizarCapitulo(capitulo, i, contenido.navegacion));
+  pista.append(...paneles);
+
+  const indicador = crearIndicador(total);
+  const anuncio = Object.assign(document.createElement("p"), { className: "solo-lector" });
+  anuncio.setAttribute("aria-live", "polite");
+
+  // Para teclado y lectores de pantalla: botones reales, visibles al recibir foco.
+  const textos = contenido.navegacion;
+  const anterior = boton("nav-accesible nav-accesible--anterior", textos.anterior, () => navegacion?.retroceder());
+  const siguiente = boton("nav-accesible nav-accesible--siguiente", textos.siguiente, () => navegacion?.avanzar());
+
+  app.append(mancha.capa, anterior, siguiente, pista, indicador.elemento, anuncio);
 
   const debug = new URLSearchParams(location.search).get("debug") === "1" ? await import("./debug") : null;
-  debug?.dibujarDebug(panel);
+  for (const panel of paneles) debug?.dibujarDebug(panel);
+  debug?.iniciarFps(app);
 
-  const ajustar = () => {
-    ajustarCapitulo(panel);
-    debug?.actualizarDebug(panel);
+  /** Mide todos los paneles (aunque no estén montados) y devuelve las anclas de la mancha. */
+  const medir = () => {
+    descubrimiento.completar();
+    app.toggleAttribute("data-midiendo", true);
+    const anclas = paneles.map(ajustarCapitulo);
+    const contenidoPanel = paneles[0].querySelector<HTMLElement>(".capitulo__contenido") ?? paneles[0];
+    const anchoMancha = anchoBase(contenidoPanel);
+    configurarMancha(mancha, anchoMancha);
+    for (const panel of paneles) {
+      olvidarCapas(panel);
+      medirFotos(panel);
+      debug?.actualizarDebug(panel);
+    }
+    indicador.medir();
+    app.toggleAttribute("data-midiendo", false);
+    return { anclas, anchoMancha };
   };
 
-  await cargarFuentes(panel.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__valor, .bajada, .nota"));
-  ajustar();
-  window.addEventListener("resize", conEspera(ajustar, ESPERA_RESIZE_MS));
+  const trazados = capitulos.map((capitulo, i) => trazadoMancha(i, capitulo.columna));
+  // Se arma antes que la navegación, que necesita saber qué está velado; solo la llama al tocar.
+  let navegacion: Navegacion | undefined;
+  const descubrimiento = iniciarDescubrimiento({
+    paneles,
+    capitulos,
+    trazados,
+    abrirMancha: (indice) => navegacion?.abrirMancha(indice),
+    completarMancha: () => navegacion?.completarMancha(),
+    alDescubrir: (indice) => {
+      onboarding.alDescubrir();
+      const dijiste = capitulos[indice].slider && paneles[indice].querySelector(".adivina__valor")?.textContent;
+      anuncio.textContent = [dijiste, resumenDe(capitulos[indice])].filter(Boolean).join(". ");
+      actualizarVideos(paneles, indice);
+    },
+    alSumarFoto: ({ numero, total: fotos, alt }) => {
+      anuncio.textContent = textos.anuncioFoto.replace("{n}", String(numero)).replace("{total}", String(fotos)).replace("{alt}", alt);
+    },
+  });
+
+  const cierre = paneles[total - 1];
+  const entrarLogo = prepararLogo(cierre);
+  const botonCompartir = cierre.querySelector<HTMLButtonElement>(".compartir");
+  const datosCompartir = capitulos[total - 1].compartir;
+  if (botonCompartir && datosCompartir) {
+    iniciarCompartir(botonCompartir, datosCompartir, contenido.meta, (texto) => (anuncio.textContent = texto));
+  }
+
+  await cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__valor, .bajada, .nota, .adivina__valor"));
+
+  // En los extremos la flecha se apaga, pero sigue enfocable para no perder el foco.
+  const marcarExtremos = (indice: number) => {
+    anterior.setAttribute("aria-disabled", String(indice === 0));
+    siguiente.setAttribute("aria-disabled", String(indice === total - 1));
+  };
+
+  navegacion = iniciarNavegacion({
+    pista,
+    paneles,
+    mancha,
+    indicador,
+    trazados,
+    velado: descubrimiento.velado,
+    ...medir(),
+    alCambiar: (indice) => {
+      cargarFotos(paneles, indice);
+      marcarExtremos(indice);
+      onboarding.alCambiar();
+      anuncio.textContent = textos.anuncio
+        .replace("{n}", String(indice + 1))
+        .replace("{total}", String(total))
+        .replace("{nombre}", nombreDe(capitulos[indice]));
+    },
+    alLlegar: (indice, porSwipe) => {
+      onboarding.alLlegar(indice, porSwipe);
+      if (indice === total - 1) entrarLogo();
+      actualizarVideos(paneles, indice);
+    },
+    alTocar: (indice, punto) => {
+      if (punto) mostrarToque(app, punto.x, punto.y, REDUCIDO.matches);
+      return descubrimiento.tocar(indice, punto);
+    },
+  });
+  marcarExtremos(navegacion.actual());
+  cargarFotos(paneles, navegacion.actual());
+  if (navegacion.actual() === total - 1) entrarLogo();
+  actualizarVideos(paneles, navegacion.actual());
+
+  const onboarding = iniciarOnboarding({
+    escena: app,
+    paneles,
+    mancha: mancha.svg,
+    navegacion,
+    indicador,
+    textos: contenido.onboarding,
+    // Los capítulos de dato: sin portada, interactivo ni cierre.
+    cantidad: capitulos.filter((capitulo) => !capitulo.tipo).length,
+  });
+
+  const reajustar = () => {
+    navegacion?.reconstruir(medir());
+    // Al girar o agrandar la pantalla puede aparecer una secundaria que antes no entraba.
+    if (navegacion) cargarFotos(paneles, navegacion.actual());
+  };
+  window.addEventListener("resize", conEspera(reajustar, ESPERA_RESIZE_MS));
   // Si una fuente termina de cargar más tarde, las medidas cambian.
-  document.fonts.addEventListener("loadingdone", ajustar);
+  document.fonts.addEventListener("loadingdone", reajustar);
 }
 
 void arrancar();

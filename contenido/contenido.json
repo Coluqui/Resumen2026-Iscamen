@@ -8,20 +8,29 @@
   },
   "onboarding": {
     "deslizar": { "mobile": "DESLIZÁ PARA EMPEZAR", "escritorio": "USÁ LAS FLECHAS O DESLIZÁ" },
-    "deslizarSub": { "mobile": "o tocá la pantalla", "escritorio": "" },
+    "deslizarSub": { "mobile": "y tocá para ir descubriendo", "escritorio": "y hacé clic para ir descubriendo" },
+    "deslizarCorto": { "mobile": "DESLIZÁ", "escritorio": "USÁ LAS FLECHAS O DESLIZÁ" },
     "descubrir": { "mobile": "TOCÁ PARA DESCUBRIR", "escritorio": "HACÉ CLIC PARA DESCUBRIR" },
     "lector": "Resumen en {n} capítulos. Deslizá o usá las flechas para avanzar."
+  },
+  "navegacion": {
+    "anterior": "Capítulo anterior",
+    "siguiente": "Capítulo siguiente",
+    "anuncio": "{n} de {total}: {nombre}",
+    "foto": "Ver la foto siguiente",
+    "anuncioFoto": "Foto {n} de {total}. {alt}"
   },
   "capitulos": [
     {
       "id": "portada",
       "tipo": "portada",
       "titulo": { "lineas": ["RESUMEN", "2026"], "protagonista": 0 },
+      "logos": ["iscamen"],
       "bajada": "Un año cuidando la sanidad de lo que producimos en Mendoza.",
       "columna": "completa",
       "variante": "M1",
       "medios": [
-        { "archivo": "00-portada-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Portada.jpg", "ratio": "4:5", "foco": [0.25, 0.5], "alt": "Mosca del Mediterráneo con las alas abiertas, vista de cerca." }
       ]
     },
     {
@@ -35,68 +44,100 @@
       "bajada": "Y asistimos a más de 9.000 productores.",
       "nota": "Fuente: ISCAMEN · 2026",
       "columna": "3-izquierda",
-      "variante": "M2",
+      "variante": "M3",
       "medios": [
-        { "archivo": "01-lobesia-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "01-lobesia-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Lobesia 2.jpg", "ratio": "4:5", "foco": [0.68, 0.35], "alt": "Manos con un puñado de difusores de feromonas." },
+        { "archivo": "Lobesia 1.jpg", "ratio": "1:1", "foco": [0.4, 0.4], "alt": "Avión aplicando un tratamiento sobre un viñedo." },
+        { "archivo": "Lobesia 3.jpg", "ratio": "1:1", "foco": [0.42, 0.5], "alt": "Dos personas conversan en una ventanilla de atención." }
       ]
     },
     {
-      "id": "insectos-esteriles",
+      "id": "aedes",
       "numero": "02",
-      "rotulo": "INSECTOS ESTÉRILES",
+      "rotulo": "AEDES AEGYPTI",
       "icono": "ic-mosca",
       "disparador": "¿Cuántos mosquitos machos estériles liberamos en Guaymallén?",
-      "titulo": { "lineas": ["MOSQUITOS", "ESTÉRILES", "LIBERADOS"], "protagonista": 0 },
-      "cifra": { "valor": 1125000, "prefijo": "", "sufijo": "", "aConfirmar": true },
-      "bajada": "Y moscas estériles para el PROCEM Mendoza.",
-      "nota": "5.810.136.158 moscas estériles para el PROCEM Mendoza [A CONFIRMAR] · Fuente: ISCAMEN · Período de las moscas y nombre del programa de mosquito [A CONFIRMAR]",
+      "titulo": { "lineas": ["MOSQUITOS", "ESTÉRILES"], "protagonista": 0 },
+      "cifra": { "valor": 1125000, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Machos de Aedes aegypti, en Guaymallén.",
+      "nota": "Fuente: ISCAMEN · 2026",
       "columna": "3-derecha",
       "variante": "M3",
       "medios": [
-        { "archivo": "02-insectos-esteriles-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "02-insectos-esteriles-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "02-insectos-esteriles-03.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Mosquito 1.jpg", "ratio": "4:5", "foco": [0.42, 0.6], "alt": "Mosquito Aedes aegypti posado, visto de cerca." },
+        { "archivo": "Mosquito 2.jpg", "ratio": "1:1", "foco": [0.46, 0.5], "alt": "Tres personas caminan por una calle con un balde de ISCAMEN." },
+        { "archivo": "mosquito 3.jpg", "ratio": "1:1", "foco": [0.4, 0.5], "alt": "Pupas de mosquito en un recipiente con agua." }
       ]
     },
     {
-      "id": "vigilancia",
+      "id": "adulto-frio",
       "numero": "03",
-      "rotulo": "VIGILANCIA INTELIGENTE",
+      "rotulo": "ADULTO FRÍO",
+      "icono": "ic-mosca",
+      "disparador": "¿Cuántos insectos liberamos con adulto frío?",
+      "titulo": { "lineas": ["INSECTOS", "LIBERADOS"], "protagonista": 0 },
+      "cifra": { "valor": 735360950, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Y otros 303.724.410 en baldes.",
+      "nota": "Fuente: ISCAMEN · 2026",
+      "columna": "3-izquierda",
+      "variante": "M1",
+      "medios": [
+        { "archivo": "Adulto frío 1.jpg", "ratio": "4:5", "foco": [0.58, 0.4], "alt": "Personal de ISCAMEN muestra una pared de baldes a dos personas." }
+      ]
+    },
+    {
+      "id": "trampas",
+      "numero": "04",
+      "rotulo": "TRAMPAS INTELIGENTES",
       "icono": "ic-trampa",
       "disparador": "¿Qué tan bien reconoce insectos nuestra inteligencia artificial?",
       "titulo": { "lineas": ["PRECISIÓN", "DE NUESTRA IA"], "protagonista": 0 },
       "cifra": { "valor": 94.5, "prefijo": "", "sufijo": " %", "aConfirmar": false },
-      "bajada": "Con 30 trampas inteligentes instaladas.",
+      "bajada": "Con 30 trampas instaladas en la provincia.",
       "nota": "Fuente: ISCAMEN, sistema de Trampas Inteligentes · 2026",
-      "columna": "3-izquierda",
+      "columna": "3-derecha",
       "variante": "M2",
       "medios": [
-        { "archivo": "03-vigilancia-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "03-vigilancia-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Trampas inteligentes 2.jpg", "ratio": "4:5", "foco": [0.44, 0], "alt": "Personal de ISCAMEN explica una trampa inteligente bajo un parral." },
+        { "archivo": "Trampas inteligentes 1.jpg", "ratio": "1:1", "foco": [0.53, 0.5], "alt": "Personal de ISCAMEN coloca una trampa inteligente en un viñedo." }
       ]
     },
     {
-      "id": "control-biologico",
-      "numero": "04",
-      "rotulo": "CONTROL BIOLÓGICO URBANO",
+      "id": "agroecologia",
+      "numero": "05",
+      "rotulo": "AGROECOLOGÍA",
       "icono": "ic-plaga",
       "disparador": "¿Cuántos huevos de crisopa liberamos en espacios verdes urbanos?",
       "titulo": { "lineas": ["HUEVOS", "DE CRISOPA"], "protagonista": 0 },
-      "cifra": { "valor": 472000, "prefijo": "", "sufijo": "", "aConfirmar": true },
-      "bajada": "En Capital, San Martín y Godoy Cruz.",
-      "nota": "Fuente: ISCAMEN, Agroecología · Período [A CONFIRMAR]",
+      "cifra": { "valor": 472000, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Y 1.915 huevos de coccinélidos.",
+      "nota": "Crisopa: Capital 277.000, San Martín 150.000, Godoy Cruz 45.000. Fuente: ISCAMEN",
+      "columna": "3-izquierda",
+      "variante": "M1",
+      "medios": [
+        { "archivo": "Crisopas 1.jpg", "ratio": "4:5", "foco": [0.5, 0.5], "alt": "Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta." }
+      ]
+    },
+    {
+      "id": "refugios",
+      "numero": "06",
+      "rotulo": "REFUGIOS DE INSECTOS",
+      "icono": "ic-refugio",
+      "disparador": "¿Cuántos espacios verdes de Capital tienen refugios de insectos?",
+      "titulo": { "lineas": ["ESPACIOS", "CON REFUGIOS"], "protagonista": 0 },
+      "cifra": { "valor": 40, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Y 15 refugios en San Martín y 3 en Godoy Cruz.",
+      "nota": "40 en Capital, con tres años de liberaciones · Fuente: ISCAMEN",
       "columna": "3-derecha",
       "variante": "M4",
       "medios": [
-        { "archivo": "04-control-biologico-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "04-control-biologico-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "04-control-biologico-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+        { "archivo": "Refugio 2.jpg", "ratio": "3:4", "foco": [0.45, 0.2], "alt": "Personal de ISCAMEN junto a un refugio de insectos, en una plaza." },
+        { "archivo": "Refugio 1.jpg", "ratio": "3:4", "foco": [0.5, 0.6], "alt": "Dos personas firman un documento al aire libre." }
       ]
     },
     {
       "id": "biocontenedores",
-      "numero": "05",
+      "numero": "07",
       "rotulo": "BIOCONTENEDORES",
       "icono": "ic-capacitacion",
       "disparador": "¿A cuántos alumnos llegamos con los Biocontenedores?",
@@ -105,16 +146,14 @@
       "bajada": "En 857 escuelas y con más de 450 docentes.",
       "nota": "Fuente: ISCAMEN, programa Biocontenedores · 2026",
       "columna": "3-izquierda",
-      "variante": "M4",
+      "variante": "M1",
       "medios": [
-        { "archivo": "05-biocontenedores-01.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "05-biocontenedores-02.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" },
-        { "archivo": "05-biocontenedores-03.jpg", "ratio": "3:4", "alt": "[A COMPLETAR]" }
+        { "archivo": "Biocontenedores 2.jpg", "ratio": "4:5", "foco": [0.7, 0.5], "alt": "Cajas del Biocontenedor de ISCAMEN." }
       ]
     },
     {
       "id": "capacitacion",
-      "numero": "06",
+      "numero": "08",
       "rotulo": "CAPACITACIÓN",
       "icono": "ic-persona-tecnica",
       "disparador": "¿A cuántas personas capacitamos en maquinaria agrícola?",
@@ -123,17 +162,18 @@
       "bajada": "En 11 departamentos de Mendoza.",
       "nota": "Fuente: ISCAMEN, Capacitación en maquinaria agrícola · 2026",
       "columna": "3-derecha",
-      "variante": "M3",
+      "variante": "M4",
       "medios": [
-        { "archivo": "06-capacitacion-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "06-capacitacion-02.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" },
-        { "archivo": "06-capacitacion-03.jpg", "ratio": "1:1", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "maquinaria 3.jpg", "ratio": "3:4", "foco": [0.42, 0.4], "alt": "Personal de ISCAMEN explica junto a una pulverizadora y una pizarra." },
+        { "archivo": "maquinaria 1.jpg", "ratio": "3:4", "foco": [0.7, 0.35], "alt": "Dos personas toman medidas con una cinta en un monte frutal." },
+        { "archivo": "maquinaria 2.jpg", "ratio": "3:4", "foco": [0.35, 0.5], "alt": "Público en una charla dentro de un galpón." },
+        { "archivo": "maquinaria 4.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Tractor con pulverizadora entre las hileras de un monte frutal." }
       ]
     },
     {
-      "id": "envases",
-      "numero": "07",
-      "rotulo": "ENVASES VACÍOS",
+      "id": "agroquimicos",
+      "numero": "09",
+      "rotulo": "AGROQUÍMICOS",
       "icono": "ic-envase",
       "disparador": "¿Cuántos kilos de envases vacíos de agroquímicos recuperamos?",
       "titulo": { "lineas": ["ENVASES", "RECUPERADOS"], "protagonista": 0 },
@@ -141,33 +181,88 @@
       "bajada": "Casi 60 toneladas que reciclamos.",
       "nota": "Fuente: ISCAMEN · Envases de fitosanitarios · 2026",
       "columna": "3-izquierda",
-      "variante": "M1",
+      "variante": "M3",
       "medios": [
-        { "archivo": "07-envases-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Agroquímicos 3.jpg", "ratio": "4:5", "foco": [0.4, 0.5], "alt": "Fardos de envases vacíos apilados en un galpón." },
+        { "archivo": "Agroquímicos 1.jpg", "ratio": "1:1", "foco": [0.36, 0.5], "alt": "Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos." },
+        { "archivo": "Agroquímicos 2.jpg", "ratio": "1:1", "foco": [0.45, 0.5], "alt": "Vista desde arriba del centro de acopio, con personas entre los fardos." }
       ]
     },
     {
+      "id": "barreras",
+      "numero": "10",
+      "rotulo": "BARRERAS SANITARIAS",
+      "icono": "ic-barrera",
+      "disparador": "¿Cuántos vehículos controlamos en las barreras sanitarias?",
+      "titulo": { "lineas": ["VEHÍCULOS", "CONTROLADOS"], "protagonista": 0 },
+      "cifra": { "valor": 1800560, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Además, en el año:",
+      "datos": [
+        { "valor": 42000, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "decomisados" },
+        { "valor": 148800, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "rechazados" },
+        { "valor": 853, "prefijo": "", "sufijo": " kg", "aConfirmar": false, "etiqueta": "en aeropuerto" },
+        { "valor": 2000, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "infracciones" },
+        { "valor": 2392, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "intervenciones" },
+        { "valor": 114, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "galpones de ajo" }
+      ],
+      "nota": "Aeropuerto: cabotaje. Intervenciones: camiones de uva, aceituna y térmicos. Fuente: ISCAMEN · 2026",
+      "columna": "3-derecha",
+      "variante": "M0",
+      "medios": []
+    },
+    {
       "id": "cannabis",
-      "numero": "08",
+      "numero": "11",
       "rotulo": "CANNABIS Y CÁÑAMO",
       "icono": "ic-laboratorio",
       "disparador": "¿Qué inauguramos este año?",
       "titulo": { "lineas": ["LABORATORIO", "DE CANNABIS", "Y CÁÑAMO"], "protagonista": 0 },
       "bajada": "Lo inauguramos en 2026.",
       "nota": "Hito 2026",
-      "columna": "3-derecha",
-      "variante": "M1",
+      "columna": "3-izquierda",
+      "variante": "M4",
       "medios": [
-        { "archivo": "08-cannabis-01.jpg", "ratio": "4:5", "foco": "centro", "alt": "[A COMPLETAR]" }
+        { "archivo": "Laboratorio Cannabis 1.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Corte de cinta en la inauguración del laboratorio de cannabis." },
+        { "archivo": "Laboratorio Cannabis 2.jpg", "ratio": "3:4", "foco": [0.46, 0.4], "alt": "Una persona con guantes observa un tubo de ensayo a contraluz." },
+        { "archivo": "Laboratorio Cannabis 3.jpg", "ratio": "3:4", "foco": [0.6, 0.4], "alt": "Dos personas trabajan con los equipos del laboratorio." }
       ]
     },
     {
+      "id": "visitas",
+      "numero": "12",
+      "rotulo": "VISITAS A BIOPLANTA",
+      "icono": "ic-capacitacion",
+      "disparador": "¿Cuántos estudiantes visitaron la Bioplanta y los laboratorios?",
+      "titulo": { "lineas": ["ESTUDIANTES", "DE VISITA"], "protagonista": 0 },
+      "cifra": { "valor": 954, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "El año en números:",
+      "datos": [
+        { "valor": 20, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "instituciones" },
+        { "valor": 250, "prefijo": "+", "sufijo": "", "aConfirmar": false, "etiqueta": "puntos de contacto" },
+        { "valor": 156, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "edificios desinsectados" },
+        { "valor": 5, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "vínculos por pasantías" }
+      ],
+      "nota": "Visitas con registro. Edificios escolares. Fuente: ISCAMEN · 2026",
+      "columna": "3-derecha",
+      "variante": "M0",
+      "medios": []
+    },
+    {
       "id": "adivina",
-      "numero": "09",
+      "numero": "13",
       "tipo": "interactivo",
       "rotulo": "ADIVINÁ EL DATO",
       "disparador": "¿Cuántas moscas estériles creés que enviamos fuera de Mendoza?",
-      "slider": { "min": 0, "max": 3000000000, "paso": 10000000, "respuesta": 1316139924, "aConfirmar": true },
+      "slider": {
+        "min": 0, "max": 3000000000, "paso": 10000000, "respuesta": 1316139924, "aConfirmar": true,
+        "divisor": 1000000,
+        "textos": {
+          "valor": "{n} millones",
+          "instruccion": "Mové la barra y soltá para ver la respuesta.",
+          "ver": "Ver la respuesta",
+          "dijiste": "Vos dijiste {n} millones"
+        }
+      },
       "bajada": "Las enviamos a la Patagonia, Chile y San Luis.",
       "nota": "Patagonia: 1.014.877.938 · Chile: 249.993.236 · San Luis: 51.268.750 · Período [A CONFIRMAR]",
       "columna": "completa",
@@ -179,9 +274,15 @@
       "tipo": "cierre",
       "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1 },
       "bajada": "Gracias por recorrer nuestro 2026.",
-      "logos": ["iscamen"],
+      "logos": ["iscamen-vertical"],
       "enlace": { "texto": "Conocé más", "url": "https://www.iscamen.com.ar" },
-      "compartir": { "texto": "Mirá el Resumen 2026 de ISCAMEN" },
+      "compartir": {
+        "texto": "Mirá el Resumen 2026 de ISCAMEN",
+        "boton": "Compartir",
+        "compartido": "¡Gracias!",
+        "copiado": "¡Copiado!",
+        "error": "No se copió"
+      },
       "columna": "completa",
       "variante": "M0",
       "medios": []

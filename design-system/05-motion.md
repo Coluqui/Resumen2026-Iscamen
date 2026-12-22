@@ -31,7 +31,7 @@ El descubrimiento ocurre una sola vez. Si el usuario vuelve a un capítulo, este
 ## 3. Coreografía del descubrimiento (timeline GSAP, ~1,4 s en total)
 | t (ms) | Elemento | Animación | Curva |
 |---|---|---|---|
-| 0 | Disparador | Sube y queda arriba como antetítulo (Flip) | `iscaOut` |
+| 0 | Disparador | Sube y queda arriba como antetítulo (Flip). En pantallas bajas se funde en 150 ms (ver `04-composicion.md`) | `iscaOut` |
 | 0 | Mancha | Crece y se transforma (MorphSVG) hasta su forma final, 700 ms | `iscaInOut` |
 | 150 | Título: protagonista | Entra primero, 400 ms | `iscaOut` |
 | 250 | Título: resto | Una línea a la vez, con stagger de 80 ms | `iscaOut` |
