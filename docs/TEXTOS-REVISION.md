@@ -137,7 +137,7 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 | Título | **VEHÍCULOS** / CONTROLADOS |
 | Cifra | 1.800.560 |
 | Bajada | Además, en el año: |
-| Lista | 42.000 kg decomisados · 148.800 kg rechazados · 853 kg en aeropuerto · 2.000 infracciones · 2.392 intervenciones · 114 galpones de ajo |
+| Lista | 42.000 kg decomisados · 148.800 kg rechazados · 853 kg en el aeropuerto · 2.000 infracciones · 2.392 intervenciones · 114 galpones de ajo |
 | Nota | Aeropuerto: cabotaje. Intervenciones: camiones de uva, aceituna y térmicos. Fuente: ISCAMEN · 2026 |
 
 ## 11 · Laboratorio de Cannabis y Cáñamo (M4, 3 columnas a la izquierda), hito sin cifra
@@ -209,7 +209,6 @@ El título dice "en maquinaria" a propósito: así no se lee como un total de pe
 ## Para decidir
 - **Íconos:** `ic-plaga` (Agroecología), `ic-refugio`, `ic-barrera`, `ic-capacitacion` (Biocontenedores) y `ic-persona-tecnica` (capacitación) son provisorios. El set no tiene un ícono de insecto benéfico ni de educación ambiental.
 - **Largo de la bajada:** las bajadas se acortaron para entrar en 2 líneas, tomando como referencia unos 24 caracteres por línea en 3 columnas y 32 en columna completa. Es una estimación: se confirma en la Etapa 1 con la tipografía real.
-- **Propuesta para el sistema:** un campo `deslizarCorto` en `onboarding` para el "DESLIZÁ" de las visitas siguientes, que pide 07-onboarding.md y hoy no tiene texto en el JSON.
 - **Propuesta para el sistema:** marcar conectores en el título ("DE", "EN", "Y"), que 01-fundamentos.md trata aparte (28 px, verde claro, filete) y hoy quedan dentro de una línea que se escala.
 - **Capítulo 08:** el título "CAPACITADOS" usa masculino genérico. La opción neutra que propuso la revisión es "PERSONAS / EN MAQUINARIA".
 - **Propuesta para el sistema:** sumar a cada capítulo un campo `apoyo` (una lista de 1 a 3 cifras chicas con su etiqueta). Así entrarían los datos que hoy quedan afuera (588 trampas, 54 sitios, 637 en huerto, etc.) sin alargar la bajada. La lista `datos` de Barreras sanitarias (pedida el 22/12/2026) ya resuelve el caso sin fotos; falta decidir si se usa también en capítulos con fotos.

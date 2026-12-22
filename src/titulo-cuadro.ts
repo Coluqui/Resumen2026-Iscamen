@@ -134,13 +134,13 @@ export function ajustarCifra(cifra: HTMLElement, ancho: number): void {
   cifra.style.marginLeft = `${(m.izquierda * tamano) / REFERENCIA}px`;
 }
 
+/** Con mala señal no se deja la pantalla en blanco: se arranca y, al llegar, main.ts vuelve a medir. */
+const ESPERA_FUENTES_MS = 2500;
+
 /**
  * Pide al navegador las caras que usan estos elementos y espera a que estén. Sin esto,
  * `document.fonts.ready` puede resolverse antes de que el layout llegue a pedirlas.
  */
-/** Con mala señal no se deja la pantalla en blanco: se arranca y, al llegar, main.ts vuelve a medir. */
-const ESPERA_FUENTES_MS = 2500;
-
 export async function cargarFuentes(elementos: Iterable<HTMLElement>): Promise<void> {
   const pedidos = [...elementos].map((elemento) => {
     const estilo = getComputedStyle(elemento);
