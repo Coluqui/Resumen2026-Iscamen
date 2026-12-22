@@ -358,12 +358,14 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
 
   // El ancho de la columna maestra: lo da la grilla en cualquier bloque de la columna.
   const ancho = (titulo ?? panel.querySelector(".bajada") ?? contenido).getBoundingClientRect().width;
-  if (titulo) ajustarTitulo(titulo, ancho);
+  const pantalla = contenido.getBoundingClientRect();
+  const baja = pantalla.height < pantalla.width * PANTALLA_BAJA;
+  // En la portada, "2026" llena el ancho y es muy alto: en pantallas bajas le deja ese lugar a la foto.
+  if (titulo) ajustarTitulo(titulo, ancho, baja && panel.dataset.tipo === "portada");
   if (cifra) ajustarCifra(cifra, ancho);
 
-  const pantalla = contenido.getBoundingClientRect();
   const datos = panel.querySelector<HTMLElement>(".datos");
-  if ((principal || datos) && panel.querySelector(".disparador") && pantalla.height < pantalla.width * PANTALLA_BAJA) {
+  if ((principal || datos) && panel.querySelector(".disparador") && baja) {
     agregarAjuste(panel, "sin-pregunta");
   }
 

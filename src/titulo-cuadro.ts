@@ -78,8 +78,10 @@ function medir(texto: string, elemento: HTMLElement): Metricas {
  * con `row-gap`, por eso el contenedor toma el tamaño de la protagonista. Si entre dos líneas
  * hay una tilde, una Ñ o la cola de una Q, se agranda lo justo para que no se pisen, y en
  * todo el título por igual: el interlineado siempre es parejo.
+ *
+ * Con `parejo`, ninguna línea es más alta que la protagonista, aunque no llegue a llenar el ancho.
  */
-export function ajustarTitulo(contenedor: HTMLElement, ancho: number): void {
+export function ajustarTitulo(contenedor: HTMLElement, ancho: number, parejo = false): void {
   const lineas = [...contenedor.querySelectorAll<HTMLElement>(".titulo__linea")];
   let tamanoProtagonista = 0;
   /** Lo que baja la tinta de la línea anterior, y el lugar que piden las tildes, en px. */
@@ -87,12 +89,17 @@ export function ajustarTitulo(contenedor: HTMLElement, ancho: number): void {
   let invasion = 0;
   contenedor.style.rowGap = "";
 
+  const protagonista = contenedor.querySelector<HTMLElement>(".titulo__linea--protagonista .titulo__texto");
+  let tope = Infinity;
+  if (parejo && protagonista?.textContent) tope = (REFERENCIA * ancho) / medir(protagonista.textContent, protagonista).tinta;
+
   for (const linea of lineas) {
     const texto = linea.querySelector<HTMLElement>(".titulo__texto");
     if (!texto?.textContent) continue;
 
     const m = medir(texto.textContent, texto);
-    const tamano = (REFERENCIA * ancho) / m.tinta;
+    // Todas las líneas usan la misma fuente: a igual tamaño, igual altura de mayúscula.
+    const tamano = Math.min((REFERENCIA * ancho) / m.tinta, tope);
     const k = tamano / REFERENCIA;
 
     // La caja de la línea mide la altura de mayúscula.
