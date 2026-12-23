@@ -187,7 +187,7 @@
       "cifra": { "valor": 36000, "prefijo": "+", "sufijo": "", "aConfirmar": false },
       "trivia": {
         "opciones": [9000, 18000, 36000, 54000],
-        "textos": { "instruccion": "Elegí una opción.", "error": "No es esa. ¡Probá con otra!" }
+        "textos": { "instruccion": "Elegí una opción.", "error": "No era esa: fueron {n}." }
       },
       "bajada": "La propuesta Biocontenedores llegó a 857 escuelas, con +450 docentes capacitados.",
       "nota": "La ciencia llega a las escuelas y permite multiplicar el conocimiento.",

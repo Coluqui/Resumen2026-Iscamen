@@ -180,9 +180,11 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
       // Sin morph: la mancha se apaga, cambia de forma y de lugar, y vuelve.
       if (cerca !== manchaReducida) {
         manchaReducida = cerca;
-        const ancla = anclas[cerca].final;
+        // Los juegos siguen velados: la mancha va debajo de las opciones hasta que se responde.
+        const chica = velado(cerca);
+        const ancla = chica ? anclas[cerca].velada : anclas[cerca].final;
         gsap.set(mancha.ancla, { x: ancla.x, y: ancla.y, scale: ancla.ancho / anchoMancha });
-        mancha.forma.setAttribute("d", trazados[cerca]);
+        mancha.forma.setAttribute("d", chica ? FORMA_VELADA : trazados[cerca]);
       }
       mancha.capa.style.opacity = String(1 - 2 * Math.abs(enRango - cerca));
       indicador.mover(cerca);
@@ -246,7 +248,11 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
   }
 
   function abrirMancha(indice: number): void {
-    if (sinMovimiento) return;
+    if (sinMovimiento) {
+      manchaReducida = -1;
+      render();
+      return;
+    }
     // Si se tocó con la transición en curso, crece al llegar.
     if (Math.abs(driver.pos - indice) < EN_REPOSO) crecerMancha(indice);
     else porAbrir.add(indice);

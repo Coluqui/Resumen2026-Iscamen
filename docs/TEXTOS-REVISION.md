@@ -20,7 +20,7 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 | Adiviná: botón para teclado y lectores | Ver la respuesta |
 | Adiviná: al revelar | Vos dijiste {n} millones |
 | Opciones (Biocontenedores): instrucción | Elegí una opción. |
-| Opciones (Biocontenedores): si no acierta | No es esa. ¡Probá con otra! |
+| Opciones (Biocontenedores): si no acierta | No era esa: fueron {n}. (con el número correcto) |
 | Cierre: botón | Compartir |
 | Cierre: confirmaciones | ¡Gracias! · ¡Copiado! · No se copió |
 | Onboarding: portada | TOCÁ PARA EMPEZAR · y deslizá para volver (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |

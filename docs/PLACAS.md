@@ -222,7 +222,7 @@ No lleva fotos.
 | Cifra | **+36.000** |
 | Opciones para elegir | 9.000 · 18.000 · 36.000 · 54.000 (las incorrectas son solo parte del juego) |
 | Instrucción | Elegí una opción. |
-| Si no acierta | No es esa. ¡Probá con otra! |
+| Si no acierta | No era esa: fueron {n}. |
 | Bajada | La propuesta Biocontenedores llegó a 857 escuelas, con +450 docentes capacitados. |
 | Nota al pie | La ciencia llega a las escuelas y permite multiplicar el conocimiento. |
 

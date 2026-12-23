@@ -6,6 +6,7 @@
 | `--c-verde` | #0E6A3A | La mancha principal, cifras y énfasis |
 | `--c-verde-claro` | #8BBF45 | Acentos, chips, conectores e indicador de progreso. Y una sola palabra del título en la portada y en el cierre. Nunca texto chico sobre blanco |
 | `--c-negro` | #1E1E1E | Títulos, cuerpo, contornos e íconos |
+| `--c-error` | #C62828 | Excepción: solo la respuesta incorrecta del juego de opciones, con texto blanco (pedido de Franco, 23/12/2026) |
 | `--c-blanco` | #FFFFFF | **Fondo, siempre** |
 
 - El color **nunca va plano**: lleva punteado, sombra desplazada (4–6 px) y granulado suave.

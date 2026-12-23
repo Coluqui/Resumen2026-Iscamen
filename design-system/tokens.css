@@ -9,6 +9,7 @@
   --c-verde-claro: #8bbf45;
   --c-negro: #1e1e1e;
   --c-blanco: #ffffff;
+  --c-error: #c62828;        /* solo la respuesta incorrecta del juego (pedido de Franco, 23/12/2026) */
   --c-fondo: var(--c-blanco);
   --c-sombra: rgb(30 30 30 / 0.25);
 

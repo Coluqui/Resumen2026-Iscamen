@@ -66,4 +66,4 @@ Un medio con `"archivo": ""` guarda el lugar de una foto que todavía no está: 
 Los números aproximados llevan un "+" pegado adelante ("+36.000"), en la cifra, en las listas y en las bajadas (pedido de Franco, 23/12/2026).
 
 ## Opciones para elegir (hoy, Biocontenedores)
-Campo `trivia` del JSON: 3 o 4 números, y uno solo es la cifra del capítulo. Velado, el orden es pregunta, opciones (dos columnas, a todo el ancho, con el mismo relieve que los botones del cierre) y mancha. Al acertar, sigue la composición de siempre. **Las opciones incorrectas son parte del juego, no datos.**
+Campo `trivia` del JSON: 3 o 4 números, y uno solo es la cifra del capítulo. Velado, el orden es pregunta, opciones (dos columnas, a todo el ancho, con el mismo relieve que los botones del cierre) y mancha. Hay un solo intento: acierte o no, después sigue la composición de siempre. **Las opciones incorrectas son parte del juego, no datos.**

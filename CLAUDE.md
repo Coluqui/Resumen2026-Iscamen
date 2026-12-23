@@ -17,7 +17,7 @@ Si una skill sugiere otra estética, fuentes, fondo oscuro o color a pantalla co
 
 ## Reglas que no se negocian
 - **Fondo blanco, siempre.** El color vive en "la mancha" (con punteado, sombra y granulado). Nada de pantalla dividida ni de color a pantalla completa.
-- **Colores:** #0E6A3A, #8BBF45, #1E1E1E y #FFFFFF. Nada más.
+- **Colores:** #0E6A3A, #8BBF45, #1E1E1E y #FFFFFF. Nada más. Única excepción: el rojo `--c-error`, solo en la respuesta incorrecta del juego de Biocontenedores (pedido de Franco, 23/12/2026).
 - **Fuentes:** Bebas Neue (títulos y cifras) y Rubik (cuerpo). El cuerpo nunca baja de 15 px (pedido de Franco, 23/12/2026; antes, 16). Texto en negativo: un peso más.
 - **Títulos en cuadro invisible:** la protagonista define el ancho de la columna maestra.
 - **Estructura fija de capítulo** y regla de ancho compartido (ver `04-composicion.md`).

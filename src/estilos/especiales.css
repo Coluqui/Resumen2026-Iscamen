@@ -203,7 +203,7 @@
   transform: scale(0.97);
 }
 
-/* La que no era: se hunde y se apaga. */
+/* Ya respondió: las otras se hunden y se apagan. */
 .trivia__opcion[aria-disabled="true"] {
   background: none;
   box-shadow: var(--relieve-adentro);
@@ -211,9 +211,15 @@
   cursor: default;
 }
 
-.trivia__opcion[data-correcta] {
+.trivia__opcion[data-correcta],
+.trivia__opcion[data-incorrecta] {
   background: var(--c-verde);
+  box-shadow: var(--relieve-afuera);
   color: var(--c-blanco);
+}
+
+.trivia__opcion[data-incorrecta] {
+  background: var(--c-error);
 }
 
 .trivia__numero {
