@@ -35,10 +35,11 @@
     "base": "/media/01-lobesia-03",
     "anchos": [
       480,
-      626
+      828,
+      1080
     ],
-    "alto": 720,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAAAAMEBQECBv/EACQQAAIBBAIBBAMAAAAAAAAAAAECAwAEBRESIVETIjFBQmFx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQID/8QAGREAAwEBAQAAAAAAAAAAAAAAAAECERJR/9oADAMBAAIRAxEAPwDo4rmK8smlhO1INVGMx8Ny08k6k6PVPxJgtMbwaYF5N6Ws42VYreXsBmbqoRoyge3SdrsjknpN7fGqKm3caRGQI3ufsjzRQ9BrwRjiTcPI3YVdD9UJcSQSl/TZwPjdRsM7M9ySfy1W1xdSxylVI1/KnrKw0U9LRM1/zuObdHwfqioeRchOfXI/dFKrQqWj/9k="
+    "alto": 608,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBP/EACMQAAICAgAFBQAAAAAAAAAAAAECAAMEEQUSE0FhFCEiM2L/xAAWAQEBAQAAAAAAAAAAAAAAAAADAQL/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESMf/aAAwDAQACEQMRAD8ATpy7Dfk0sV6IX4nzODiOPV6aplVdBTvyYbg2u1lfOxO1Mzn5FldfsxKr2MPjgiVVF0+isfkSg2NxoWcqtURodjKWGdI//9k="
   },
   "Mosquito 1.jpg": {
     "tipo": "imagen",
@@ -50,7 +51,7 @@
     "alto": 720,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMBAgUG/8QAIhAAAgIBBAEFAAAAAAAAAAAAAAECAyEEETFBBRITUXGR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgME/8QAGxEAAgIDAQAAAAAAAAAAAAAAAAECERIhIlH/2gAMAwEAAhEDEQA/ALeR8dG9cZ6ZlV6W2m70PMfk6p7MTPTQn1ki0bYz9M2mftSUuwH36Np44AO0U5ZoOMl1+FJ7yWyk19DU2S0nyiplsRZGUlhgM4YBoWTP/9k="
   },
-  "mosquito 3.jpg": {
+  "Mosquito 2.jpg": {
     "tipo": "imagen",
     "base": "/media/02-aedes-02",
     "anchos": [
@@ -60,9 +61,73 @@
     "alto": 720,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAIEBQYD/8QAIxAAAgIBBAICAwAAAAAAAAAAAQIAAwQFERIxIUETUQYjYf/EABYBAQEBAAAAAAAAAAAAAAAAAAEAAv/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwC7ydSw8RdrLV3HodyMv5DhluIDE/wTGitrSCSzOfuWemUC1ksXijKdiTM1qNMusYpYBw6A+2HiEXIxldUpNXyI/ksT1CVCm07TrFocXIQzfXqd8DTwiEWOdg249SXhWO3EE9iTPjVjyI8wNPiIUrJazmCfBMIrj9YHQHUJB//Z"
   },
+  "mosquito 3.jpg": {
+    "tipo": "imagen",
+    "base": "/media/02-aedes-03",
+    "anchos": [
+      480,
+      755
+    ],
+    "alto": 868,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAUGAwT/xAAiEAACAgEDBQEBAAAAAAAAAAABAgADBAURMRIUISJBUWH/xAAYAQACAwAAAAAAAAAAAAAAAAABAgADBP/EABoRAAIDAQEAAAAAAAAAAAAAAAABAhEhMQP/2gAMAwEAAhEDEQA/AHYxriQ1ezb/ACbZ+pjTVpS4n2HCzNssLUwUFTt4P5Jl8u6xiLiWIPgtzFXmo8J3Smsxe+r7g79BHqISfbVsqrGFVFjdTcCErnDehQyy7lWgn5J3JyT3PpXuB9HEoiodWDAEbcGLdV2TFKqoA/gmir1gWcFd+UWuTobYr9EJw1kmzcwjxhFKqBJtuz//2Q=="
+  },
+  "Bioplanta 1.png": {
+    "tipo": "imagen",
+    "base": "/media/04-bioplanta-01",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 1080,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAYABgDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBQb/xAAmEAABAwMDAgcAAAAAAAAAAAABAAIDBAUREhQxEyEiMkFDUWFx/8QAGAEAAgMAAAAAAAAAAAAAAAAAAAMBAgT/xAAZEQADAQEBAAAAAAAAAAAAAAAAARETIVH/2gAMAwEAAhEDEQA/ALE1OOvM7dEDV5c8KnLUSMmYGPeIhkkud2Wxdo6XcOYGuGT4vRVJNsYwxkLtOMc5SHqaFj50x3XJktxgayokOp41YRadqs1CLnFKwva4HIHOUTlZBLap1NZTGaYu6QI+VCKJw9oY/ERSVJqSnMU2owhv2iIgD//Z"
+  },
+  "Bioplanta 2": {
+    "tipo": "imagen",
+    "base": "/media/04-bioplanta-02",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 931,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUEBv/EACAQAAMAAQQDAQEAAAAAAAAAAAECAwAEERIxBRMhQUL/xAAYAQACAwAAAAAAAAAAAAAAAAACBAABBf/EABwRAAMBAAIDAAAAAAAAAAAAAAABAhESMQMTIv/aAAwDAQACEQMRAD8Ay+Rlp2T26ZtgDuZt2MnXZTs/AcT8zp9XNJsFrNSp/oDvIvlJQiwIdZFvoHeRedv5wL0qWq0i0PDaar33jN0qyvKonMu47bbGG6K4nS38g5m6BFHH4DkF4z1NqPZeRA/TjGZ1XW9j/Cc6NmhZIz9M5KFJ7/cYxjcPZQjaymf/2Q=="
+  },
+  "Bioplanta 3.jpg": {
+    "tipo": "imagen",
+    "base": "/media/04-bioplanta-03",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 931,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABgDASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAQDAgX/xAAhEAACAgIBBAMAAAAAAAAAAAABAgADERIEBRMhMUFRcf/EABYBAQEBAAAAAAAAAAAAAAAAAAMCBP/EAB0RAQACAgIDAAAAAAAAAAAAAAEAAgMRBBIhQVH/2gAMAwEAAhEDEQA/ANKAANjOLORUodtsBfkzB7SdtTgj1ILke2q4bFvHqaKcizdT3ByYK9A+T1uJbRyVOCGPuJD0rvIgUqAqgZIHmIa9nbEAqaJLdzGFtiBR+zXhOe2/2+ATEQ6+JbKd2Q3KpwDERLkz/9k="
+  },
+  "cerezas 1.jpg": {
+    "tipo": "imagen",
+    "base": "/media/06-sitio-libre-01",
+    "anchos": [
+      480,
+      828,
+      960
+    ],
+    "alto": 1103,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAgX/xAAkEAACAgEDAgcAAAAAAAAAAAABAgARAxIhMQRhEyJCUWJxgf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBAP/EABoRAAMAAwEAAAAAAAAAAAAAAAABEQIDEjH/2gAMAwEAAhEDEQA/AJcWYKCCLB3jRnoWoAuTjSnDBj8Ya2Pp292geFItTZenWDwKOT8hOcwA5N/UJuEPiesCceM+UUe0w2Q1TNQ7xeVyFsc1FYiWUFt944J5tjdZqgNjyYSd3a6vYwlgKf/Z"
+  },
+  "cerezas 2.jpg": {
+    "tipo": "imagen",
+    "base": "/media/06-sitio-libre-02",
+    "anchos": [
+      480,
+      835
+    ],
+    "alto": 960,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBBAYC/8QAIhAAAgEEAgMAAwAAAAAAAAAAAQIDAAQRIQUxEhMyImGB/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDAv/EAB0RAAICAgMBAAAAAAAAAAAAAAABAiEREgMTQVH/2gAMAwEAAhEDEQA/AGRvxC6o0gAc4xVqUJEj+6ZXz8gGqXNQW/I8ZBdW3rVvL8iKTXNvO6o0cmwPHvuoqCjTKS41JbIu8vdCAxtGygEbGeqKzV806uIZf5+6KNE7YurPo7X2QQR2qsuPo56JqJheIyhI1K43iuLi1QJjzkPidEtTVY1MKZ3qlmyreIozt5A7y+ycdDRzoUUy5mNVsHYDYop2zOy+H//Z"
+  },
   "Laboratorio Cannabis 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-cannabis-01",
+    "base": "/media/07-cannabis-01",
     "anchos": [
       480,
       742
@@ -72,7 +137,7 @@
   },
   "Laboratorio Cannabis 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-cannabis-02",
+    "base": "/media/07-cannabis-02",
     "anchos": [
       480,
       835
@@ -82,7 +147,7 @@
   },
   "Laboratorio Cannabis 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-cannabis-03",
+    "base": "/media/07-cannabis-03",
     "anchos": [
       480,
       835
@@ -92,7 +157,7 @@
   },
   "Trampas inteligentes 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-trampas-01",
+    "base": "/media/08-trampas-01",
     "anchos": [
       480,
       835
@@ -102,7 +167,7 @@
   },
   "Trampas inteligentes 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-trampas-02",
+    "base": "/media/08-trampas-02",
     "anchos": [
       480,
       626
@@ -112,18 +177,27 @@
   },
   "Crisopas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-agroecologia-01",
+    "base": "/media/09-agroecologia-01",
     "anchos": [
       480,
       828,
-      1080
+      1044
     ],
-    "alto": 1164,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAaABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAwUC/8QAIRAAAgICAgMAAwAAAAAAAAAAAQIAAxEhBDESQVEFE2H/xAAXAQEBAQEAAAAAAAAAAAAAAAAEAQID/8QAGxEAAgIDAQAAAAAAAAAAAAAAAAECEhEhMQP/2gAMAwEAAhEDEQA/AEUdRaTvC+5pV2rYQwO8dRGhk8imiD9llXFtpcs2k9GGlDMTPlNp4Hs9Y0T1CcKxbEJxqxlkRxPxSUVq3IAa0ehGmpe05bSjofIymyczP5bN+4jyOPmYvuguo8LbWp4qhipf+joQlNe6cHcJapEu2f/Z"
+    "alto": 1200,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQCAwX/xAAiEAACAgEDBAMAAAAAAAAAAAABAgADMRESIQQTQXEFIlH/xAAYAQEAAwEAAAAAAAAAAAAAAAAEAAECA//EABoRAAIDAQEAAAAAAAAAAAAAAAABAhESIQP/2gAMAwEAAhEDEQA/AEabE7pYEgA8GaaWLYQ6nIxEaQrKa9uvqFFVtdh3A7V8w0o2uGfKbTo0eM41hIK5YDiE45Y20VdJ8WVVbrmZDnb5jditcQqjRRiOAB9S3MSv6myuzYmgHqLdvgRJR6SNNdChrnCiEqU96siz7A/sJeETbZ//2Q=="
+  },
+  "Crisopas 2.jpg": {
+    "tipo": "imagen",
+    "base": "/media/09-agroecologia-02",
+    "anchos": [
+      485
+    ],
+    "alto": 557,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAQDBQYBAv/EACMQAAIBAwMFAQEAAAAAAAAAAAECAwAEERIhQQUTIjFxUWH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAgQBA//EABsRAQEBAAIDAAAAAAAAAAAAAAEAAhExAyFR/9oADAMBAAIRAxEAPwDvWERl0ow233qoEQlZEmOflPLci8u3RvFSxIpTvQW1zLDJJhceO3NIBm3u8X9rjDpJ8XHqipo5ow+l8spOfXqimEjg+0EF5GXPcUAnkU/N0+0vo1kjfQwOT/azcLscZp6C4kCFQ2AKn3hHnLcurRGC1VkcEeI3X9oqijmeRxqbjiip9eNX2wt//9k="
   },
   "Biocontenedores 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-biocontenedores-01",
+    "base": "/media/10-biocontenedores-01",
     "anchos": [
       480,
       828,
@@ -134,7 +208,7 @@
   },
   "Agroquímicos 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-agroquimicos-01",
+    "base": "/media/12-agroquimicos-01",
     "anchos": [
       480,
       626
@@ -144,7 +218,7 @@
   },
   "Agroquímicos 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-agroquimicos-02",
+    "base": "/media/12-agroquimicos-02",
     "anchos": [
       480,
       626
@@ -154,7 +228,7 @@
   },
   "Agroquímicos 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-agroquimicos-03",
+    "base": "/media/12-agroquimicos-03",
     "anchos": [
       480,
       626
@@ -162,9 +236,19 @@
     "alto": 720,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAAAAQCBQEDBv/EACMQAAICAgEEAgMAAAAAAAAAAAECAwQAERIFEyFBImEkMYH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAAH/xAAYEQADAQEAAAAAAAAAAAAAAAAAARESQf/aAAwDAQACEQMRAD8AtHuWQ52419nE73U56kZdIVPn9/WTlmqzkDlph5OjmLBWZl7bKqgfIEY0E30+pvNWWR2VSfQGGLtDBGnMbb2FwzHrglnpzlnn06z31BCyeDv1jFazIbjCUERlN4W/yLDRyeVC7AxuCNWhRiNnjrebYFEmmZotI/8AcMresu1eqoiPHkfOsMqyiP/Z"
   },
+  "mercado 1.jpg": {
+    "tipo": "imagen",
+    "base": "/media/13-barreras-01",
+    "anchos": [
+      480,
+      668
+    ],
+    "alto": 720,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAaABgDASIAAhEBAxEB/8QAGQAAAwADAAAAAAAAAAAAAAAAAAQFAQID/8QAJBAAAgEEAQQCAwAAAAAAAAAAAQIAAwQRIQUGEjRRE0EUcYH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgME/8QAGxEAAwEBAAMAAAAAAAAAAAAAAAERAgMSITL/2gAMAwEAAhEDEQA/AFuGFL8hlughGdGa9VtSFylOhsKMnEbS3S1t/lVB3kZOZG5G9eucLTHaTvUllXdKP5LnT9FbrjAzMO9WxuETsK9vbWCFXK422PcJPXLybdGzqKQnVeQr1Fw1Qkeh9ye1yz1MfXqZt9nc4v5P9mjPoHRKoo0GYWThgPcIW/i1v1CKFH//2Q=="
+  },
   "maquinaria 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-capacitacion-01",
+    "base": "/media/15-capacitacion-01",
     "anchos": [
       480,
       835
@@ -174,7 +258,7 @@
   },
   "maquinaria 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-capacitacion-02",
+    "base": "/media/15-capacitacion-02",
     "anchos": [
       480,
       835
@@ -184,7 +268,7 @@
   },
   "maquinaria 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-capacitacion-03",
+    "base": "/media/15-capacitacion-03",
     "anchos": [
       480,
       835
@@ -194,12 +278,23 @@
   },
   "maquinaria 4.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-capacitacion-04",
+    "base": "/media/15-capacitacion-04",
     "anchos": [
       480,
       835
     ],
     "alto": 960,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAAAAQBBgMFB//EACIQAAICAgICAgMAAAAAAAAAAAECAAMEERIhBTETIjJhof/EABcBAQADAAAAAAAAAAAAAAAAAAIAAQP/xAAbEQACAgMBAAAAAAAAAAAAAAAAARIxAhEhQf/aAAwDAQACEQMRAD8A2GO1VuaLGYEb+o3/AGOV51NTfNfaFDvwWVtsvGrtULtOuzuIjyhvNlDqpqXZUmKTsKwVHRbQl9PEMDvsdwlN8L5ngjJksVC/iSYSSDBorOZY9jhFQgiRXjW8CxB1+o2h5OSezMuUSqKqnQPuBZNcNo+i66VANEmEhyVGx73CXrYaP//Z"
+  },
+  "Huerto urbano.png": {
+    "tipo": "imagen",
+    "base": "/media/16-huerto-01",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 1350,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAeABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAYHBQT/xAAjEAABBAEDBAMAAAAAAAAAAAABAAIDBBEFEiEGNUFzEyJR/8QAFwEBAQEBAAAAAAAAAAAAAAAAAwQBAv/EABwRAAMBAAIDAAAAAAAAAAAAAAABAhEDIRIxQf/aAAwDAQACEQMRAD8AXtN7jX9gVUlthhDQSMDnhSvTe4V/YFQL77wtH4IWuZgckrltr0HJsVrTZnbBnI8kIWdpMlt9pwsRtY0DjBQtW/RBIpUoYJ4pJHkkOB48KhhzJWNczachIEsgjmO5uXg4B8LvluTVImmORweec54UC5qmsrvQ5VKvEdYGBr87MH9whZXT2p2Ln0sEOOMghCumlS1Cvd7P/9k="
   }
 }

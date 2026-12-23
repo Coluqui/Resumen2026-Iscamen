@@ -166,12 +166,14 @@
   font-weight: var(--w-medium);
   font-size: var(--t-bajada);
   line-height: var(--lh-bajada);
+  /* Renglones parejos: sin una palabra sola en el último. */
+  text-wrap: balance;
 }
 
-/* ---------- [06] Lista de datos (en lugar de los medios) ---------- */
+/* ---------- [06] Lista de datos (en lugar de los medios, o arriba de ellos) ---------- */
 
 /* Arranca pegada a la bajada, que la presenta. El interlineado es fijo: el alto que sobra queda debajo. */
-.capitulo__contenido:has(> .datos) {
+.capitulo__contenido:has(> .datos):not(:has(> .medios)) {
   grid-template-rows: auto auto auto auto auto var(--ritmo-medios) minmax(auto, 1fr) auto;
 }
 
@@ -184,6 +186,16 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Con foto, la lista va entre la bajada y la foto, en una fila que crece con ella. */
+.capitulo__contenido:has(> .datos):has(> .medios) {
+  grid-template-rows: auto auto auto auto auto minmax(max-content, 1fr) auto auto;
+}
+
+.capitulo__contenido:has(> .medios) > .datos {
+  grid-row: 6;
+  margin-block: var(--s-3) var(--ritmo-medios);
 }
 
 .datos__fila {
@@ -278,6 +290,24 @@
   inset-block: 0;
   inset-inline: calc(var(--px-foto-recorrido) * -100%);
   background: 50% var(--foco-y, 50%) / cover no-repeat;
+}
+
+/* Una foto que se ve entera: el marco conserva su lugar y la foto entra adentro, con su proporción. */
+.medio--completa {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.medio--completa .medio__foto {
+  position: relative;
+  inset: auto;
+  width: min(100cqw, 100cqh * var(--foto-ratio));
+  aspect-ratio: var(--foto-ratio);
+  overflow: hidden;
+  border-radius: var(--radio-foto);
+  outline: 1px solid color-mix(in srgb, var(--c-negro) 12%, var(--c-blanco));
 }
 
 /* La secundaria se adelanta entera: su foto no se corre adentro. */

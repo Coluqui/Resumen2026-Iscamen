@@ -19,7 +19,7 @@ const ruta = (base: string) => import.meta.env.BASE_URL + base.replace(/^\//, ""
 const FORMATOS = [["avif", "image/avif"], ["webp", "image/webp"], ["jpg", "image/jpeg"]] as const;
 
 /** La foto con su placeholder, o null si todavía no se optimizó. */
-export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureElement; placeholder: string } | null {
+export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureElement; placeholder: string; ratio: number } | null {
   const foto = FOTOS[archivo];
   if (!foto || foto.tipo !== "imagen") return null;
   const imagen = document.createElement("picture");
@@ -39,7 +39,7 @@ export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureEl
   img.dataset.src = `${ruta(foto.base)}-${foto.anchos[0]}.jpg`;
   img.addEventListener("load", () => img.toggleAttribute("data-lista", true));
   imagen.append(img);
-  return { imagen, placeholder: foto.placeholder };
+  return { imagen, placeholder: foto.placeholder, ratio: foto.anchos[foto.anchos.length - 1] / foto.alto };
 }
 
 /** Anota el ancho real de cada foto (sizes). Las que no se muestran quedan en 0 y no se bajan. */

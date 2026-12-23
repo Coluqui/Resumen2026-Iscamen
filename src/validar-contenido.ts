@@ -36,7 +36,7 @@ function validarOnboarding(valor: unknown, errores: string[]): void {
     errores.push("falta la clave onboarding");
     return;
   }
-  for (const clave of ["avanzar", "avanzarSub", "avanzarCorto", "descubrir"] as const) {
+  for (const clave of ["avanzar", "avanzarSub", "avanzarCorto", "descubrir", "volver"] as const) {
     validarTextoPorDispositivo(valor[clave], `onboarding.${clave}`, errores);
   }
   if (!esTexto(valor.lector)) errores.push("onboarding.lector: tiene que ser texto");
@@ -162,7 +162,6 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
         validarCifra(dato, `${donde}.datos[${j}]`, errores);
         if (!esTexto(dato?.etiqueta)) errores.push(`${donde}.datos[${j}].etiqueta: tiene que ser texto`);
       });
-      if (Array.isArray(capitulo.medios) && capitulo.medios.length > 0) errores.push(`${donde}: datos va en lugar de las fotos`);
     }
   }
   if (capitulo.trivia !== undefined) validarTrivia(capitulo.trivia, capitulo.cifra, donde, errores);
@@ -197,6 +196,10 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
     errores.push(`${donde}: medios tiene que ser una lista (puede estar vacía)`);
     return;
   }
+  // Las tarjetas apiladas comparten marco: con proporciones distintas, una más alta taparía la nota.
+  if (capitulo.variante === "M4" && new Set(capitulo.medios.map((medio: Crudo) => medio?.ratio)).size > 1) {
+    errores.push(`${donde}: en M4 todas las fotos llevan el mismo ratio`);
+  }
   capitulo.medios.forEach((medio: Crudo, j) => {
     const dondeMedio = `${donde}.medios[${j}]`;
     if (!esTexto(medio?.archivo)) errores.push(`${dondeMedio}: falta archivo (vacío, "", reserva el lugar)`);
@@ -207,6 +210,11 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
     }
     if (medio?.foco !== undefined && !esPunto(medio.foco) && !esUnoDe(FOCOS, medio.foco)) {
       errores.push(`${dondeMedio}: foco "${String(medio.foco)}" no es uno de ${FOCOS.join(", ")} ni un punto [x, y] de 0 a 1 (o se omite)`);
+    }
+    if (medio?.completa !== undefined && !esBooleano(medio.completa)) errores.push(`${dondeMedio}.completa: tiene que ser true o false`);
+    const recorte = medio?.recorte;
+    if (recorte !== undefined && !(Array.isArray(recorte) && recorte.length === 4 && recorte.every((n) => esNumero(n) && n >= 0 && n <= 1))) {
+      errores.push(`${dondeMedio}.recorte: tiene que ser [x, y, ancho, alto], de 0 a 1`);
     }
   });
 }

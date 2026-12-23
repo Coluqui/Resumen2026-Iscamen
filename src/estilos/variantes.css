@@ -18,6 +18,15 @@
   border-radius: calc(var(--radio-foto) + var(--s-1));
 }
 
+/* Si se ve entera, el filete va en la foto y no en el marco. */
+.medio--completa.medio--tarjeta:not(.medio--principal) {
+  border: 0;
+}
+
+.medio--completa.medio--tarjeta:not(.medio--principal) .medio__foto {
+  outline: var(--s-1) solid var(--c-blanco);
+}
+
 /* ---------- M2: una secundaria de 2 columnas, del lado opuesto ---------- */
 
 .capitulo[data-variante="M2"] .medio--secundaria {

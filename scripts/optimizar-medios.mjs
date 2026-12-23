@@ -75,10 +75,15 @@ for (const m of medios) {
   }
 
   // ---------- Imagen ----------
-  const ratio = (RATIOS[m.ratio] ?? RATIOS["4:5"]) * (m.conRecorrido ? 1 + 2 * recorrido : 1);
   const [focoX, focoY] = Array.isArray(m.foco) ? m.foco : FOCO[m.foco ?? "centro"];
   // Respeta la orientación EXIF y después la descarta.
-  const { data, info } = await sharp(ruta).rotate().toBuffer({ resolveWithObject: true });
+  let { data, info } = await sharp(ruta).rotate().toBuffer({ resolveWithObject: true });
+  // `recorte`: solo esa parte de la foto. `completa`: la foto entera, con su propia proporción.
+  if (m.recorte) {
+    const [left, top, width, height] = m.recorte.map((n, i) => Math.round(n * (i % 2 ? info.height : info.width)));
+    ({ data, info } = await sharp(data).extract({ left, top, width, height }).toBuffer({ resolveWithObject: true }));
+  }
+  const ratio = m.completa ? info.width / info.height : (RATIOS[m.ratio] ?? RATIOS["4:5"]) * (m.conRecorrido ? 1 + 2 * recorrido : 1);
   const width = Math.round(Math.min(info.width, info.height * ratio));
   const height = Math.round(Math.min(info.height, info.width / ratio));
   const hasta = (centro, total, parte) => Math.round(Math.min(Math.max(centro * total - parte / 2, 0), total - parte));

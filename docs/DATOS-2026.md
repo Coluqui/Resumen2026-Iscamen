@@ -148,6 +148,15 @@ La fuente también nombra "Cedaf", sin explicarlo.
 
 Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte de los 42.000 kg: no se suman.
 
+## 15. Sitio libre (cerezas)
+No hay cifra: se cuenta como hito.
+
+- La **Resolución 137/2026 de Senasa** crea las figuras de Lugar y Sitio de Producción Libre (LPL y SPL) de mosca del Mediterráneo. Permiten certificar una finca aunque esté en una zona de baja prevalencia (en Mendoza, los oasis Norte y Este).
+- ISCAMEN presentó el esquema al sector cerecero, y trabaja con Senasa, los empaques y la Cámara de Cerezas de Mendoza.
+- En marzo de 2026, una finca de Mendoza obtuvo la primera certificación. Según el texto de Franco, es Santacroce (Agrelo, Luján de Cuyo), la primera del oasis Norte. En la landing no se nombra.
+
+Fuentes: texto de Franco Colucci del 23/12/2026. Contrastado ese día con [la norma](https://www.argentina.gob.ar/normativa/nacional/norma-423104/texto), [Sitio Andino](https://www.sitioandino.com.ar/economia/con-la-figura-sitio-libre-mosca-la-cereza-mendocina-apuesta-mejorar-su-competitividad-n5718459) y [Bichos de Campo](https://bichosdecampo.com/?p=272403) (primera certificación). El nombre y la ubicación de la finca no se pudieron contrastar.
+
 ---
 
 ## No sumar
@@ -160,26 +169,27 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 
 ---
 
-## Estructura de capítulos (documento de Franco del 23/12/2026)
+## Estructura de capítulos (segundo documento de Franco del 23/12/2026)
 | # | id | Capítulo | Cifra protagonista | Fotos | Variante |
 |---|---|---|---|---|---|
 | 00 | portada | PORTADA | — | Portada.jpg | M1 |
 | 01 | lobesia | LOBESIA BOTRANA | 130.000 ha | Lobesia 2.jpg · Lobesia 1.jpg · Lobesia 3.jpg | M4 |
-| 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · mosquito 3.jpg | M4 |
+| 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · Mosquito 2.jpg · mosquito 3.jpg | M4 |
 | 03 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
-| 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | lugar reservado | M1 |
+| 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
 | 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | lugar reservado | M1 |
-| 06 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
-| 07 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
-| 08 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg | M1 |
-| 09 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
-| 10 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
-| 11 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 12 | barreras | BARRERAS SANITARIAS | 148.800 kg | — | M0 + lista |
-| 13 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
-| 14 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
-| 15 | huerto | HUERTO URBANO | +1.200 | — | M0 |
-| 16 | cierre | CIERRE | — | — | M0 |
+| 06 | sitio-libre | SITIO LIBRE | — | cerezas 1.jpg · cerezas 2.jpg | M4 |
+| 07 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
+| 08 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
+| 09 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg | M4 |
+| 10 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
+| 11 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
+| 12 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
+| 13 | barreras | BARRERAS SANITARIAS | 148.800 kg | mercado 1.jpg | M1 + lista |
+| 14 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
+| 15 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
+| 16 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
+| 17 | cierre | CIERRE | — | — | M0 |
 
 Refugios de insectos salió de la secuencia (no está en el documento del 23/12). Sus datos quedan en la sección 6.
 

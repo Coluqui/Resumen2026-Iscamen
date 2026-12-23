@@ -204,7 +204,7 @@ function crearCifra(cifra: Cifra): HTMLElement {
   return contenedor;
 }
 
-/** Los datos de apoyo, en el lugar de las fotos. */
+/** Los datos de apoyo, en el lugar de las fotos o, si hay foto, entre la bajada y la foto. */
 function crearDatos(datos: DatoLista[]): HTMLElement {
   // Con unidades ("42.000 kg"), las etiquetas se alinean en una columna. Sin unidades los números son
   // cortos y de largos muy distintos: cada etiqueta va pegada al suyo y se lee como una frase.
@@ -251,14 +251,18 @@ function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta", i
     foto.style.backgroundImage = `url("${real.placeholder}")`;
     foto.append(real.imagen);
     // Si el marco es más bajo que la foto (1:1 en pantallas chicas), se conserva el foco.
-    if (Array.isArray(medio.foco)) marco.style.setProperty("--foco-y", `${medio.foco[1] * 100}%`);
+    if (medio.completa) {
+      marco.classList.add("medio--completa");
+      marco.style.setProperty("--foto-ratio", String(real.ratio));
+    } else if (Array.isArray(medio.foco)) marco.style.setProperty("--foco-y", `${medio.foco[1] * 100}%`);
   } else {
     marco.classList.add("medio--placeholder");
     marco.setAttribute("role", "img");
     marco.setAttribute("aria-label", medio.alt);
     foto.textContent = medio.archivo;
   }
-  if (rol !== "secundaria") foto.dataset.capa = "foto-marco";
+  // La completa no tiene de dónde correrse: se queda con su marco.
+  if (rol !== "secundaria" && !medio.completa) foto.dataset.capa = "foto-marco";
   marco.append(foto);
   if (esVideo(medio.archivo)) marco.append(crearVideo(medio.archivo));
   return marco;
@@ -459,7 +463,7 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   // Franja libre de texto: entre el final de la bajada y el principio de la nota. Con imagen
   // y sin nota (la portada), hasta el final del área útil: debajo va la indicación.
   const marco = panel.getBoundingClientRect();
-  const bajada = panel.querySelector(".bajada")?.getBoundingClientRect();
+  const bajada = (principal && datos ? datos : panel.querySelector(".bajada"))?.getBoundingClientRect();
   const nota = panel.querySelector(".nota")?.getBoundingClientRect();
   const fondo = marco.bottom - parseFloat(getComputedStyle(contenido).paddingBottom);
   const logo = panel.querySelector(".capitulo__contenido > .logo--cierre")?.getBoundingClientRect();
@@ -467,7 +471,7 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   const franja = bajada && limite !== undefined ? { arriba: bajada.bottom - marco.top, abajo: limite - marco.top } : undefined;
   const final = medirAncla(panel, principal ?? datos ?? contenido, panel.dataset.columna as Capitulo["columna"], franja);
   // Al lado de una lista de datos, la mancha se queda en la columna libre: nunca debajo del texto.
-  if (datos) {
+  if (datos && !principal) {
     const lista = datos.getBoundingClientRect();
     const aire = parseFloat(getComputedStyle(contenido).getPropertyValue("--s-4"));
     final.x = panel.dataset.columna === "3-derecha" ? lista.left - marco.left - aire - final.ancho : lista.right - marco.left + aire;

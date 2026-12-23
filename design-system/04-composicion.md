@@ -31,7 +31,7 @@ Solo **4:5** (principal), **1:1** (secundaria) y **3:4** (galería). Nada horizo
 ## Variantes de medios
 | Variante | Medios | Disposición |
 |---|---|---|
-| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo, en Barreras sanitarias y Visitas a Bioplanta (con una lista de datos en el lugar de las fotos) y en el cierre (sin mancha) |
+| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo, en Carpocapsa y grafolita (con una lista de datos en el lugar de las fotos), en Visitas a Bioplanta y en el cierre (sin mancha) |
 | **M1** | 1 imagen | Imagen 4:5 en la columna maestra |
 | **M2** | 2 imágenes | Principal 4:5 en la columna maestra, más una secundaria 1:1 de 2 columnas, superpuesta 48 px del lado opuesto (con más profundidad en el parallax) |
 | **M3** | 3 imágenes | Principal 4:5, más dos secundarias de 2 columnas superpuestas del lado opuesto, una arriba y otra abajo: juntas completan el alto de la principal. La de abajo se corre 48 px hacia el costado. No van debajo porque el capítulo no tiene scroll |
@@ -53,7 +53,7 @@ Rótulo → disparador 24 · disparador → título 32 · título → cifra 16 �
 Los bloques se distribuyen verticalmente de forma pareja dentro del panel: si sobra espacio, va entre la bajada y los medios.
 
 ## Lista de datos
-Para un capítulo sin fotos y con varias cifras (campo `datos` del JSON; hoy, Carpocapsa y grafolita y Barreras sanitarias). Va en el lugar de los medios: una fila por dato, con la cifra en Bebas verde (`--t-dato`) y la etiqueta en Rubik de 15 px, en una sola línea. Sin unidades, una etiqueta larga sigue abajo como un párrafo. El interlineado es fijo (`--s-3`) e igual en todos los capítulos; el alto que sobra queda debajo. Si los datos tienen unidades ("42.000 kg"), las etiquetas se alinean en una columna; si no, cada etiqueta va pegada a su número (`--s-2`). La mancha queda al costado, en la columna libre, nunca debajo del texto. Si no entra, se achican las cifras (`--t-dato-ajuste`) y se junta el espacio.
+Para un capítulo con varias cifras (campo `datos` del JSON; hoy, Carpocapsa y grafolita y Barreras sanitarias). Va en el lugar de los medios o, si hay foto, entre la bajada y la foto (en Barreras): una fila por dato, con la cifra en Bebas verde (`--t-dato`) y la etiqueta en Rubik de 15 px, en una sola línea. Sin unidades, una etiqueta larga sigue abajo como un párrafo. El interlineado es fijo (`--s-3`) e igual en todos los capítulos; el alto que sobra queda debajo. Si los datos tienen unidades ("42.000 kg"), las etiquetas se alinean en una columna; si no, cada etiqueta va pegada a su número (`--s-2`). La mancha queda al costado, en la columna libre, nunca debajo del texto. Si no entra, se achican las cifras (`--t-dato-ajuste`) y se junta el espacio.
 
 ## Portada y cierre
 - **Portada:** el título "RESUMEN 2026" en cuadro invisible, con "RESUMEN" como protagonista y "2026" en verde claro. En pantallas bajas (menos de 2,1 veces su ancho de alto), "2026" no llena el ancho: tiene la misma altura que "RESUMEN", y el lugar que deja es para la foto. Debajo, la mancha principal y la indicación "TOCÁ PARA EMPEZAR" con una flecha hacia la derecha (ver `07-onboarding.md`). Entre la foto, la indicación y el indicador de capítulos hay el mismo aire: 32 px, o 24 en pantallas bajas; si falta lugar, se achica la foto y no el aire. Arriba, en el lugar del rótulo, va el logo horizontal de ISCAMEN en verde.

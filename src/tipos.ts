@@ -20,6 +20,8 @@ export interface Onboarding {
   avanzarSub: TextoPorDispositivo;
   /** Versión corta para quienes ya vinieron. */
   avanzarCorto: TextoPorDispositivo;
+  /** Se enseña una vez, después de aprender a tocar: deslizar a la derecha vuelve. */
+  volver: TextoPorDispositivo;
   descubrir: TextoPorDispositivo;
   /** Texto para lectores de pantalla. {n} se reemplaza por la cantidad de capítulos. */
   lector: string;
@@ -84,6 +86,10 @@ export interface Medio {
   archivo: string;
   ratio: Ratio;
   foco?: Foco;
+  /** Se ve entera, sin recortar: el marco se adapta a la proporción de la foto. */
+  completa?: boolean;
+  /** Usa solo esta parte de la foto: [x, y, ancho, alto], de 0 a 1. */
+  recorte?: [number, number, number, number];
   alt: string;
 }
 

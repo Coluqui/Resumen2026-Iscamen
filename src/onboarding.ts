@@ -1,7 +1,8 @@
 // Onboarding integrado (design-system/07-onboarding.md): un dedo toca la portada, que se asoma
 // al capítulo 1 con el parallax real, y un rótulo nombra el gesto. Al avanzar todo se va. En el
 // capítulo 1 se enseña a descubrir con un velo transparente: solo la pregunta queda a pleno y
-// un dedo toca el centro de la pantalla.
+// un dedo toca el centro de la pantalla. En el siguiente, con el mismo velo, un dedo se desliza
+// a la derecha: así se vuelve.
 // En desarrollo sale siempre. ?onboarding=1 fuerza la primera visita y ?onboarding=0, las siguientes.
 import { gsap } from "gsap";
 
@@ -48,6 +49,8 @@ const GUION = {
   /** El dedo toca dos veces y queda quieto: sin loops infinitos. */
   toques: 2,
   entreToques: 0.7,
+  /** Lo que tarda el dedo en deslizarse a la derecha. */
+  deslizar: 0.8,
   flechaCada: 3,
 };
 
@@ -277,7 +280,7 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
     gsap.to(saliente, { opacity: 0, duration: leerDuracion("--d-salida"), ease: "iscaOut", overwrite: true, onComplete: () => saliente.remove() });
   }
 
-  function mostrarVelo(texto: string, disparador: Element): void {
+  function mostrarVelo(texto: string, disparador: Element, gestoVelo: "tocar" | "deslizar" = "tocar"): void {
     const aire = leerToken("--s-3");
     const { left, top, right, bottom } = disparador.getBoundingClientRect();
     const [x1, y1, x2, y2] = [left - aire, top - aire, right + aire, bottom + aire].map((n) => `${Math.round(n)}px`);
@@ -306,6 +309,14 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
       .fromTo(dedo, { y: leerToken("--s-5") }, { y: 0, duration: entrada }, 0);
     for (let i = 0; i < GUION.toques; i++) {
       const t = entrada + i * (GUION.latido + GUION.entreToques);
+      if (gestoVelo === "deslizar") {
+        // El dedo apoya a la izquierda y arrastra a la derecha, con el círculo debajo.
+        const tramo = leerToken("--s-8");
+        latido
+          .fromTo([dedo, toque], { x: -tramo }, { x: tramo, duration: GUION.deslizar, ease: "iscaInOut", immediateRender: i === 0 }, t)
+          .fromTo(toque, { opacity: 0.8 }, { opacity: 0, duration: GUION.deslizar, ease: "iscaIn", immediateRender: false }, t);
+        continue;
+      }
       latido
         .to(dedo, { scale: 0.92, duration: micro }, t)
         .to(dedo, { scale: 1, duration: micro }, t + micro)
@@ -333,6 +344,20 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
     const disparador = paneles[indice].querySelector(".disparador__boton");
     if (primeraVez && disparador) mostrarVelo(texto, disparador);
     // Si siguió sin tocar, una última vez, más chica y sin velo.
+    else mostrar(texto, "", "indicacion--tocar indicacion--chica");
+  }
+
+  // ---------- Paso 4: enseñar a volver ----------
+
+  let sabeVolver = conocido;
+  let anterior = navegacion.actual();
+
+  function ensenarVolver(indice: number): void {
+    sabeVolver = true;
+    const texto = segunDispositivo(textos.volver);
+    lector.textContent = texto;
+    const disparador = paneles[indice].querySelector(".disparador__boton");
+    if (disparador && !reducido.matches) mostrarVelo(texto, disparador, "deslizar");
     else mostrar(texto, "", "indicacion--tocar indicacion--chica");
   }
 
@@ -364,7 +389,12 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
       }
       if (!sabeTocar && (indice === 1 || indice === 2) && !ensenadoEn.has(indice)) {
         esperaTocar = gsap.delayedCall(GUION.tocar, ensenarTocar, [indice]);
+      } else if (!sabeVolver && sabeTocar) {
+        // Si ya volvió por su cuenta, no hace falta. En el cierre no hay lugar para el velo.
+        if (indice < anterior) sabeVolver = true;
+        else if (indice > 1 && indice < paneles.length - 1) esperaTocar = gsap.delayedCall(GUION.tocar, ensenarVolver, [indice]);
       }
+      anterior = indice;
     },
     alDescubrir() {
       sabeTocar = true;

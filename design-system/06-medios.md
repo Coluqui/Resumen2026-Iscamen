@@ -23,6 +23,8 @@ Lee `RUTA_ORIGINALES` y escribe en `public/media/`:
 - Anchos: 480, 828 y 1080 px, sin agrandar nunca: si el original da menos, el mayor es el del recorte. Formatos: AVIF (calidad 55, o menos solo si la foto se pasa de peso), WebP (calidad 72) y JPG (calidad 78, progresivo) de respaldo.
 - Recorte a la proporción que pide `contenido.json` (4:5, 1:1 o 3:4), centrado o con el foco indicado: una palabra ("centro", "arriba"…) o un punto `[x, y]` de 0 a 1. La principal y las tarjetas suman el ancho que recorre el parallax.
 - Además, un placeholder borroso de 24 px en base64 dentro de `contenido/medios.json`, junto con las medidas,, para el blur-up.
+- En una secuencia (M4), todas las fotos llevan el mismo `ratio`: comparten el marco.
+- Dos excepciones por foto: `"completa": true` la muestra entera, sin recortar ni parallax interno (Lobesia 3, para que se vean las cabezas; la nota de prensa de Bioplanta y el afiche de Huerto), y `"recorte": [x, y, ancho, alto]`, de 0 a 1, usa solo esa parte (Crisopas 2, sin menores).
 - Se eliminan los metadatos EXIF.
 - Si cambia un foco o un ratio, hay que correrlo con `--forzar`: vacía `public/media/` y rehace todo.
 
