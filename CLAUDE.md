@@ -42,7 +42,7 @@ src/
   capitulo.ts        estados velado → descubierto → secuencia
   coreografia.ts     timeline de descubrimiento
   parallax.ts        capas y factores
-  onboarding.ts      asomada, ícono de gesto, indicaciones y localStorage
+  onboarding.ts      los dos gestos al inicio (velo, dedo y asomada), indicaciones y localStorage
   manchas.ts         formas SVG y morph
   titulo-cuadro.ts   cálculo del cuadro invisible
   contador.ts
@@ -78,7 +78,7 @@ Las 12 skills ya vienen instaladas en `.claude/skills/` (versiones fijadas en `s
 - [ ] Todo entra en 360 × 640, sin scroll vertical
 - [ ] El tap descubre y avanza desde cualquier lugar; el swipe solo vuelve, sigue al dedo y tiene parallax; teclado y Atrás funcionan
 - [ ] El motion se probó en la versión compilada (`npm run build`), no solo en desarrollo
-- [ ] Onboarding: la asomada corre como máximo 2 veces, se va al primer gesto, versión corta en visitas siguientes y sin animación con movimiento reducido
+- [ ] Onboarding: los dos gestos se muestran al inicio como máximo 2 veces, se van al primer gesto, versión corta en visitas siguientes y sin animación con movimiento reducido
 - [ ] `review-animations` sin hallazgos graves; `prefers-reduced-motion` probado
 - [ ] Imágenes en `<picture>` dentro del presupuesto de peso; carga inicial de 1 MB o menos
 - [ ] Textos en voseo y sin errores

@@ -86,7 +86,7 @@
   --slider-riel: 8px;
 
   /* Onboarding */
-  --velo-opacidad: 72%;   /* el velo blanco que enseña a tocar (07-onboarding.md) */
+  --velo-opacidad: 45%;   /* el velo blanco, muy suave, de los dos gestos (07-onboarding.md) */
   --t-ensenanza: 36px;
 
   /* Botones redondos del cierre: relieve neumórfico (el área de toque sigue siendo de 48 px).

@@ -47,13 +47,15 @@ export interface OpcionesNavegacion {
   alTocar?: (indice: number, punto?: { x: number; y: number }) => boolean;
 }
 
-/** La portada "se asoma" al capítulo siguiente (07-onboarding.md, paso 1). */
+/** La portada "se asoma" al capítulo siguiente (07-onboarding.md). */
 export interface Asomada {
   /** Cuánto avanza y cuánto se pasa al volver, en capítulos. */
   avance: number;
   sobrepaso: number;
   /** Duraciones en segundos: ida, vuelta hasta el sobrepaso y acomodo final. */
   ida: number;
+  /** Cuánto se queda asomada antes de volver. */
+  pausa: number;
   vuelta: number;
   acomodo: number;
 }
@@ -389,14 +391,14 @@ export function iniciarNavegacion(opciones: OpcionesNavegacion): Navegacion {
       .to(timeline, { time: destino + SOBRERRECORRIDO });
   }
 
-  function asomar({ avance, sobrepaso, ida, vuelta, acomodo }: Asomada): void {
+  function asomar({ avance, sobrepaso, ida, pausa, vuelta, acomodo }: Asomada): void {
     if (!timeline || sinMovimiento || drag?.isPressed || tweenNav?.isActive()) return;
     moviendo(true);
     const reposo = destino + SOBRERRECORRIDO;
     tweenNav = gsap
       .timeline({ onComplete: () => moviendo(false) })
       .to(timeline, { time: reposo + avance, duration: ida, ease: "iscaInOut" })
-      .to(timeline, { time: reposo - sobrepaso, duration: vuelta, ease: "iscaOut" })
+      .to(timeline, { time: reposo - sobrepaso, duration: vuelta, ease: "iscaOut" }, `+=${pausa}`)
       .to(timeline, { time: reposo, duration: acomodo, ease: "iscaInOut" });
   }
 

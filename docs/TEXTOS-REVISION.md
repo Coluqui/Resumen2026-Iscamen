@@ -23,9 +23,9 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 | Opciones (Biocontenedores): si no acierta | No era esa: fueron {n}. (con el número correcto) |
 | Cierre: botón | Compartir |
 | Cierre: confirmaciones | ¡Gracias! · ¡Copiado! · No se copió |
-| Onboarding: portada | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
-| Onboarding: capítulo 1 | TOCÁ LA PANTALLA (escritorio: HACÉ CLIC EN LA PANTALLA) |
-| Onboarding: capítulo 2 | DESLIZÁ PARA VOLVER (escritorio: ARRASTRÁ PARA VOLVER) |
+| Onboarding: gesto 1, al inicio | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
+| Onboarding: gesto 2, al inicio | DESLIZÁ PARA VOLVER (escritorio: ARRASTRÁ PARA VOLVER) |
+| Onboarding: texto que queda en la portada | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
 | Onboarding: próximas visitas | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Secuencia de fotos (lector de pantalla) | Ver la foto siguiente · Foto {n} de {total}. {alt} |
 

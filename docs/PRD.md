@@ -50,7 +50,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 - Descubrimiento por tap en cada capítulo (el primer tap descubre y los siguientes navegan).
 - Teclado (← →, Enter) y rueda o trackpad en escritorio (GSAP Observer).
 - Capítulo actual en la URL (`#capitulo-n`), con soporte para el botón Atrás.
-- Onboarding integrado en la portada (asomada con parallax e ícono de gesto) y enseñanza del tap en el capítulo 1; versión corta para quienes vuelven.
+- Onboarding al inicio, sobre la portada: los dos gestos animados (tocar para avanzar y deslizar para volver) con un velo muy suave; versión corta para quienes vuelven.
 - Estructura de sección fija con variantes según la cantidad de medios (ver `design-system/04-composicion.md`).
 - Contadores animados para las cifras.
 - Imágenes optimizadas (AVIF/WebP con respaldo JPG) y responsivas.
@@ -89,7 +89,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 |---|---|
 | Un parallax pesado puede trabar los celulares de gama baja | Solo `transform`, solo el capítulo actual y sus vecinos montados, y prueba en un Android real |
 | El swipe horizontal choca con el gesto "atrás" de iOS y Android desde el borde | Ignorar los arrastres que empiezan en los primeros 20 px de cada borde |
-| El usuario no entiende que tiene que tocar | Onboarding integrado: asomada de la portada, ícono de gesto e indicación "Tocá la pantalla" en el capítulo 1 |
+| El usuario no entiende que tiene que tocar | Onboarding al inicio: el dedo toca y desliza sobre la portada, que responde a cada gesto |
 | Contenido que no entra en celulares chicos | Reglas de ajuste del panel (ver `04-composicion.md`) |
 | Las cifras pueden llegar tarde | Contenido separado del código en `contenido.json` |
 | Imágenes muy pesadas | Script de optimización obligatorio y presupuesto de peso por sección |

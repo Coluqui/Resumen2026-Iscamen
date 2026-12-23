@@ -65,21 +65,7 @@
   font-size: var(--t-cuerpo);
 }
 
-/* La flecha es de avanzar: al enseñar a descubrir no va. */
-.indicacion--tocar .icono {
-  display: none;
-}
-
-/* El dedo que toca la portada, sobre el título: ni en la mancha ni encima de la bajada. */
-.gesto {
-  position: absolute;
-  top: 36%;
-  left: 50%;
-  width: var(--s-9);
-  pointer-events: none;
-}
-
-/* El velo que enseña a tocar: blanco y transparente, con un recorte sobre la pregunta. */
+/* El velo de los dos gestos: blanco y muy suave, deja ver la portada. */
 .ensenanza {
   position: absolute;
   inset: 0;
@@ -92,8 +78,19 @@
   background: color-mix(in srgb, var(--c-blanco) var(--velo-opacidad), transparent);
 }
 
+/* Dónde toca el dedo: en la portada, sobre el título; en un capítulo, debajo de la pregunta. */
+.ensenanza__gesto {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  width: var(--s-9);
+}
+
+.ensenanza--capitulo .ensenanza__gesto {
+  top: 55%;
+}
+
 /* La yema del dedo está en (19, 9) de los 48 de la grilla del ícono. */
-.gesto__dedo,
 .ensenanza__dedo {
   position: absolute;
   margin: calc(var(--s-9) * -9 / 48) 0 0 calc(var(--s-9) * -19 / 48);
@@ -112,7 +109,7 @@
   font-synthesis: none;
 }
 
-/* Círculo de toque: feedback de cada tap (toque.ts) y enseñanza del capítulo 1. */
+/* Círculo de toque: feedback de cada tap (toque.ts) y enseñanza de los gestos. */
 .toque {
   position: absolute;
   width: var(--s-9);
@@ -122,4 +119,9 @@
   background: var(--c-verde-claro);
   opacity: 0;
   pointer-events: none;
+}
+
+/* Con la portada asomada, la flecha "anterior" (apagada) quedaría sobre la bajada. */
+:has(> .ensenanza) .nav-accesible--anterior[aria-disabled="true"] {
+  opacity: 0;
 }
