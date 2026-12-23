@@ -89,12 +89,13 @@ Las duraciones se leen siempre con `leerDuracion()` de `src/tokens.ts`: el build
 | Botones del cierre | 0.97 al presionar, y el nombre aparece en `--d-micro` con el mouse o el foco |
 | Botón Compartir | al compartir, el ícono confirma con un check que se dibuja en 250 ms |
 | Slider "Adiviná" | Mientras se arrastra el slider, el swipe de capítulo se desactiva. Al soltar, una vibración de 8 ms (`navigator.vibrate`, solo Android) y se revela la cifra real con contador |
+| Opciones (Biocontenedores) | La incorrecta se mueve 4 px a los costados (`--d-micro`), se hunde y se apaga; se puede seguir probando. Al acertar, la elegida pasa a verde, las demás se funden (`--d-salida`) y a los 350 ms el número viaja hasta el lugar de la cifra (`--d-transicion`, ease-in-out), mientras corre la coreografía de siempre. Un tap afuera hace latir las opciones una vez; el siguiente avanza: el juego nunca obliga |
 | Hover | Solo dentro de `@media (hover: hover) and (pointer: fine)` |
 
 Reglas: nunca animar desde `scale(0)`, nada de ease-in en la interfaz y microinteracciones de 250 ms o menos.
 
 ## 8. Movimiento reducido (`prefers-reduced-motion: reduce`)
-- Sin parallax ni morph. El cambio de capítulo es un fundido de 150 ms y los capítulos se muestran ya descubiertos (el tap solo navega).
+- Sin parallax ni morph. El cambio de capítulo es un fundido de 150 ms y los capítulos se muestran ya descubiertos (el tap solo navega). Los dos juegos siguen: la respuesta aparece de una.
 - Los contadores muestran la cifra final.
 - Los videos se reemplazan por su poster.
 

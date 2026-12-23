@@ -1,13 +1,14 @@
 // Descubrimiento (05-motion.md §1 a §3): qué capítulos están velados, qué hace el tap y la
 // coreografía en curso. El primer tap descubre, el que cae durante la coreografía la
 // completa y los siguientes navegan. Lo descubierto queda descubierto. En M4, después de
-// descubrir, los taps suman fotos antes de navegar. "Adiviná" no se
-// descubre con un tap: se responde con el slider (adivina.ts).
-import { type Adivina, animarDiferencia, iniciarAdivina } from "./adivina";
+// descubrir, los taps suman fotos antes de navegar. Los juegos no se descubren con un tap: se
+// responden con el slider (adivina.ts) o eligiendo una opción (trivia.ts).
+import { animarDiferencia, iniciarAdivina } from "./adivina";
 import { estaVelado, quitarVelo, sinPregunta } from "./capitulo";
 import { crearCoreografia } from "./coreografia";
 import { completarTarjeta, mostrarTodas, quedanTarjetas, sumarTarjeta } from "./secuencia";
 import type { Capitulo } from "./tipos";
+import { iniciarTrivia } from "./trivia";
 
 export interface OpcionesDescubrimiento {
   paneles: HTMLElement[];
@@ -35,21 +36,23 @@ const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubrimiento {
   const { paneles, capitulos, trazados, abrirMancha, completarMancha, alDescubrir, alSumarFoto } = opciones;
   const enCurso = new Map<number, gsap.core.Timeline>();
-  const juegos = new Map<number, Adivina>();
+  /** `invitar` muestra cómo se juega. Devuelve true si el tap se usó ahí. */
+  const juegos = new Map<number, { invitar(): boolean }>();
 
   const velado = (indice: number) => estaVelado(paneles[indice]);
 
   function descubrir(indice: number): void {
     const panel = paneles[indice];
-    quitarVelo(panel);
+    quitarVelo(panel, reducido.matches);
     // La pregunta desaparece: si tenía el foco, pasa al panel.
     if (sinPregunta(panel) && panel.contains(document.activeElement)) {
       panel.tabIndex = -1;
       panel.focus({ preventScroll: true });
     }
     if (reducido.matches) {
-      // Sin coreografía: el dato y la diferencia aparecen ya en su lugar (solo pasa en Adiviná).
-      animarDiferencia(panel).progress(1);
+      // Sin coreografía: el dato aparece ya en su lugar (solo pasa en los juegos).
+      if (capitulos[indice].slider) animarDiferencia(panel).progress(1);
+      mostrarTodas(panel);
       abrirMancha(indice);
       alDescubrir(indice);
       return;
@@ -74,7 +77,7 @@ export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubr
     completar();
     paneles.forEach((panel, i) => {
       // El juego sigue: es del usuario, no una animación.
-      if (capitulos[i].slider) return;
+      if (capitulos[i].slider || capitulos[i].trivia) return;
       quitarVelo(panel, true);
       mostrarTodas(panel);
     });
@@ -91,8 +94,9 @@ export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubr
     panel.querySelector(".secuencia")?.addEventListener("click", (evento) => {
       if ((evento as MouseEvent).detail === 0) sumarFoto(i);
     });
-    const { slider } = capitulos[i];
+    const { slider, trivia, cifra } = capitulos[i];
     if (slider) juegos.set(i, iniciarAdivina(panel, slider, () => descubrir(i)));
+    if (trivia && cifra) juegos.set(i, iniciarTrivia(panel, trivia, cifra.valor, () => descubrir(i)));
   });
 
   function sumarFoto(indice: number): boolean {
@@ -106,7 +110,7 @@ export function iniciarDescubrimiento(opciones: OpcionesDescubrimiento): Descubr
 
   function tocar(indice: number): boolean {
     if (velado(indice)) {
-      // Adiviná: el primer tap muestra qué hay que mover; el siguiente navega (nunca obliga).
+      // Los juegos: el primer tap muestra qué hay que tocar; el siguiente navega (nunca obliga).
       const juego = juegos.get(indice);
       if (juego) return juego.invitar();
       descubrir(indice);

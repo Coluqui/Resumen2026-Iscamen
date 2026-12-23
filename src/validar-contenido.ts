@@ -94,6 +94,22 @@ function validarSlider(slider: unknown, donde: string, errores: string[]): void 
   if (aConfirmar === false && min === max) errores.push(`${donde}.slider: min y max son iguales`);
 }
 
+function validarTrivia(trivia: unknown, cifra: unknown, donde: string, errores: string[]): void {
+  if (!esObjeto(trivia)) {
+    errores.push(`${donde}.trivia: tiene que ser un objeto`);
+    return;
+  }
+  const { opciones, textos } = trivia;
+  if (!Array.isArray(opciones) || opciones.length < 3 || opciones.length > 4 || !opciones.every(esNumero)) {
+    errores.push(`${donde}.trivia.opciones: tiene que ser una lista de 3 o 4 números`);
+  } else if (opciones.filter((opcion) => esObjeto(cifra) && opcion === cifra.valor).length !== 1) {
+    errores.push(`${donde}.trivia.opciones: tiene que incluir una sola vez el valor de cifra, que es la respuesta`);
+  }
+  for (const clave of ["instruccion", "error"] as const) {
+    if (!esObjeto(textos) || !esTexto(textos[clave])) errores.push(`${donde}.trivia.textos.${clave}: tiene que ser texto`);
+  }
+}
+
 function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: string[]): void {
   const donde = `capitulos[${i}]${esTexto(capitulo?.id) ? ` (${capitulo.id})` : ""}`;
   if (!esObjeto(capitulo)) {
@@ -149,6 +165,7 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
       if (Array.isArray(capitulo.medios) && capitulo.medios.length > 0) errores.push(`${donde}: datos va en lugar de las fotos`);
     }
   }
+  if (capitulo.trivia !== undefined) validarTrivia(capitulo.trivia, capitulo.cifra, donde, errores);
   if (capitulo.slider !== undefined) validarSlider(capitulo.slider, donde, errores);
   if (capitulo.tipo === "interactivo" && capitulo.slider === undefined) {
     errores.push(`${donde}: un capítulo interactivo necesita slider`);
@@ -182,7 +199,8 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
   }
   capitulo.medios.forEach((medio: Crudo, j) => {
     const dondeMedio = `${donde}.medios[${j}]`;
-    if (!esTexto(medio?.archivo)) errores.push(`${dondeMedio}: falta archivo`);
+    if (!esTexto(medio?.archivo)) errores.push(`${dondeMedio}: falta archivo (vacío, "", reserva el lugar)`);
+    else if (medio.archivo !== "" && medio.alt === "") errores.push(`${dondeMedio}: falta describir la foto en alt`);
     if (!esTexto(medio?.alt)) errores.push(`${dondeMedio}: falta alt`);
     if (!esUnoDe(RATIOS, medio?.ratio)) {
       errores.push(`${dondeMedio}: ratio "${String(medio?.ratio)}" no es uno de ${RATIOS.join(", ")}`);

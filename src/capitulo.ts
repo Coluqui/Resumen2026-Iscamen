@@ -7,7 +7,7 @@
 import { gsap } from "gsap";
 
 import { crearAdivina } from "./adivina";
-import { formatearCifra } from "./contador";
+import { formatearCifra, partirCifra } from "./contador";
 import logoIscamen from "./logos/iscamen-horizontal.svg?raw";
 import logoIscamenVertical from "./logos/iscamen-vertical.svg?raw";
 import logoMendoza from "./logos/mendoza-vertical.svg?raw";
@@ -16,6 +16,7 @@ import { crearFoto } from "./medios";
 import { prepararTarjetas } from "./secuencia";
 import type { Capitulo, Cifra, DatoLista, Medio, Ratio, TextosNavegacion } from "./tipos";
 import { ajustarCifra, ajustarTitulo } from "./titulo-cuadro";
+import { crearTrivia } from "./trivia";
 import { crearVideo, esVideo } from "./video";
 
 export type EstadoCapitulo = "velado" | "descubierto" | "secuencia";
@@ -25,7 +26,10 @@ export type EstadoCapitulo = "velado" | "descubierto" | "secuencia";
  * contenido no entre en el panel. Las secundarias (M2 y M3) van superpuestas a la principal y no
  * suman alto, así que ocultarlas no hace lugar: se ocultan al final, si la principal quedó chica.
  */
-const AJUSTES = ["imagen-1-1", "bajada-chica", "ritmo-compacto", "datos-chicos", "imagen-al-resto"] as const;
+const AJUSTES = ["imagen-1-1", "bajada-chica", "ritmo-compacto", "datos-chicos", "bajada-minima", "cifra-chica", "imagen-al-resto"] as const;
+/** Estos dos son solo para las fotos: se aplican si la principal quedaría más baja que esta fracción de la columna. */
+const SOLO_POR_LA_FOTO: readonly string[] = ["bajada-minima", "cifra-chica"];
+const MINIMO_FOTO = 0.6;
 
 /**
  * Pantalla baja: menos de estas veces su ancho de alto. Ahí la pregunta se va al descubrir y su
@@ -39,6 +43,8 @@ const MINIMO_CON_SECUNDARIAS = 0.5;
  * Adiviná se compacta el ritmo.
  */
 const MINIMO_MANCHA = 0.35;
+/** Lo que se reserva para la mancha velada debajo de las opciones, como fracción de su tamaño. */
+const MINIMO_MANCHA_TRIVIA = 0.5;
 
 /** Dónde va la mancha del capítulo en cada estado. */
 export interface AnclasCapitulo {
@@ -114,6 +120,15 @@ function crearPregunta(texto: string, idSlider: string): HTMLElement {
   return disparador;
 }
 
+/** Con opciones para elegir, la pregunta es solo texto: se responde con los botones de abajo. */
+function crearPreguntaTrivia(texto: string, id: string): HTMLElement {
+  const disparador = elemento("p", "disparador");
+  const pregunta = elemento("span", "disparador__texto", texto);
+  pregunta.id = id;
+  disparador.append(pregunta);
+  return disparador;
+}
+
 function crearIconoUI(id: string, clase: string): SVGSVGElement {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", `icono icono--24 ${clase}`);
@@ -183,7 +198,9 @@ function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
 
 function crearCifra(cifra: Cifra): HTMLElement {
   const contenedor = elemento("p", "cifra");
-  const dato = elemento("data", "cifra__valor", formatearCifra(cifra));
+  const { conector, cifra: numero } = partirCifra(cifra);
+  if (conector) contenedor.append(elemento("span", "cifra__conector", conector), " ");
+  const dato = elemento("data", "cifra__valor", formatearCifra(numero));
   dato.value = String(cifra.valor);
   contenedor.append(dato);
   return contenedor;
@@ -205,15 +222,31 @@ function crearDatos(datos: DatoLista[]): HTMLElement {
   return lista;
 }
 
+/** El lugar de una foto que todavía no está: un marco neutro con el ícono del capítulo. */
+function crearReservado(marco: HTMLElement, icono?: string): HTMLElement {
+  marco.classList.add("medio--reservado");
+  marco.setAttribute("aria-hidden", "true");
+  const simbolo = icono && document.getElementById(icono);
+  if (simbolo) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "medio__reserva icono");
+    svg.setAttribute("viewBox", simbolo.getAttribute("viewBox") ?? "");
+    svg.append(...[...simbolo.children].map((hijo) => hijo.cloneNode(true)));
+    marco.append(svg);
+  }
+  return marco;
+}
+
 /**
  * Un marco con la proporción del medio y, adentro, la foto, más ancha que el marco para que se
  * vea el desplazamiento interno del parallax. Si falta optimizar la foto, un rayado con su nombre.
  */
-function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta"): HTMLElement {
+function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta", icono?: string): HTMLElement {
   const marco = elemento("div", `medio medio--${rol}`);
   marco.style.setProperty("--medio-ratio", RATIO_CSS[medio.ratio]);
   // La principal se queda con el panel y su foto se desplaza adentro; la secundaria se adelanta entera.
   if (rol === "secundaria") marco.dataset.capa = "secundaria";
+  if (!medio.archivo) return crearReservado(marco, icono);
   const foto = elemento("div", "medio__foto");
   const real = crearFoto(medio.archivo, medio.alt);
   if (real) {
@@ -252,6 +285,9 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   if (capitulo.slider) {
     const idSlider = `${panel.id}-slider`;
     contenido.append(crearPregunta(capitulo.disparador ?? "", idSlider), crearAdivina(capitulo.slider, idSlider));
+  } else if (capitulo.trivia && capitulo.cifra) {
+    const idPregunta = `${panel.id}-pregunta`;
+    contenido.append(crearPreguntaTrivia(capitulo.disparador ?? "", idPregunta), crearTrivia(capitulo.trivia, capitulo.cifra, idPregunta));
   } else if (capitulo.disparador) contenido.append(crearDisparador(capitulo.disparador));
   if (capitulo.titulo) {
     const idTitulo = `${panel.id}-titulo`;
@@ -266,8 +302,8 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
     const medios = elemento("div", "medios");
     const [principal, ...resto] = capitulo.medios;
     const enSecuencia = capitulo.variante === "M4";
-    medios.append(crearMedio(principal, "principal"));
-    for (const medio of resto) medios.append(crearMedio(medio, enSecuencia ? "tarjeta" : "secundaria"));
+    medios.append(crearMedio(principal, "principal", capitulo.icono));
+    for (const medio of resto) medios.append(crearMedio(medio, enSecuencia ? "tarjeta" : "secundaria", capitulo.icono));
     if (enSecuencia) medios.firstElementChild?.classList.add("medio--tarjeta");
     contenido.append(medios);
     if (enSecuencia && resto.length > 0) contenido.append(crearContadorFotos(textos));
@@ -307,13 +343,15 @@ export function quitarVelo(panel: HTMLElement, directo = false): void {
  * Velado, el disparador se ve más grande y centrado entre el rótulo y la mancha, y el rótulo
  * se alinea a su borde (el ícono todavía no está). Es solo un
  * transform sobre su lugar definitivo (la técnica FLIP): así no hay saltos de layout ni
- * cambian los cortes de línea cuando sube.
+ * cambian los cortes de línea cuando sube. Una pregunta larga crece menos, para no pisar la mancha.
+ *
+ * Con opciones para elegir, el orden es pregunta, opciones y mancha: devuelve dónde queda la mancha.
  */
-function ubicarDisparadorVelado(panel: HTMLElement, contenido: HTMLElement, marco: DOMRect, velada: AnclaMancha): void {
+function ubicarDisparadorVelado(panel: HTMLElement, contenido: HTMLElement, marco: DOMRect, velada: AnclaMancha, fondo: number): AnclaMancha {
   const disparador = panel.querySelector<HTMLElement>(".disparador");
   const boton = disparador?.firstElementChild;
   // En el interactivo la pregunta no se mueve: abajo está el slider.
-  if (!disparador || !boton || panel.dataset.tipo === "interactivo") return;
+  if (!disparador || !boton || panel.dataset.tipo === "interactivo") return velada;
   const estilo = getComputedStyle(contenido);
   const derecha = contenido.getBoundingClientRect().right - parseFloat(estilo.paddingRight);
   const util = derecha - contenido.getBoundingClientRect().left - parseFloat(estilo.paddingLeft);
@@ -323,19 +361,29 @@ function ubicarDisparadorVelado(panel: HTMLElement, contenido: HTMLElement, marc
   const texto = rango.getBoundingClientRect();
   const caja = disparador.getBoundingClientRect();
   const deseada = parseFloat(estilo.getPropertyValue("--t-disparador-velado")) / parseFloat(getComputedStyle(disparador).fontSize);
-  const escala = Math.max(1, Math.min(deseada, util / texto.width));
-
   const arriba = panel.querySelector(".rotulo")?.getBoundingClientRect().bottom ?? caja.top;
+  const trivia = panel.querySelector<HTMLElement>(".trivia");
+  const aire = parseFloat(estilo.getPropertyValue("--s-4"));
+  const lugar = (trivia ? fondo - trivia.offsetHeight - velada.ancho * MINIMO_MANCHA_TRIVIA - aire : marco.top + velada.y) - arriba - 2 * aire;
+  const escala = Math.max(1, Math.min(deseada, util / texto.width, lugar / caja.height));
+
   const libre = marco.top + velada.y - arriba - caja.height * escala;
-  const x = Math.min(0, derecha - (caja.left + texto.width * escala));
+  const x = trivia ? derecha - util - caja.left : Math.min(0, derecha - (caja.left + texto.width * escala));
   const rotulo = panel.querySelector(".rotulo__texto");
   if (rotulo) gsap.set(rotulo, { x: caja.left + x - rotulo.getBoundingClientRect().left });
   gsap.set(disparador, {
     transformOrigin: "0 0",
     scale: escala,
     x,
-    y: Math.max(0, arriba + libre / 2 - caja.top),
+    y: trivia ? arriba + aire - caja.top : Math.max(0, arriba + libre / 2 - caja.top),
   });
+  if (!trivia) return velada;
+
+  const inicio = arriba + 2 * aire + caja.height * escala;
+  trivia.style.top = `${inicio - contenido.getBoundingClientRect().top}px`;
+  const debajo = inicio + trivia.offsetHeight + aire;
+  const ancho = Math.max(0, Math.min(velada.ancho, fondo - debajo));
+  return { x: velada.x + (velada.ancho - ancho) / 2, y: (debajo + fondo - ancho) / 2 - marco.top, ancho };
 }
 
 /** Cuántos px se pasa el contenido del área útil del panel (0 si entra). */
@@ -384,6 +432,9 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   for (const ajuste of AJUSTES) {
     const sobra = desborde(contenido);
     if (sobra === 0) break;
+    if (SOLO_POR_LA_FOTO.includes(ajuste)) {
+      if (!principal || panel.dataset.tipo === "portada" || principal.getBoundingClientRect().height - sobra >= ancho * MINIMO_FOTO) continue;
+    }
     if (ajuste === "imagen-al-resto") {
       if (!principal) break;
       // Nunca negativo: CSS lo descartaría y la imagen volvería a su tamaño completo, tapando la nota.
@@ -396,6 +447,7 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
       }
     }
     agregarAjuste(panel, ajuste);
+    if (ajuste === "cifra-chica" && cifra) ajustarCifra(cifra, ancho);
   }
 
   if (principal && principal.getBoundingClientRect().height < ancho * MINIMO_CON_SECUNDARIAS) agregarAjuste(panel, "sin-secundaria");
@@ -425,6 +477,5 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   // En el cierre la mancha desaparece: se achica hasta perderse detrás del logo.
   if (logo) Object.assign(final, { x: logo.left + logo.width / 2 - marco.left, y: logo.top + logo.height / 2 - marco.top, ancho: 0 });
   const velada = medirAnclaVelada(final, contenido, fondo - marco.top);
-  if (estaVelado(panel)) ubicarDisparadorVelado(panel, contenido, marco, velada);
-  return { final, velada };
+  return { final, velada: estaVelado(panel) ? ubicarDisparadorVelado(panel, contenido, marco, velada, fondo) : velada };
 }

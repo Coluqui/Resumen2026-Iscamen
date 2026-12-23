@@ -158,6 +158,16 @@
   font-size: var(--t-cifra);
 }
 
+/* "Más de": una línea chica arriba del número. */
+.cifra__conector {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-weight: var(--w-bold);
+  font-size: var(--t-conector);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 /* ---------- [05] Bajada ---------- */
 
 .bajada {
@@ -194,8 +204,7 @@
 }
 
 .datos--frases .datos__fila {
-  display: flex;
-  gap: var(--s-2);
+  display: block;
 }
 
 .datos__cifra {
@@ -210,6 +219,10 @@
 
 .datos__etiqueta {
   line-height: 1;
+}
+
+.datos--frases .datos__etiqueta {
+  line-height: var(--lh-cuerpo);
 }
 
 .capitulo[data-ajuste~="datos-chicos"] .datos {
@@ -244,6 +257,20 @@
 /* Solo si falta optimizar una foto: marco gris y un rayado con el nombre del archivo. */
 .medio--placeholder {
   background: color-mix(in srgb, var(--c-negro) 12%, var(--c-blanco));
+}
+
+/* El lugar de una foto que todavía no está: liso, con el punteado de la mancha y el ícono. */
+.medio--reservado {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--c-negro) 14%, transparent) var(--punteado-radio), transparent var(--punteado-radio)) 0 0 / var(--punteado-tamano) var(--punteado-tamano),
+    color-mix(in srgb, var(--c-negro) 5%, var(--c-blanco));
+}
+
+.medio__reserva {
+  width: var(--s-9);
+  height: var(--s-9);
 }
 
 .medio video {
@@ -341,6 +368,24 @@
 .capitulo[data-ajuste~="bajada-chica"] .bajada {
   font-size: var(--t-bajada-ajuste);
   line-height: var(--lh-bajada-ajuste);
+}
+
+/* Para que la foto no quede como una tira: la bajada en el piso de 16 px y la cifra más chica, con
+   el "Más de" al lado si entra. */
+.capitulo[data-ajuste~="bajada-minima"] .bajada {
+  font-size: var(--t-cuerpo);
+  line-height: var(--lh-cuerpo);
+}
+
+.capitulo[data-ajuste~="cifra-chica"] .cifra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s-2);
+}
+
+.capitulo[data-ajuste~="cifra-chica"] .cifra__valor {
+  font-size: var(--t-cifra-ajuste);
 }
 
 /* Regla 4: un escalón menos en cada paso del ritmo. */

@@ -32,10 +32,12 @@
   --w-black: 900;
 
   --t-cifra: clamp(88px, 30vw, 160px);
+  --t-cifra-ajuste: 60px;    /* la cifra, si la foto quedaría como una tira */
   --lh-cifra: 0.85;
   --t-rotulo: 18px;
   --ls-rotulo: 0.08em;
   --t-conector: 28px;
+  --t-opcion: 36px;          /* los números para elegir (Biocontenedores) */
   --t-dato: 28px;            /* cifras de la lista de datos */
   --t-dato-ajuste: 22px;     /* la misma, si no entra */
   --t-bajada: 20px;

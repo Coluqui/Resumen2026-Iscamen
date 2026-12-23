@@ -160,6 +160,72 @@
   display: none;
 }
 
+/* ---------- Opciones para elegir ---------- */
+
+.disparador__texto {
+  display: block;
+}
+
+/* Solo existe mientras el capítulo está velado: capitulo.ts la ubica debajo de la pregunta. */
+.capitulo__contenido > .trivia {
+  position: absolute;
+  grid-column: 1 / -1;
+  inset-inline: 0;
+}
+
+.capitulo:not([data-estado="velado"]) .trivia {
+  visibility: hidden;
+}
+
+.trivia__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.trivia__opcion {
+  position: relative;
+  height: var(--s-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-foto);
+  background: var(--relieve-superficie);
+  box-shadow: var(--relieve-afuera);
+  color: var(--c-verde);
+  font-family: var(--f-titulo);
+  font-weight: var(--w-bold);
+  font-size: var(--t-opcion);
+  line-height: 1;
+  font-synthesis: none;
+}
+
+.trivia__opcion:active:not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+/* La que no era: se hunde y se apaga. */
+.trivia__opcion[aria-disabled="true"] {
+  background: none;
+  box-shadow: var(--relieve-adentro);
+  color: color-mix(in srgb, var(--c-negro) 45%, var(--c-blanco));
+  cursor: default;
+}
+
+.trivia__opcion[data-correcta] {
+  background: var(--c-verde);
+  color: var(--c-blanco);
+}
+
+.trivia__numero {
+  display: inline-block;
+}
+
+.trivia__ayuda {
+  margin-top: var(--s-4);
+  font-size: var(--t-cuerpo);
+  line-height: var(--lh-cuerpo);
+}
+
 /* ---------- Cierre ---------- */
 
 /* Cuatro bloques (título, bajada, logos y botones) con el mismo aire entre ellos. */

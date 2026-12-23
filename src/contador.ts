@@ -12,6 +12,14 @@ export function formatearCifra({ valor, prefijo, sufijo }: Cifra): string {
   return `${prefijo}${formatoFinal.format(valor)}${sufijo}`;
 }
 
+/**
+ * Un prefijo con palabras ("Más de") va en una línea chica arriba del número, para que el número
+ * conserve su tamaño. Un signo ("+") queda pegado.
+ */
+export function partirCifra(cifra: Cifra): { conector: string; cifra: Cifra } {
+  return /\p{L}/u.test(cifra.prefijo) ? { conector: cifra.prefijo.trim(), cifra: { ...cifra, prefijo: "" } } : { conector: "", cifra };
+}
+
 export function animarCifra(elemento: HTMLElement, cifra: Cifra, duracion: number): gsap.core.Tween {
   const decimales = formatoFinal.formatToParts(cifra.valor).find((parte) => parte.type === "fraction")?.value.length ?? 0;
   const formato = new Intl.NumberFormat("es-AR", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });

@@ -176,7 +176,7 @@ async function arrancar(): Promise<void> {
       .to(app, { opacity: 1, ...comun, duration: leerDuracion("--d-entrada"), clearProps: "opacity" });
   });
 
-  await cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__valor, .bajada, .nota, .adivina__valor"));
+  await cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__conector, .cifra__valor, .trivia__opcion, .bajada, .nota, .adivina__valor"));
 
   // En los extremos la flecha se apaga, pero sigue enfocable para no perder el foco.
   const marcarExtremos = (indice: number) => {

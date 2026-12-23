@@ -195,8 +195,10 @@ export function medirAnclaVelada(final: AnclaMancha, contenido: HTMLElement, lim
   const ancho = anchoBase(contenido) * ANCHO_VELADA;
   const caja = contenido.getBoundingClientRect();
   const estilo = getComputedStyle(contenido);
-  const izquierda = parseFloat(estilo.paddingLeft);
-  const derecha = caja.width - parseFloat(estilo.paddingRight) - ancho;
+  // En escritorio la columna va centrada: los topes se miden desde el borde del panel.
+  const inicio = caja.left - (contenido.parentElement?.getBoundingClientRect().left ?? 0);
+  const izquierda = inicio + parseFloat(estilo.paddingLeft);
+  const derecha = inicio + caja.width - parseFloat(estilo.paddingRight) - ancho;
   return {
     // Siempre entera en pantalla: es lo que invita a tocar.
     x: Math.min(Math.max(final.x + (final.ancho - ancho) / 2, izquierda), derecha),

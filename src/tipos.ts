@@ -64,6 +64,12 @@ export interface Slider {
   textos: { valor: string; instruccion: string; ver: string; dijiste: string };
 }
 
+/** Juego de opciones: la correcta es el valor de `cifra`; las demás son solo parte del juego. */
+export interface Trivia {
+  opciones: number[];
+  textos: { instruccion: string; error: string };
+}
+
 /** Una fila de la lista de datos: la cifra y qué es. */
 export interface DatoLista extends Cifra {
   etiqueta: string;
@@ -74,7 +80,7 @@ export type Ratio = "4:5" | "1:1" | "3:4";
 export type Foco = "centro" | "arriba" | "abajo" | "izquierda" | "derecha" | [number, number];
 
 export interface Medio {
-  /** Nombre exacto del archivo en RUTA_ORIGINALES (.jpg o .mp4). */
+  /** Nombre exacto del archivo en RUTA_ORIGINALES (.jpg o .mp4). Vacío: reserva el lugar de una foto que todavía no está. */
   archivo: string;
   ratio: Ratio;
   foco?: Foco;
@@ -112,6 +118,7 @@ export interface Capitulo {
   titulo?: Titulo;
   cifra?: Cifra;
   slider?: Slider;
+  trivia?: Trivia;
   bajada: string;
   /** Lista de datos de apoyo, en el lugar de las fotos (M0). */
   datos?: DatoLista[];

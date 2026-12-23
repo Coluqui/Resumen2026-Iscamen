@@ -5,9 +5,10 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 
 import { animarDiferencia } from "./adivina";
 import { corridosPorElVelo, sinPregunta } from "./capitulo";
-import { animarCifra } from "./contador";
+import { animarCifra, partirCifra } from "./contador";
 import type { Capitulo } from "./tipos";
 import { leerDuracion, leerToken } from "./tokens";
+import { opcionCorrecta } from "./trivia";
 
 /** En segundos desde el tap. */
 const T = {
@@ -109,9 +110,28 @@ export function crearCoreografia(panel: HTMLElement, capitulo: Capitulo, trazado
   entrar(buscar(".titulo__linea:not(.titulo__linea--protagonista)"), T.lineas, leerDuracion("--stagger"));
 
   const [cifra] = buscar(".cifra__valor");
-  if (cifra && capitulo.cifra) {
-    entrar([cifra], T.cifra);
-    tl.add(animarCifra(cifra, capitulo.cifra, DURACION.cifra), T.cifra);
+  const elegida = opcionCorrecta(panel);
+  if (cifra && elegida) {
+    // El número que eligió la persona viaja hasta el lugar de la cifra: no hace falta contar.
+    const numero = elegida.firstElementChild ?? elegida;
+    const [salida, llegada] = [numero.getBoundingClientRect(), cifra.getBoundingClientRect()];
+    tl.fromTo(elegida, { visibility: "visible", opacity: 1 }, { opacity: 0, duration: leerDuracion("--d-salida"), clearProps: "opacity,visibility" }, 0)
+      .fromTo(cifra, { opacity: 0 }, { opacity: 1, duration: micro, clearProps: "opacity" }, 0)
+      .fromTo(
+        cifra,
+        {
+          x: salida.left + salida.width / 2 - (llegada.left + llegada.width / 2),
+          y: salida.top + salida.height / 2 - (llegada.top + llegada.height / 2),
+          scale: salida.width / llegada.width,
+          transformOrigin: "50% 50%",
+        },
+        { x: 0, y: 0, scale: 1, duration: leerDuracion("--d-transicion"), ease: "iscaInOut", clearProps: "transform,transformOrigin" },
+        0,
+      );
+    entrar(buscar(".cifra__conector"), T.cifra);
+  } else if (cifra && capitulo.cifra) {
+    entrar([...buscar(".cifra__conector"), cifra], T.cifra);
+    tl.add(animarCifra(cifra, partirCifra(capitulo.cifra).cifra, DURACION.cifra), T.cifra);
   }
 
   if (capitulo.slider) tl.add(animarDiferencia(panel), T.cifra);

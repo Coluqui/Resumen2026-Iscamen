@@ -37,13 +37,14 @@ await mkdir(DESTINO, { recursive: true });
 
 const contenido = JSON.parse(await readFile("contenido/contenido.json", "utf8"));
 const medios = contenido.capitulos.flatMap((c) =>
+  // Un medio sin archivo es un lugar reservado: conserva su orden, pero no hay nada que optimizar.
   (c.medios ?? []).map((m, i) => ({
     ...m,
     salida: `${c.numero ?? "00"}-${c.id}-${String(i + 1).padStart(2, "0")}`,
     // La secundaria se mueve entera; las demás se desplazan adentro del marco y son más anchas.
     conRecorrido: i === 0 || c.variante === "M4",
   })),
-);
+).filter((m) => m.archivo);
 const recorrido = parseFloat((await readFile("design-system/tokens.css", "utf8")).match(/--px-foto-recorrido:\s*([\d.]+)/)?.[1] ?? "0");
 
 // public/media/ es solo salida de este script: con --forzar se vacía, así no quedan fotos viejas.
