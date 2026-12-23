@@ -5,7 +5,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 
 import { animarDiferencia } from "./adivina";
 import { corridosPorElVelo, sinPregunta } from "./capitulo";
-import { animarCifra, partirCifra } from "./contador";
+import { animarCifra } from "./contador";
 import type { Capitulo } from "./tipos";
 import { leerDuracion, leerToken } from "./tokens";
 import { opcionCorrecta } from "./trivia";
@@ -128,10 +128,9 @@ export function crearCoreografia(panel: HTMLElement, capitulo: Capitulo, trazado
         { x: 0, y: 0, scale: 1, duration: leerDuracion("--d-transicion"), ease: "iscaInOut", clearProps: "transform,transformOrigin" },
         0,
       );
-    entrar(buscar(".cifra__conector"), T.cifra);
   } else if (cifra && capitulo.cifra) {
-    entrar([...buscar(".cifra__conector"), cifra], T.cifra);
-    tl.add(animarCifra(cifra, partirCifra(capitulo.cifra).cifra, DURACION.cifra), T.cifra);
+    entrar([cifra], T.cifra);
+    tl.add(animarCifra(cifra, capitulo.cifra, DURACION.cifra), T.cifra);
   }
 
   if (capitulo.slider) tl.add(animarDiferencia(panel), T.cifra);

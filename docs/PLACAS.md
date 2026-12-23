@@ -10,20 +10,20 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 |---|---|---|---|
 | 00 | PORTADA | — | 1 |
 | 01 | LOBESIA BOTRANA | 130.000 ha | 3 |
-| 02 | AEDES AEGYPTI | Más de 3 millones | 2 |
+| 02 | AEDES AEGYPTI | +3 millones | 2 |
 | 03 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
-| 04 | BIOPLANTA SANTA ROSA | Más de 5.000 millones | Falta (lugar reservado) |
+| 04 | BIOPLANTA SANTA ROSA | +5.000 millones | Falta (lugar reservado) |
 | 05 | ADULTO FRÍO | 735.360.950 | Falta (lugar reservado) |
 | 06 | CANNABIS Y CÁÑAMO | — | 3 |
 | 07 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
 | 08 | AGROECOLOGÍA | 472.000 | 1 |
-| 09 | BIOCONTENEDORES | Más de 36.000 | 1 |
+| 09 | BIOCONTENEDORES | +36.000 | 1 |
 | 10 | VISITAS A BIOPLANTA | 954 | Sin fotos |
 | 11 | AGROQUÍMICOS | 58.759 kg | 3 |
 | 12 | BARRERAS SANITARIAS | 148.800 kg | Sin fotos |
 | 13 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
 | 14 | CAPACITACIÓN | 863 | 4 |
-| 15 | HUERTO URBANO | Más de 1.200 | Sin fotos |
+| 15 | HUERTO URBANO | +1.200 | Sin fotos |
 | 16 | CIERRE | — | Sin fotos |
 
 ---
@@ -54,7 +54,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | Pregunta | Este año, llevamos adelante el operativo de mayor envergadura para cuidar nuestra vitivinicultura. ¿Cuántas hectáreas protegimos de la polilla de la vid? |
 | Título | HECTÁREAS / PROTEGIDAS |
 | Cifra | **130.000 ha** |
-| Bajada | Y asistimos a más de 9.000 productores vitícolas, en toda la provincia. |
+| Bajada | Y asistimos a +9.000 productores vitícolas, en toda la provincia. |
 | Nota al pie | El operativo combina difusores de feromonas, insecticidas de bajo impacto ambiental y tratamientos aéreos. |
 
 **Fotos (3)**
@@ -75,7 +75,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 |---|---|
 | Pregunta | La misma ciencia también cuida la salud. Para el control de Aedes, producimos… |
 | Título | MOSQUITOS / ESTÉRILES |
-| Cifra | **Más de 3 millones** |
+| Cifra | **+3 millones** |
 | Bajada | De machos estériles en nuestra Bioplanta. |
 | Nota al pie | Planificación conjunta con el Ministerio de Salud. |
 
@@ -117,7 +117,7 @@ No lleva fotos.
 |---|---|
 | Pregunta | El control de la mosca del Mediterráneo nos permite sostener mercados. ¿Y en números? |
 | Título | PRODUCCIÓN / LIBERACIÓN |
-| Cifra | **Más de 5.000 millones** |
+| Cifra | **+5.000 millones** |
 | Bajada | De moscas estériles para proteger 130.000 hectáreas. |
 | Nota al pie | Su manejo permite sostener mercados de gran valor. |
 
@@ -179,7 +179,7 @@ No lleva fotos.
 | Pregunta | ¿Qué tan bien reconoce insectos nuestra inteligencia artificial? |
 | Título | PRECISIÓN / DE NUESTRA IA |
 | Cifra | **94,5 %** |
-| Bajada | Con más de 30 trampas instaladas en la provincia. |
+| Bajada | Con +30 trampas instaladas en la provincia. |
 | Nota al pie | Nuestras trampas permiten analizar capturas, humedad y temperatura. |
 
 **Fotos (2)**
@@ -219,11 +219,11 @@ No lleva fotos.
 |---|---|
 | Pregunta | Miles de estudiantes aprendieron la importancia de cuidar nuestra biodiversidad. ¿Cuántos fueron? |
 | Título | ALUMNOS / ALCANZADOS |
-| Cifra | **Más de 36.000** |
+| Cifra | **+36.000** |
 | Opciones para elegir | 9.000 · 18.000 · 36.000 · 54.000 (las incorrectas son solo parte del juego) |
 | Instrucción | Elegí una opción. |
 | Si no acierta | No es esa. ¡Probá con otra! |
-| Bajada | La propuesta Biocontenedores llegó a 857 escuelas, con más de 450 docentes capacitados. |
+| Bajada | La propuesta Biocontenedores llegó a 857 escuelas, con +450 docentes capacitados. |
 | Nota al pie | La ciencia llega a las escuelas y permite multiplicar el conocimiento. |
 
 **Fotos (1)**
@@ -284,7 +284,7 @@ No lleva fotos.
 | Título | FISCALIZACIÓN / QUE PROTEGE |
 | Cifra | **148.800 kg** |
 | Bajada | De productos rechazados en Barreras Sanitarias por no contar con condiciones sanitarias adecuadas. |
-| Lista de datos | **Más de 2.392** intervenciones |
+| Lista de datos | **+2.300** intervenciones |
 | Nota al pie | Cuidar los accesos ayuda a proteger la producción de Mendoza del ingreso de plagas. |
 
 **Fotos**
@@ -343,7 +343,7 @@ No lleva fotos.
 |---|---|
 | Pregunta | Alimentos de mi huerta. Desarrollamos talleres virtuales para producción de huertos urbanos, llegando a… |
 | Título | CAPACITADOS / EN HUERTO |
-| Cifra | **Más de 1.200** |
+| Cifra | **+1.200** |
 | Bajada | Un ciclo que transmitimos vía streaming. |
 | Nota al pie | Prácticas simples para producir alimentos en casa. |
 

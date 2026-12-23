@@ -40,13 +40,14 @@
   --t-opcion: 36px;          /* los números para elegir (Biocontenedores) */
   --t-dato: 28px;            /* cifras de la lista de datos */
   --t-dato-ajuste: 22px;     /* la misma, si no entra */
-  --t-bajada: 20px;
-  --lh-bajada: 28px;
-  --t-bajada-ajuste: 18px;   /* regla de ajuste 3 de 04-composicion.md */
-  --lh-bajada-ajuste: 26px;
-  --t-cuerpo: 16px;   /* piso: nunca menos */
-  --lh-cuerpo: 24px;
+  --t-bajada: 18px;
+  --lh-bajada: 26px;
+  --t-bajada-ajuste: 16px;   /* regla de ajuste 3 de 04-composicion.md */
+  --lh-bajada-ajuste: 24px;
+  --t-cuerpo: 15px;   /* piso: nunca menos */
+  --lh-cuerpo: 22px;
   --t-disparador-velado: 24px; /* la pregunta, mientras el capítulo está velado */
+  --lh-disparador-velado: 28px;
   --t-nota: 14px;     /* solo fuente del dato y epígrafes */
   --lh-nota: 20px;
   --titulo-separacion: 0.08em;
@@ -99,10 +100,13 @@
     inset 3px 3px 6px color-mix(in srgb, var(--c-negro) 24%, transparent),
     inset -3px -3px 6px var(--c-blanco);
 
+  /* Cierre */
+  --cierre-columna: min(72%, 32svh);  /* ancho de la frase y la bajada, centradas */
+
   /* Logo */
   --logo-portada: 200px;  /* ancho del logo horizontal en la portada */
-  --logo-cierre: 120px;   /* ancho del logo vertical en el cierre */
-  --logo-mendoza: 58px;   /* ancho del de Mendoza: más angosto, para que los dos pesen parecido */
+  --logo-cierre: min(120px, 15svh);   /* ancho del logo vertical en el cierre */
+  --logo-mendoza: min(58px, 7.25svh);   /* ancho del de Mendoza: más angosto, para que los dos pesen parecido */
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

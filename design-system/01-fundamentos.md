@@ -27,8 +27,8 @@ Es el recurso protagonista. Una forma orgánica de color que vive detrás del co
 | Título secundario | `--t-titulo` | Bebas Neue | se calcula según la protagonista |
 | Rótulo de capítulo | `--t-rotulo` | Bebas Neue | 18 px, tracking +0.08em, mayúsculas |
 | Conector ("DE", "Y") | `--t-conector` | Bebas Neue | 28 px, verde claro, filete arriba |
-| Bajada | `--t-bajada` | Rubik Medium | 20 / 28 |
-| Cuerpo | `--t-cuerpo` | Rubik Regular | 16 / 24 (piso) |
+| Bajada | `--t-bajada` | Rubik Medium | 18 / 26 |
+| Cuerpo | `--t-cuerpo` | Rubik Regular | 15 / 22 (piso) |
 | Fuente del dato / epígrafe | `--t-nota` | Rubik Regular | 14 / 20 (única excepción) |
 
 - **Bebas Neue** reemplaza a Bebas Pro por decisión de Franco Colucci (22/12/2026). Es de uso libre y tiene un solo peso: la jerarquía de los títulos la dan el tamaño y el color.

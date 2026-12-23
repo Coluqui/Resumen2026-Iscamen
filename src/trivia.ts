@@ -3,7 +3,7 @@
 // viaja hasta el lugar de la cifra (coreografia.ts). Las opciones son botones reales.
 import { gsap } from "gsap";
 
-import { formatearCifra, partirCifra } from "./contador";
+import { formatearCifra } from "./contador";
 import type { Cifra, Trivia } from "./tipos";
 import { leerDuracion, leerToken } from "./tokens";
 
@@ -30,7 +30,7 @@ export function crearTrivia(trivia: Trivia, cifra: Cifra, idPregunta: string): H
     const boton = nodo("button", "trivia__opcion");
     boton.type = "button";
     boton.dataset.valor = String(valor);
-    boton.append(nodo("span", "trivia__numero", formatearCifra({ ...partirCifra(cifra).cifra, valor })));
+    boton.append(nodo("span", "trivia__numero", formatearCifra({ ...cifra, valor })));
     opciones.append(boton);
   }
   const ayuda = nodo("p", "trivia__ayuda", trivia.textos.instruccion);

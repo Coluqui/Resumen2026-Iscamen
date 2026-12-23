@@ -13,7 +13,7 @@
 .disparador__pregunta {
   display: block;
   font-size: var(--t-disparador-velado);
-  line-height: var(--lh-bajada);
+  line-height: var(--lh-disparador-velado);
 }
 
 .adivina {
@@ -231,7 +231,7 @@
 /* Cuatro bloques (título, bajada, logos y botones) con el mismo aire entre ellos. */
 .capitulo[data-tipo="cierre"] .capitulo__contenido {
   grid-template-rows: repeat(4, auto);
-  align-content: space-evenly;
+  align-content: space-around;
 }
 
 .capitulo[data-tipo="cierre"] .capitulo__contenido > * {
@@ -239,8 +239,23 @@
   margin-block: 0;
 }
 
+/* La frase y la bajada comparten una columna más angosta, centrada. */
+.capitulo[data-tipo="cierre"] :is(.titulo, .bajada) {
+  width: var(--cierre-columna);
+  justify-self: center;
+}
+
 .capitulo[data-tipo="cierre"] .bajada {
+  text-align: center;
   text-wrap: balance;
+}
+
+/* Pantalla baja: la bajada cede un escalón y ese lugar es aire entre los bloques. */
+@media (max-height: 700px) {
+  .capitulo[data-tipo="cierre"] .bajada {
+    font-size: var(--t-bajada-ajuste);
+    line-height: var(--lh-bajada-ajuste);
+  }
 }
 
 /* Orden vertical del Manual (p. 7): ISCAMEN y, a la derecha, Mendoza. */

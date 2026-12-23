@@ -5,6 +5,7 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 **Reglas para Code**
 - No inventes, redondees ni sumes cifras que no estén acá. Si un texto necesita un dato que no figura, marcalo como `[A CONFIRMAR]` y avisá.
 - Los datos marcados con ⚠ tienen una duda abierta (ver "Pendientes"). Se cargan con `"aConfirmar": true` en `contenido.json`.
+- "Más de" se escribe con un "+" pegado al número (+36.000; pedido de Franco, 23/12/2026).
 - Formato: punto de miles (130.000), coma decimal (94,5 %) y unidades con espacio (58.759 kg).
 
 **Fuentes** (los originales, si están, van en `docs/fuentes/`)
@@ -142,7 +143,7 @@ La fuente también nombra "Cedaf", sin explicarlo.
 | Productos rechazados | 148.800 kg |
 | Decomisos en cabotaje, Aeropuerto de Mendoza | 853 kg |
 | Infracciones labradas | 2.000 |
-| Intervenciones de camiones (uva, aceituna y camiones térmicos) | **Más de 2.392** (así lo escribió Franco el 23/12/2026; antes, 2.392) |
+| Intervenciones de camiones (uva, aceituna y camiones térmicos) | 2.392. Se muestra **+2.300** (definido por Franco el 23/12/2026) |
 | Galpones de ajo registrados | 114 |
 
 Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte de los 42.000 kg: no se suman.
@@ -164,20 +165,20 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 |---|---|---|---|---|---|
 | 00 | portada | PORTADA | — | Portada.jpg | M1 |
 | 01 | lobesia | LOBESIA BOTRANA | 130.000 ha | Lobesia 2.jpg · Lobesia 1.jpg · Lobesia 3.jpg | M4 |
-| 02 | aedes | AEDES AEGYPTI | Más de 3 millones | Mosquito 1.jpg · mosquito 3.jpg | M4 |
+| 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · mosquito 3.jpg | M4 |
 | 03 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
-| 04 | bioplanta | BIOPLANTA SANTA ROSA | Más de 5.000 millones | lugar reservado | M1 |
+| 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | lugar reservado | M1 |
 | 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | lugar reservado | M1 |
 | 06 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
 | 07 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
 | 08 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg | M1 |
-| 09 | biocontenedores | BIOCONTENEDORES | Más de 36.000 | Biocontenedores 2.jpg | M1 + opciones |
+| 09 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
 | 10 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
 | 11 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
 | 12 | barreras | BARRERAS SANITARIAS | 148.800 kg | — | M0 + lista |
 | 13 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
 | 14 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
-| 15 | huerto | HUERTO URBANO | Más de 1.200 | — | M0 |
+| 15 | huerto | HUERTO URBANO | +1.200 | — | M0 |
 | 16 | cierre | CIERRE | — | — | M0 |
 
 Refugios de insectos salió de la secuencia (no está en el documento del 23/12). Sus datos quedan en la sección 6.

@@ -14,7 +14,7 @@
 | 1400 | Entra el **ícono de gesto** (un dedo de 96 px, sobre el título) en 300 ms y toca, con un círculo verde claro que se expande |
 | 1880 | **Asomada:** la portada responde al toque. La timeline maestra avanza sola hasta el 14 % del camino hacia el capítulo 1 (600 ms, `iscaInOut`), con todas las capas a su velocidad de parallax: la mancha se queda atrás, la foto se desplaza en su marco y asoma el borde del capítulo 1 |
 | 2480 | Vuelve a la portada con un rebote suave (500 ms, `iscaOut` con un 4 % de sobrepaso) |
-| 1600 | Aparece la indicación de texto: rótulo **"TOCÁ PARA EMPEZAR"** (Bebas Neue, 18 px) y debajo "y deslizá para volver" (Rubik, 16 px), en la zona inferior y sobre el indicador de capítulos |
+| 1600 | Aparece la indicación de texto: rótulo **"TOCÁ PARA EMPEZAR"** (Bebas Neue, 18 px) y debajo "y deslizá para volver" (Rubik, 15 px), en la zona inferior y sobre el indicador de capítulos |
 
 - Si en **4 segundos** no hay interacción, la asomada se repite **una sola vez más**. Después, la indicación queda quieta (sin loops infinitos).
 - La flecha del rótulo tiene un desplazamiento sutil de 4 px cada 3 segundos, solo mientras no haya interacción.

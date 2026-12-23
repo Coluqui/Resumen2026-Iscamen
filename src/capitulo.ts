@@ -7,7 +7,7 @@
 import { gsap } from "gsap";
 
 import { crearAdivina } from "./adivina";
-import { formatearCifra, partirCifra } from "./contador";
+import { formatearCifra } from "./contador";
 import logoIscamen from "./logos/iscamen-horizontal.svg?raw";
 import logoIscamenVertical from "./logos/iscamen-vertical.svg?raw";
 import logoMendoza from "./logos/mendoza-vertical.svg?raw";
@@ -198,9 +198,7 @@ function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
 
 function crearCifra(cifra: Cifra): HTMLElement {
   const contenedor = elemento("p", "cifra");
-  const { conector, cifra: numero } = partirCifra(cifra);
-  if (conector) contenedor.append(elemento("span", "cifra__conector", conector), " ");
-  const dato = elemento("data", "cifra__valor", formatearCifra(numero));
+  const dato = elemento("data", "cifra__valor", formatearCifra(cifra));
   dato.value = String(cifra.valor);
   contenedor.append(dato);
   return contenedor;

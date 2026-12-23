@@ -158,16 +158,6 @@
   font-size: var(--t-cifra);
 }
 
-/* "Más de": una línea chica arriba del número. */
-.cifra__conector {
-  display: block;
-  margin-bottom: var(--s-1);
-  font-weight: var(--w-bold);
-  font-size: var(--t-conector);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
 /* ---------- [05] Bajada ---------- */
 
 .bajada {
@@ -370,18 +360,10 @@
   line-height: var(--lh-bajada-ajuste);
 }
 
-/* Para que la foto no quede como una tira: la bajada en el piso de 16 px y la cifra más chica, con
-   el "Más de" al lado si entra. */
+/* Para que la foto no quede como una tira: la bajada en el piso (--t-cuerpo) y la cifra más chica. */
 .capitulo[data-ajuste~="bajada-minima"] .bajada {
   font-size: var(--t-cuerpo);
   line-height: var(--lh-cuerpo);
-}
-
-.capitulo[data-ajuste~="cifra-chica"] .cifra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--s-2);
 }
 
 .capitulo[data-ajuste~="cifra-chica"] .cifra__valor {

@@ -38,7 +38,7 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta a los capítulos 04 y 05.
 6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
 7. **Fotos que faltan:** Bioplanta Santa Rosa (04) y Adulto frío (05) tienen el lugar reservado.
-8. **Cifras del documento del 23/12/2026 para confirmar:** "Más de 2.392" intervenciones (12) es raro con un número exacto; las 130.000 hectáreas de Bioplanta (04) son la misma cifra que las de Lobesia (01).
+8. ~~**Cifras del documento del 23/12/2026.**~~ Confirmado por Franco: intervenciones va "+2.300", y las 130.000 hectáreas de Bioplanta y de Lobesia están bien.
 
 ## Para decidir
 - ~~**Íconos y formas de la mancha.**~~ Franco confirmó el 22/12/2026 que los actuales son los definitivos.
