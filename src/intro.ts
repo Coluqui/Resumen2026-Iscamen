@@ -1,14 +1,23 @@
 // Intro (05-motion.md §10): la pantalla de carga. Un círculo verde aparece en el centro con un
-// rebote, llena la pantalla y se revela el logo en blanco. Cuando la portada está lista, el verde
-// se achica hasta quedar donde vive la mancha. Un toque o una tecla la adelantan.
+// rebote grande y llena la pantalla; el logo cae desde arriba, enorme, choca contra el fondo y
+// rebota hasta quedar en su tamaño. Cuando la portada está lista, el verde se achica hasta quedar
+// donde vive la mancha. Un toque o una tecla la adelantan.
 import { gsap } from "gsap";
 
 import logo from "./logos/iscamen-vertical.svg?raw";
 import { leerDuracion } from "./tokens";
 
 /** Guion, en segundos desde que arranca la página. */
-const T = { crecer: 0.75, simbolo: 1.15, hojas: 1.25, nombre: 1.5, fin: 2.7 };
-const DURACION = { rebote: 0.75, crecer: 0.65, hoja: 0.6 };
+const T = { tomaImpulso: 1.1, crecer: 1.24, retroceso: 1.62, vuelta: 1.8, caida: 1.72, fin: 3.6 };
+const DURACION = { rebote: 1.1, impulso: 0.14, crecer: 0.38, retroceso: 0.18, caida: 1.4, onda: 0.7, hojas: 1.1 };
+/** El círculo se junta antes de crecer y, al llenar la pantalla, retrocede hasta mostrar las esquinas. */
+const FONDO = { impulso: 0.6, retroceso: 0.56 };
+/** Cuántas veces su tamaño mide el logo cuando empieza a caer. */
+const LOGO_GRANDE = 4.2;
+/** Cuándo toca el fondo la curva bounce.out de GSAP, como fracción de su duración. */
+const CHOQUES = [1 / 2.75, 2 / 2.75, 2.5 / 2.75];
+/** Lo que se inclinan las hojas con el primer choque, en grados. */
+const SACUDIDA = 16;
 /** Con movimiento reducido no hay círculo: el logo quieto, el tiempo justo para leerlo. */
 const QUIETA = 1.2;
 /** Tamaño del círculo después del rebote, como fracción del lado corto de la pantalla. */
@@ -32,8 +41,10 @@ export function iniciarIntro(escena: HTMLElement): Intro {
   const capa = document.createElement("div");
   capa.className = "intro";
   capa.setAttribute("aria-hidden", "true");
-  capa.innerHTML = `<div class="intro__circulo"></div><div class="intro__logo">${logo}</div>`;
-  const [circulo, marca] = [...capa.children] as HTMLElement[];
+  capa.innerHTML = `<div class="intro__circulo"></div><div class="intro__onda"></div><div class="intro__onda"></div><div class="intro__logo">${logo}</div>`;
+  const [circulo, ...resto] = [...capa.children] as HTMLElement[];
+  const marca = resto[resto.length - 1];
+  const ondas = resto.slice(0, -1);
   document.body.append(capa);
   escena.inert = true;
 
@@ -43,30 +54,37 @@ export function iniciarIntro(escena: HTMLElement): Intro {
   if (reducido.matches) {
     tl.fromTo(marca, { opacity: 0 }, { opacity: 1, duration: leerDuracion("--d-entrada") }, 0).set({}, {}, QUIETA);
   } else {
-    const [anillo, hojas] = separarSimbolo(marca);
     const chico = (CIRCULO * Math.min(innerWidth, innerHeight)) / circulo.offsetWidth;
-    tl.fromTo(circulo, { scale: 0 }, { scale: chico, duration: DURACION.rebote, ease: "elastic.out(1, 0.5)" }, 0)
-      .to(circulo, { scale: 1, duration: DURACION.crecer, ease: "iscaInOut" }, T.crecer)
+    const choque = (i: number) => T.caida + CHOQUES[i] * DURACION.caida;
+    tl.fromTo(circulo, { scale: 0 }, { scale: chico, duration: DURACION.rebote, ease: "elastic.out(1.5, 0.45)" }, 0)
+      .to(circulo, { scale: chico * FONDO.impulso, duration: DURACION.impulso }, T.tomaImpulso)
+      .to(circulo, { scale: 1, duration: DURACION.crecer, ease: "power2.in" }, T.crecer)
+      .to(circulo, { scale: FONDO.retroceso, duration: DURACION.retroceso, ease: "power2.out" }, T.retroceso)
+      .to(circulo, { scale: 1, duration: DURACION.retroceso, ease: "power2.in" }, T.vuelta)
+      // El logo cae hacia el fondo: entra por arriba y la escala rebota como una pelota.
+      .fromTo(marca, { scale: LOGO_GRANDE }, { scale: 1, duration: DURACION.caida, ease: "bounce.out" }, T.caida)
       .fromTo(
-        anillo,
-        { scale: 0.8, opacity: 0, transformOrigin: "50% 50%" },
-        { scale: 1, opacity: 1, duration: DURACION.hoja },
-        T.simbolo,
+        marca,
+        { y: -(innerHeight + marca.offsetHeight * LOGO_GRANDE) / 2 },
+        { y: 0, duration: choque(0) - T.caida, ease: "power2.in" },
+        T.caida,
       )
+      // El choque: sacude las hojas y deja una onda en el fondo, más chica la segunda vez.
       .fromTo(
-        hojas,
-        { scale: 0.6, opacity: 0, svgOrigin: TALLO },
-        { scale: 1, opacity: 1, duration: DURACION.hoja, stagger: leerDuracion("--stagger") },
-        T.hojas,
+        marca.querySelectorAll(".logo__simbolo > :not(:last-child)"),
+        { rotation: 0, svgOrigin: TALLO },
+        { rotation: -SACUDIDA, duration: DURACION.impulso / 2 },
+        choque(0),
       )
-      // Las letras suben desde el borde de abajo del logo, que las recorta.
-      .fromTo(
-        marca.querySelectorAll(".logo__nombre > *"),
-        { yPercent: 110 },
-        { yPercent: 0, duration: DURACION.hoja, stagger: leerDuracion("--stagger") / 2 },
-        T.nombre,
-      )
-      .set({}, {}, T.fin);
+      .to(
+        marca.querySelectorAll(".logo__simbolo > :not(:last-child)"),
+        { rotation: 0, duration: DURACION.hojas, ease: "elastic.out(1, 0.3)" },
+        choque(0) + DURACION.impulso / 2,
+      );
+    ondas.forEach((onda, i) => {
+      tl.fromTo(onda, { scale: 0.3, opacity: 0.9 - i * 0.3 }, { scale: 1.4 - i * 0.4, opacity: 0, duration: DURACION.onda, immediateRender: false }, choque(i));
+    });
+    tl.set({}, {}, T.fin);
   }
 
   // Mientras dura, nada llega a la navegación: un toque o una tecla solo la adelantan.
@@ -114,10 +132,4 @@ export function iniciarIntro(escena: HTMLElement): Intro {
         .to(circulo, { opacity: 0, duration: salida, ease: "iscaOut" }, achicar);
     },
   };
-}
-
-/** El anillo es el último trazo del símbolo; los demás son las hojas. */
-function separarSimbolo(marca: HTMLElement): [Element, Element[]] {
-  const trazos = [...marca.querySelectorAll(".logo__simbolo > *")];
-  return [trazos[trazos.length - 1], trazos.slice(0, -1)];
 }

@@ -22,17 +22,27 @@
   background: var(--c-verde);
 }
 
+/* La onda que deja cada choque del logo. */
+.intro__onda {
+  position: absolute;
+  top: calc(50% - 45vmin);
+  left: calc(50% - 45vmin);
+  width: 90vmin;
+  height: 90vmin;
+  border: var(--s-2) solid var(--c-verde-claro);
+  border-radius: 50%;
+  opacity: 0;
+}
+
 .intro__logo {
   position: relative;
   width: var(--logo-intro);
   color: var(--c-blanco);
 }
 
-/* El borde del dibujo recorta las letras mientras suben. */
 .intro__logo svg {
   width: 100%;
   height: auto;
-  overflow: hidden;
 }
 
 /* Ya se ve la portada por detrás, y los toques le llegan a ella. */
