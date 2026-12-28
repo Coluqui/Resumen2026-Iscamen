@@ -1,5 +1,5 @@
 {
-  "_nota": "Todo el contenido del Resumen. Cada cifra sale de docs/DATOS-2026.md. Las marcadas con aConfirmar=true son provisorias. Los archivos de medios se buscan en RUTA_ORIGINALES (.env) con este nombre exacto. Un medio con archivo vacío (\"\") reserva el lugar de una foto que todavía no está. completa: true muestra la foto entera, sin recortar. recorte: [x, y, ancho, alto], de 0 a 1, usa solo esa parte.",
+  "_nota": "Todo el contenido del Resumen. Cada cifra sale de docs/DATOS-2026.md. Las marcadas con aConfirmar=true son provisorias. Los archivos de medios se buscan en RUTA_ORIGINALES (.env) con este nombre exacto. Un medio con archivo vacío (\"\") reserva el lugar de una foto que todavía no está. completa: true muestra la foto entera, sin recortar. recorte: [x, y, ancho, alto], de 0 a 1, usa solo esa parte. tramo: [desde, hasta], en segundos, es la parte de un video que se muestra, de ida y vuelta.",
   "meta": {
     "titulo": "Resumen 2026 · ISCAMEN",
     "descripcion": "Lo que hicimos en 2026 para proteger la producción de Mendoza.",
@@ -134,28 +134,27 @@
     {
       "id": "sitio-libre",
       "numero": "06",
-      "rotulo": "SITIO LIBRE",
+      "rotulo": "SITIO LIBRE (SLP)",
       "icono": "ic-cereza",
-      "disparador": "Junto a Senasa y el sector cerecero, trabajamos para abrir mercados externos. ¿Qué logramos?",
+      "disparador": "Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos?",
       "titulo": { "lineas": ["SITIO DE PRODUCCIÓN", "LIBRE DE MOSCA"], "protagonista": 1 },
-      "bajada": "Una finca de Agrelo, Luján de Cuyo, es la primera del Oasis Norte.",
-      "nota": "Un modelo para otras fincas de los oasis Norte y Este. El 70 % del territorio mendocino ya está libre de moscas de los frutos.",
-      "columna": "3-derecha",
+      "bajada": "El SLP certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona. La primera del Oasis Norte está en Agrelo, Luján de Cuyo.",
+      "nota": "Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados.",
+      "columna": "completa",
       "variante": "M4",
       "medios": [
-        { "archivo": "cerezas 1.jpg", "ratio": "1:1", "foco": [0.5, 0.7], "alt": "Cajones llenos de cerezas recién cosechadas, junto a la plantación." },
-        { "archivo": "cerezas 2.jpg", "ratio": "1:1", "foco": [0.55, 0.35], "alt": "Un grupo de personas selecciona cerezas en cajones durante la cosecha." }
+        { "archivo": "cerezas 1.jpg", "ratio": "3:2", "foco": [0.5, 0.62], "alt": "Cajones llenos de cerezas recién cosechadas, junto a la plantación." },
+        { "archivo": "cerezas 2.jpg", "ratio": "3:2", "foco": [0.5, 0.42], "alt": "Un grupo de personas selecciona cerezas en cajones durante la cosecha." }
       ]
     },
     {
       "id": "mercados",
       "numero": "07",
       "rotulo": "PIMIENTO FRESCO",
-      "icono": "ic-camion",
-      "disparador": "El pimiento fresco se sumó a Mercados Zona Segura. ¿Cuántos camiones por día podrían salir hacia el sur del país?",
-      "titulo": { "lineas": ["MERCADOS ZONA SEGURA"], "protagonista": 0 },
-      "cifra": { "valor": 100, "prefijo": "+", "sufijo": "", "aConfirmar": false },
-      "bajada": "Camiones por día: es el potencial que estima el sector con la ampliación del esquema.",
+      "icono": "ic-pimiento",
+      "disparador": "Además, sumamos nuevos productos al sistema Mercado Zona Segura…",
+      "titulo": { "lineas": ["MERCADO ZONA SEGURA"], "protagonista": 0 },
+      "bajada": "Un esquema sanitario y comercial que busca recuperar el rol estratégico de Mendoza como centro de distribución entre el norte y el sur del país.",
       "nota": "Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país.",
       "columna": "completa",
       "variante": "M4",
@@ -245,9 +244,11 @@
       "cifra": { "valor": 954, "prefijo": "", "sufijo": "", "aConfirmar": false },
       "bajada": "Vieron cómo cuidamos el agro de Mendoza.",
       "nota": "Decenas de escuelas de toda la provincia visitaron la Bio.",
-      "columna": "3-izquierda",
-      "variante": "M0",
-      "medios": []
+      "columna": "completa",
+      "variante": "MV",
+      "medios": [
+        { "archivo": "Visitas.mp4", "ratio": "16:9", "completa": true, "tramo": [0, 4], "alt": "Un curso entero de estudiantes y docentes saluda desde la entrada de la Bioplanta." }
+      ]
     },
     {
       "id": "agroquimicos",

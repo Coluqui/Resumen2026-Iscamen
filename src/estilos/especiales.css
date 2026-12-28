@@ -303,7 +303,7 @@
   box-shadow: var(--relieve-afuera);
   color: var(--c-verde);
   text-decoration: none;
-  transition: transform var(--d-micro) var(--ease-out);
+  transition: transform var(--d-micro) var(--ease-out), color var(--d-micro) var(--ease-out);
 }
 
 /* El área de toque: 48 px. */
@@ -367,6 +367,15 @@
 
 @media (hover: hover) and (pointer: fine) {
   .redondo:hover .redondo__texto {
+    opacity: 1;
+  }
+
+  /* Al pasar el mouse, los mismos colores que al presionar. */
+  .redondo:hover {
+    color: var(--c-blanco);
+  }
+
+  .redondo:hover::after {
     opacity: 1;
   }
 

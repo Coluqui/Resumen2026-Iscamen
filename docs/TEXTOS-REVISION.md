@@ -26,7 +26,7 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 | Onboarding: gesto 1, al inicio | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Onboarding: gesto 2, al inicio | DESLIZÁ PARA VOLVER (escritorio: ARRASTRÁ PARA VOLVER) |
 | Onboarding: texto que queda en la portada | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
-| Onboarding: próximas visitas | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
+| Onboarding: próximas visitas, directo a un capítulo | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Secuencia de fotos (lector de pantalla) | Ver la foto siguiente · Foto {n} de {total}. {alt} |
 
 ---

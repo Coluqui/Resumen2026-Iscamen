@@ -8,7 +8,7 @@
 // Requiere: npm i -D sharp dotenv  ·  FFmpeg en el sistema (solo para videos)
 
 import "dotenv/config";
-import { readFile, writeFile, mkdir, access, readdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access, readdir, rm, stat } from "node:fs/promises";
 import { join, parse } from "node:path";
 import { spawnSync } from "node:child_process";
 import sharp from "sharp";
@@ -20,12 +20,22 @@ const FORZAR = process.argv.includes("--forzar");
 const ANCHOS = [480, 828, 1080];
 /** El peso se controla en el ancho que baja la mayoría de los celulares (828 px, o apenas más si es el mayor). */
 const ANCHO_CONTROL = 900;
-const RATIOS = { "4:5": 4 / 5, "1:1": 1, "3:4": 3 / 4, "3:2": 3 / 2 };
+const RATIOS = { "4:5": 4 / 5, "1:1": 1, "3:4": 3 / 4, "3:2": 3 / 2, "16:9": 16 / 9 };
 /** El foco como punto [x, y] de la foto, de 0 a 1. */
 const FOCO = { centro: [0.5, 0.5], arriba: [0.5, 0], abajo: [0.5, 1], izquierda: [0, 0.5], derecha: [1, 0.5] };
 /** Calidad AVIF: la primera es la normal; las otras, solo si la foto se pasa de peso. */
 const CALIDAD_AVIF = [55, 48, 42];
-const LIMITE_KB = { "4:5": 150, "1:1": 80, "3:4": 80, "3:2": 100 };
+const LIMITE_KB = { "4:5": 150, "1:1": 80, "3:4": 80, "3:2": 100, "16:9": 100 };
+const VIDEOS = [".mp4", ".mov", ".webm"];
+const ANCHO_VIDEO = 960;
+const LIMITE_VIDEO_KB = 2500;
+const CODECS = [
+  ["-c:v", "libx264", "-preset", "slow", "-crf", "27"],
+  ["-c:v", "h264_qsv", "-b:v", "1100k"],
+  ["-c:v", "h264_mf", "-b:v", "1100k"],
+];
+/** El ffmpeg del sistema, o el que diga FFMPEG en .env. */
+const ffmpeg = (args) => spawnSync(process.env.FFMPEG || "ffmpeg", ["-hide_banner", "-loglevel", "error", ...args], { maxBuffer: 64 * 1024 * 1024 });
 
 if (!ORIGEN) {
   console.error("✖ Falta RUTA_ORIGINALES en el archivo .env (mirá .env.example).");
@@ -47,6 +57,12 @@ const medios = contenido.capitulos.flatMap((c) =>
 ).filter((m) => m.archivo);
 const recorrido = parseFloat((await readFile("design-system/tokens.css", "utf8")).match(/--px-foto-recorrido:\s*([\d.]+)/)?.[1] ?? "0");
 
+// Antes de vaciar nada: sin FFmpeg se perderían los videos ya convertidos.
+if (medios.some((m) => VIDEOS.includes(parse(m.archivo).ext.toLowerCase())) && ffmpeg(["-version"]).status !== 0) {
+  console.error("✖ Hay videos y no encuentro FFmpeg. Instalalo, o poné la ruta en FFMPEG dentro de .env.");
+  process.exit(1);
+}
+
 // public/media/ es solo salida de este script: con --forzar se vacía, así no quedan fotos viejas.
 if (FORZAR) for (const archivo of await readdir(DESTINO)) if (archivo !== ".gitkeep") await rm(join(DESTINO, archivo));
 const manifest = {};
@@ -59,25 +75,34 @@ for (const m of medios) {
   const name = m.salida;
 
   // ---------- Video ----------
-  if ([".mp4", ".mov", ".webm"].includes(ext.toLowerCase())) {
-    const base = join(DESTINO, name);
-    const vf = "scale=720:900:force_original_aspect_ratio=increase,crop=720:900,fps=30";
-    const ff = (args) => spawnSync("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: "inherit" });
-    if (FORZAR || !(await existe(`${base}.mp4`))) {
-      ff(["-i", ruta, "-t", "8", "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `${base}.mp4`]);
-      ff(["-i", ruta, "-t", "8", "-an", "-vf", vf, "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-deadline", "good", "-cpu-used", "4", `${base}.webm`]);
-      ff(["-ss", "0", "-i", ruta, "-frames:v", "1", "-vf", "scale=720:900:force_original_aspect_ratio=increase,crop=720:900", `${base}-poster.jpg`]);
-      await sharp(`${base}-poster.jpg`).avif({ quality: 55 }).toFile(`${base}-poster.avif`);
+  // Un tramo de ida y vuelta, sin corte y sin sonido. Su primer cuadro sigue como una foto más.
+  const esVideo = VIDEOS.includes(ext.toLowerCase());
+  let primerCuadro;
+  if (esVideo) {
+    const [desde, hasta] = m.tramo ?? [0, 6];
+    const corte = ["-ss", String(desde), "-t", String(hasta - desde), "-i", ruta];
+    const salida = join(DESTINO, `${name}.mp4`);
+    if (FORZAR || !(await existe(salida))) {
+      const filtro = `[0:v]fps=24,scale=${ANCHO_VIDEO}:-2,format=yuv420p,split[a][b];[b]reverse[c];[a][c]concat=n=2:v=1[v]`;
+      const codificar = (codec) => ffmpeg(["-y", ...corte, "-an", "-filter_complex", filtro, "-map", "[v]", ...codec, "-movflags", "+faststart", salida]);
+      // No todos los FFmpeg traen libx264, y algunos codificadores terminan bien sin escribir nada.
+      let listo = false;
+      for (const codec of CODECS) {
+        if (codificar(codec).status === 0 && (await stat(salida)).size > 10_000) { listo = true; break; }
+      }
+      if (!listo) {
+        await rm(salida, { force: true }); avisos.push(`No pude convertir ${m.archivo}`); continue; }
     }
-    manifest[m.archivo] = { tipo: "video", mp4: `/media/${name}.mp4`, webm: `/media/${name}.webm`, poster: `/media/${name}-poster`, ancho: 720, alto: 900 };
-    console.log(`✔ video  ${m.archivo}`);
-    continue;
+    const kb = Math.round((await stat(salida)).size / 1024);
+    if (kb > LIMITE_VIDEO_KB) avisos.push(`${m.archivo}: ${kb} KB (máximo ${LIMITE_VIDEO_KB} KB). Probá con un tramo más corto.`);
+    console.log(`✔ video  ${m.archivo}  → ${name}.mp4  (${kb} KB)`);
+    primerCuadro = ffmpeg([...corte, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"]).stdout;
   }
 
   // ---------- Imagen ----------
   const [focoX, focoY] = Array.isArray(m.foco) ? m.foco : FOCO[m.foco ?? "centro"];
   // Respeta la orientación EXIF y después la descarta.
-  let { data, info } = await sharp(ruta).rotate().toBuffer({ resolveWithObject: true });
+  let { data, info } = await sharp(primerCuadro ?? ruta).rotate().toBuffer({ resolveWithObject: true });
   // `recorte`: solo esa parte de la foto. `completa`: la foto entera, con su propia proporción.
   if (m.recorte) {
     const [left, top, width, height] = m.recorte.map((n, i) => Math.round(n * (i % 2 ? info.height : info.width)));
@@ -119,7 +144,8 @@ for (const m of medios) {
   const ph = await entrada.clone().resize(24, Math.round(24 / ratio)).blur(1).jpeg({ quality: 50 }).toBuffer();
 
   manifest[m.archivo] = {
-    tipo: "imagen",
+    tipo: esVideo ? "video" : "imagen",
+    ...(esVideo && { video: `/media/${name}.mp4` }),
     base: `/media/${name}`,
     anchos,
     alto: Math.round(anchos.at(-1) / ratio),

@@ -76,7 +76,7 @@ export interface DatoLista extends Cifra {
   etiqueta: string;
 }
 
-export type Ratio = "4:5" | "1:1" | "3:4" | "3:2";
+export type Ratio = "4:5" | "1:1" | "3:4" | "3:2" | "16:9";
 /** Una palabra, o el punto [x, y] de la foto que tiene que quedar en el centro, de 0 a 1. */
 export type Foco = "centro" | "arriba" | "abajo" | "izquierda" | "derecha" | [number, number];
 
@@ -89,6 +89,8 @@ export interface Medio {
   completa?: boolean;
   /** Usa solo esta parte de la foto: [x, y, ancho, alto], de 0 a 1. */
   recorte?: [number, number, number, number];
+  /** Solo en videos: la parte que se muestra, [desde, hasta] en segundos. Va de ida y vuelta, sin corte. */
+  tramo?: [number, number];
   alt: string;
 }
 

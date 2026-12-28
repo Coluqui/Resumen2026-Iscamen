@@ -11,6 +11,8 @@ interface FotoOptimizada {
   anchos: number[];
   alto: number;
   placeholder: string;
+  /** Si es un video: la foto es su primer cuadro. */
+  video?: string;
 }
 
 const FOTOS = manifiesto as Record<string, FotoOptimizada | undefined>;
@@ -19,9 +21,9 @@ const ruta = (base: string) => import.meta.env.BASE_URL + base.replace(/^\//, ""
 const FORMATOS = [["avif", "image/avif"], ["webp", "image/webp"], ["jpg", "image/jpeg"]] as const;
 
 /** La foto con su placeholder, o null si todavía no se optimizó. */
-export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureElement; placeholder: string; ratio: number } | null {
+export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureElement; placeholder: string; ratio: number; video?: string } | null {
   const foto = FOTOS[archivo];
-  if (!foto || foto.tipo !== "imagen") return null;
+  if (!foto) return null;
   const imagen = document.createElement("picture");
   for (const [extension, tipo] of FORMATOS) {
     const fuente = Object.assign(document.createElement("source"), { type: tipo });
@@ -39,7 +41,7 @@ export function crearFoto(archivo: string, alt: string): { imagen: HTMLPictureEl
   img.dataset.src = `${ruta(foto.base)}-${foto.anchos[0]}.jpg`;
   img.addEventListener("load", () => img.toggleAttribute("data-lista", true));
   imagen.append(img);
-  return { imagen, placeholder: foto.placeholder, ratio: foto.anchos[foto.anchos.length - 1] / foto.alto };
+  return { imagen, placeholder: foto.placeholder, ratio: foto.anchos[foto.anchos.length - 1] / foto.alto, video: foto.video && ruta(foto.video) };
 }
 
 /** Anota el ancho real de cada foto (sizes). Las que no se muestran quedan en 0 y no se bajan. */

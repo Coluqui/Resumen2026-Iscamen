@@ -29,8 +29,10 @@ Lee `RUTA_ORIGINALES` y escribe en `public/media/`:
 - Si cambia un foco o un ratio, hay que correrlo con `--forzar`: vacía `public/media/` y rehace todo.
 
 **Video**
-- MP4 H.264 (CRF 27, `-preset veryfast`, `-movflags +faststart`) y WebM VP9, en 720 × 900 (4:5), a 30 fps y sin audio.
-- 8 segundos como máximo. Además, un poster (el primer frame en AVIF y JPG).
+- MP4 H.264 con `+faststart`, 960 px de ancho, 24 fps y sin audio. Hace de gif, con mucho menos peso.
+- `"tramo": [desde, hasta]`, en segundos, elige la parte que se muestra. Va de ida y vuelta, así el loop no tiene corte. 6 segundos como máximo.
+- El primer cuadro se optimiza como una foto más (AVIF, WebP y JPG) y queda debajo del video.
+- Necesita FFmpeg: el del sistema, o la ruta que diga `FFMPEG` en `.env`.
 
 ## Presupuestos de peso
 | Elemento | Máximo |
@@ -44,4 +46,4 @@ Lee `RUTA_ORIGINALES` y escribe en `public/media/`:
 - Las imágenes de la portada se cargan con `fetchpriority="high"` y sin lazy loading.
 - El resto lleva `decoding="async"` y se carga por vecindad: al entrar a un capítulo se cargan sus fotos y, cuando están, las del siguiente y el anterior. Las que no se muestran (secundarias ocultas en pantallas bajas) no se bajan.
 - Se usa siempre `<picture>` con AVIF → WebP → JPG, `width` y `height` explícitos (sin CLS) y `alt` descriptivo (sale de `contenido.json`).
-- Los videos van con `muted playsinline loop preload="none"` y poster. Se reproducen solo cuando están en pantalla y se pausan al salir.
+- Los videos van con `muted playsinline loop preload="none"`, sobre su primer cuadro. Se reproducen solo cuando están en pantalla y se pausan al salir.

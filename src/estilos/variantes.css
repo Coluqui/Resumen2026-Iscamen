@@ -76,7 +76,7 @@
   width: var(--medio-lado, 100%);
 }
 
-.capitulo[data-ajuste~="imagen-1-1"] .medio--tarjeta {
+.capitulo[data-ajuste~="imagen-1-1"] .medio--tarjeta:not([data-ancha]) {
   aspect-ratio: var(--ratio-secundaria);
 }
 

@@ -5,7 +5,7 @@ import type { Columna, Contenido, Foco, Ratio, TipoCapitulo, Variante } from "./
 
 const COLUMNAS: readonly Columna[] = ["completa", "3-izquierda", "3-derecha"];
 const VARIANTES: readonly Variante[] = ["M0", "M1", "M2", "M3", "M4", "MV"];
-const RATIOS: readonly Ratio[] = ["4:5", "1:1", "3:4", "3:2"];
+const RATIOS: readonly Ratio[] = ["4:5", "1:1", "3:4", "3:2", "16:9"];
 const FOCOS: readonly Extract<Foco, string>[] = ["centro", "arriba", "abajo", "izquierda", "derecha"];
 const esPunto = (valor: unknown) =>
   Array.isArray(valor) && valor.length === 2 && valor.every((n) => typeof n === "number" && n >= 0 && n <= 1);
@@ -212,6 +212,10 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
       errores.push(`${dondeMedio}: foco "${String(medio.foco)}" no es uno de ${FOCOS.join(", ")} ni un punto [x, y] de 0 a 1 (o se omite)`);
     }
     if (medio?.completa !== undefined && !esBooleano(medio.completa)) errores.push(`${dondeMedio}.completa: tiene que ser true o false`);
+    const tramo = medio?.tramo;
+    if (tramo !== undefined && !(Array.isArray(tramo) && tramo.length === 2 && tramo.every(esNumero) && tramo[0] >= 0 && tramo[1] > tramo[0])) {
+      errores.push(`${dondeMedio}.tramo: tiene que ser [desde, hasta], en segundos`);
+    }
     const recorte = medio?.recorte;
     if (recorte !== undefined && !(Array.isArray(recorte) && recorte.length === 4 && recorte.every((n) => esNumero(n) && n >= 0 && n <= 1))) {
       errores.push(`${dondeMedio}.recorte: tiene que ser [x, y, ancho, alto], de 0 a 1`);

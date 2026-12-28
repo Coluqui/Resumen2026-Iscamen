@@ -50,7 +50,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 - Descubrimiento por tap en cada capítulo (el primer tap descubre y los siguientes navegan).
 - Teclado (← →, Enter) y rueda o trackpad en escritorio (GSAP Observer).
 - Capítulo actual en la URL (`#capitulo-n`), con soporte para el botón Atrás.
-- Onboarding al inicio, sobre la portada: los dos gestos animados (tocar para avanzar y deslizar para volver) con un velo muy suave; versión corta para quienes vuelven.
+- Onboarding al inicio, sobre la portada: los dos gestos animados (tocar para avanzar y deslizar para volver) con un velo muy suave; se ve en todas las visitas que entran por la portada, y hay una versión corta para quienes vuelven directo a un capítulo.
 - Estructura de sección fija con variantes según la cantidad de medios (ver `design-system/04-composicion.md`).
 - Contadores animados para las cifras.
 - Imágenes optimizadas (AVIF/WebP con respaldo JPG) y responsivas.

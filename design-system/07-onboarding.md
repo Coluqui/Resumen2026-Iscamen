@@ -26,7 +26,8 @@ La portada entra (mancha, título, bajada y foto). A los 900 ms aparece el velo,
 
 ## Visitas siguientes
 - Se guarda `isca-onboarding = visto` en localStorage cuando la persona cambia de capítulo o descubre uno. Si se va antes, la próxima vez lo ve completo. (Envuelto en try/catch; si falla, se asume primera visita.)
-- **Visitas siguientes:** sin velo ni dedo. Solo el rótulo "TOCÁ PARA AVANZAR" durante 2 segundos.
+- **En la portada se muestran siempre los dos gestos**, también en las visitas siguientes (pedido de Franco, 28/12/2026).
+- **La versión corta** queda para quien ya vino y entra directo a un capítulo: sin velo ni dedo, solo el rótulo "TOCÁ PARA AVANZAR" durante 2 segundos.
 - Si en la primera visita se entra con un `#capitulo-n` en la URL, los dos gestos se muestran en ese capítulo, sin la asomada. En el cierre no aparece nada.
 - Para probar: en desarrollo (`npm run dev`) sale siempre completo. En cualquier entorno, `?onboarding=1` muestra la primera visita y `?onboarding=0`, las siguientes.
 

@@ -108,7 +108,9 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
   const { escena, paneles, mancha, navegacion, indicador, textos, cantidad } = opciones;
   const entrada = navegacion.actual();
   const enPortada = entrada === 0;
-  const conocido = yaVino();
+  // En la portada los dos gestos se muestran siempre (pedido de Franco, 28/12/2026). La versión corta
+  // queda para quien ya vino y entra directo a un capítulo.
+  const conocido = yaVino() && !enPortada;
 
   // ---------- Elementos ----------
 
@@ -234,8 +236,8 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
   function programar(): void {
     // En el cierre no hay nada más adelante.
     if (entrada === paneles.length - 1) return;
-    const texto = segunDispositivo(enPortada && !conocido ? textos.avanzar : textos.avanzarCorto);
-    const textoSub = enPortada && !conocido ? segunDispositivo(textos.avanzarSub) : "";
+    const texto = segunDispositivo(enPortada ? textos.avanzar : textos.avanzarCorto);
+    const textoSub = enPortada ? segunDispositivo(textos.avanzarSub) : "";
     // Fuera de la portada solo hay lugar para una línea sin tapar contenido.
     const clase = enPortada ? "" : "indicacion--chica";
     if (enPortada || !conocido) textoFijo = { texto, sub: textoSub, clase };

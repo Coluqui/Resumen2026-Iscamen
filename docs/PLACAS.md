@@ -14,13 +14,13 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 03 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
 | 04 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
 | 05 | ADULTO FRÍO | 735.360.950 | 2 |
-| 06 | SITIO LIBRE | — | 2 |
-| 07 | PIMIENTO FRESCO | +100 | 2 |
+| 06 | SITIO LIBRE (SLP) | — | 2 |
+| 07 | PIMIENTO FRESCO | — | 2 |
 | 08 | CANNABIS Y CÁÑAMO | — | 3 |
 | 09 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
 | 10 | AGROECOLOGÍA | 472.000 | 2 |
 | 11 | BIOCONTENEDORES | +36.000 | 1 |
-| 12 | VISITAS A BIOPLANTA | 954 | Sin fotos |
+| 12 | VISITAS A BIOPLANTA | 954 | 1 |
 | 13 | AGROQUÍMICOS | 58.759 kg | 3 |
 | 14 | BARRERAS SANITARIAS | 148.800 kg | 2 |
 | 15 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
@@ -157,14 +157,14 @@ No lleva fotos.
 
 ---
 
-## 06 · SITIO LIBRE
+## 06 · SITIO LIBRE (SLP)
 
 | Campo | Contenido |
 |---|---|
-| Pregunta | Junto a Senasa y el sector cerecero, trabajamos para abrir mercados externos. ¿Qué logramos? |
+| Pregunta | Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos? |
 | Título | SITIO DE PRODUCCIÓN / LIBRE DE MOSCA |
-| Bajada | Una finca de Agrelo, Luján de Cuyo, es la primera del Oasis Norte. |
-| Nota al pie | Un modelo para otras fincas de los oasis Norte y Este. El 70 % del territorio mendocino ya está libre de moscas de los frutos. |
+| Bajada | El SLP certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona. La primera del Oasis Norte está en Agrelo, Luján de Cuyo. |
+| Nota al pie | Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados. |
 
 **Fotos (2)**
 
@@ -181,10 +181,9 @@ No lleva fotos.
 
 | Campo | Contenido |
 |---|---|
-| Pregunta | El pimiento fresco se sumó a Mercados Zona Segura. ¿Cuántos camiones por día podrían salir hacia el sur del país? |
-| Título | MERCADOS ZONA SEGURA |
-| Cifra | **+100** |
-| Bajada | Camiones por día: es el potencial que estima el sector con la ampliación del esquema. |
+| Pregunta | Además, sumamos nuevos productos al sistema Mercado Zona Segura… |
+| Título | MERCADO ZONA SEGURA |
+| Bajada | Un esquema sanitario y comercial que busca recuperar el rol estratégico de Mendoza como centro de distribución entre el norte y el sur del país. |
 | Nota al pie | Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país. |
 
 **Fotos (2)**
@@ -294,9 +293,11 @@ No lleva fotos.
 | Bajada | Vieron cómo cuidamos el agro de Mendoza. |
 | Nota al pie | Decenas de escuelas de toda la provincia visitaron la Bio. |
 
-**Fotos**
+**Fotos (1)**
 
-No lleva fotos.
+| Orden | Miniatura | Archivo | Qué se ve |
+|---|---|---|---|
+| 1 (principal) | <img src="../public/media/12-visitas-01-480.jpg" width="140" alt="Un curso entero de estudiantes y docentes saluda desde la entrada de la Bioplanta."> | `Visitas.mp4` | Un curso entero de estudiantes y docentes saluda desde la entrada de la Bioplanta. |
 
 **Cambios:** 
 

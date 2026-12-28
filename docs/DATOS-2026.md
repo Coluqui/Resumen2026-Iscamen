@@ -151,8 +151,9 @@ Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte
 ## 15. Sitio de Producción Libre de mosca (cerezas)
 No hay cifra protagonista: se cuenta como hito.
 
-- **Texto de Franco Colucci del 28/12/2026 (el que se muestra):** una finca de Agrelo, Luján de Cuyo, es el primer Sitio de Producción Libre de mosca del Mediterráneo del Oasis Norte. Es un modelo para otras fincas de los oasis Norte y Este.
-- **70 %** del territorio mendocino ya está libre de moscas de los frutos (Franco Colucci, 28/12/2026).
+- **Qué es el SLP (se muestra desde el 28/12/2026):** certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona (sale de la Resolución 137/2026, más abajo). Es una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados (texto de Franco Colucci, 28/12/2026).
+- **Primer texto de Franco Colucci del 28/12/2026:** una finca de Agrelo, Luján de Cuyo, es el primer Sitio de Producción Libre de mosca del Mediterráneo del Oasis Norte. Es un modelo para otras fincas de los oasis Norte y Este.
+- **70 %** del territorio mendocino ya está libre de moscas de los frutos (Franco Colucci, 28/12/2026). Ya no se muestra.
 
 - La **Resolución 137/2026 de Senasa** crea las figuras de Lugar y Sitio de Producción Libre (LPL y SPL) de mosca del Mediterráneo. Permiten certificar una finca aunque esté en una zona de baja prevalencia (en Mendoza, los oasis Norte y Este).
 - ISCAMEN presentó el esquema al sector cerecero, y trabaja con Senasa, los empaques y la Cámara de Cerezas de Mendoza.
@@ -163,9 +164,12 @@ Fuentes: texto de Franco Colucci del 23/12/2026. Contrastado ese día con [la no
 ## 16. Mercados Zona Segura (pimiento fresco)
 | Dato | Cifra |
 |---|---|
-| Camiones por día que podrían salir hacia el sur del país | **Más de 100** (se muestra +100) |
+| Camiones por día que podrían salir hacia el sur del país | **Más de 100** (ya no se muestra) |
 
-⚠ Es un **potencial que estima el sector** con la ampliación del esquema, no un resultado: la placa siempre lo aclara.
+⚠ Es un **potencial que estima el sector** con la ampliación del esquema, no un resultado: si vuelve a usarse, la placa tiene que aclararlo. Franco pidió no hablar de camiones (28/12/2026).
+
+**Texto que se muestra (Franco Colucci, 28/12/2026):** sumamos nuevos productos al sistema Mercado Zona Segura, un esquema sanitario y comercial que busca recuperar el rol estratégico de Mendoza como centro de distribución entre el norte y el sur del país.
+
 Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país.
 
 Fuente: Franco Colucci, 28/12/2026.
@@ -191,13 +195,13 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 03 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
 | 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
 | 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
-| 06 | sitio-libre | SITIO LIBRE | — | cerezas 1.jpg · cerezas 2.jpg | M4 |
-| 07 | mercados | PIMIENTO FRESCO | +100 | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
+| 06 | sitio-libre | SITIO LIBRE (SLP) | — | cerezas 1.jpg · cerezas 2.jpg | M4 a todo el ancho |
+| 07 | mercados | PIMIENTO FRESCO | — | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
 | 08 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
 | 09 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
 | 10 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg | M4 |
 | 11 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
-| 12 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
+| 12 | visitas | VISITAS A BIOPLANTA | 954 | Visitas.mp4 (con autorización, según Franco, 28/12/2026) | MV |
 | 13 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
 | 14 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 + lista |
 | 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |

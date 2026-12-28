@@ -77,6 +77,7 @@
   --ratio-principal: 4 / 5;
   --ratio-secundaria: 1 / 1;
   --ratio-galeria: 3 / 4;
+  --ratio-video: 16 / 9;
   --ratio-apaisada: 3 / 2;   /* a todo el ancho, cuando la escena no entra en un cuadrado */
 
   /* Esquinas de las fotos */

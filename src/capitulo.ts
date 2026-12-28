@@ -17,7 +17,7 @@ import { prepararTarjetas } from "./secuencia";
 import type { Capitulo, Cifra, DatoLista, Medio, Ratio, TextosNavegacion } from "./tipos";
 import { ajustarCifra, ajustarTitulo } from "./titulo-cuadro";
 import { crearTrivia } from "./trivia";
-import { crearVideo, esVideo } from "./video";
+import { crearVideo } from "./video";
 
 export type EstadoCapitulo = "velado" | "descubierto" | "secuencia";
 
@@ -57,6 +57,7 @@ const RATIO_CSS: Record<Ratio, string> = {
   "1:1": "var(--ratio-secundaria)",
   "3:4": "var(--ratio-galeria)",
   "3:2": "var(--ratio-apaisada)",
+  "16:9": "var(--ratio-video)",
 };
 
 function elemento<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase: string, texto?: string): HTMLElementTagNameMap[K] {
@@ -243,6 +244,8 @@ function crearReservado(marco: HTMLElement, icono?: string): HTMLElement {
 function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta", icono?: string): HTMLElement {
   const marco = elemento("div", `medio medio--${rol}`);
   marco.style.setProperty("--medio-ratio", RATIO_CSS[medio.ratio]);
+  // Una escena ancha no pasa a cuadrada en pantallas chicas: perdería los costados.
+  marco.toggleAttribute("data-ancha", medio.ratio === "3:2" || medio.ratio === "16:9");
   // La principal se queda con el panel y su foto se desplaza adentro; la secundaria se adelanta entera.
   if (rol === "secundaria") marco.dataset.capa = "secundaria";
   if (!medio.archivo) return crearReservado(marco, icono);
@@ -251,6 +254,8 @@ function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta", i
   if (real) {
     foto.style.backgroundImage = `url("${real.placeholder}")`;
     foto.append(real.imagen);
+    // El video va sobre su primer cuadro, que es una foto como las demás: se ve hasta que arranca.
+    if (real.video) foto.append(crearVideo(real.video));
     // Si el marco es más bajo que la foto (1:1 en pantallas chicas), se conserva el foco.
     if (medio.completa) {
       marco.classList.add("medio--completa");
@@ -265,7 +270,6 @@ function crearMedio(medio: Medio, rol: "principal" | "secundaria" | "tarjeta", i
   // La completa no tiene de dónde correrse: se queda con su marco.
   if (rol !== "secundaria" && !medio.completa) foto.dataset.capa = "foto-marco";
   marco.append(foto);
-  if (esVideo(medio.archivo)) marco.append(crearVideo(medio.archivo));
   return marco;
 }
 
