@@ -222,7 +222,7 @@ export function iniciarOnboarding(opciones: OpcionesOnboarding): Onboarding {
         { scale: 1, opacity: 1, duration: leerDuracion("--d-transicion"), ease: "iscaOut", clearProps: "transform,opacity" },
         0,
       )
-      .fromTo(panel.querySelectorAll(".titulo__linea"), desde, { ...hasta, stagger: leerDuracion("--stagger") }, 0.2)
+      .fromTo(panel.querySelectorAll(".antetitulo, .titulo__linea"), desde, { ...hasta, stagger: leerDuracion("--stagger") }, 0.2)
       .fromTo(panel.querySelectorAll(".bajada"), desde, hasta, 0.5)
       .fromTo(panel.querySelectorAll(".medios"), desde, hasta, 0.6);
   }

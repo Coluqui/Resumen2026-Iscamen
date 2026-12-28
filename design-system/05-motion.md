@@ -92,7 +92,7 @@ Las duraciones se leen siempre con `leerDuracion()` de `src/tokens.ts`: el build
 | Opciones (Biocontenedores) | Hay un solo intento. Al acertar, la elegida pasa a verde, las demás se funden (`--d-salida`) y a los 350 ms la placa se descubre sola. Si no era, la elegida pasa a rojo y se mueve 4 px a los costados (`--d-micro`), la correcta se marca en verde y a los 1,6 s la placa se descubre igual. En los dos casos, el número correcto viaja hasta el lugar de la cifra (`--d-transicion`, ease-in-out), mientras corre la coreografía de siempre. Un tap afuera hace latir las opciones una vez; el siguiente avanza: el juego nunca obliga |
 | Hover | Solo dentro de `@media (hover: hover) and (pointer: fine)` |
 
-Reglas: nunca animar desde `scale(0)`, nada de ease-in en la interfaz y microinteracciones de 250 ms o menos.
+Reglas: nunca animar desde `scale(0)` (salvo el círculo de la intro, §10), nada de ease-in en la interfaz y microinteracciones de 250 ms o menos.
 
 ## 8. Movimiento reducido (`prefers-reduced-motion: reduce`)
 - Sin parallax ni morph. El cambio de capítulo es un fundido de 150 ms y los capítulos se muestran ya descubiertos (el tap solo navega). Los dos juegos siguen: la respuesta aparece de una (si no acertó, después de los 1,6 s para leer cuál era).
@@ -104,3 +104,17 @@ Reglas: nunca animar desde `scale(0)`, nada de ease-in en la interfaz y microint
 - En el DOM se mantienen montados solo el capítulo actual y sus dos vecinos; el resto queda con `content-visibility: hidden`.
 - Los filtros SVG (granulado) son estáticos y nunca se animan.
 - El contenedor de capítulos usa `touch-action: none` y los gestos los maneja GSAP. Excepción: el slider usa su propio `touch-action`.
+
+## 10. Intro: la pantalla de carga (pedido de Franco, 28/12/2026)
+Sale cada vez que se entra por la portada. Un enlace directo a un capítulo va sin intro.
+
+| t (ms) | Qué pasa |
+|---|---|
+| 0 | Un círculo verde aparece en el centro con un rebote (`elastic.out`, 750 ms) |
+| 750 | Crece hasta llenar la pantalla (650 ms, `iscaInOut`) |
+| 1150 | Se revela el logo vertical en blanco, sin bajada (`--logo-intro`): el anillo, las hojas desde el tallo y las letras de ISCAMEN, que suben de a una |
+| 2700 | El logo se va y el verde se achica hasta el lugar de la mancha (`--d-transicion`), mientras entra la portada |
+
+- Las fuentes y la foto de la portada se cargan mientras tanto. Si tardan, el logo queda quieto hasta que estén (la foto se espera 1,5 s como máximo).
+- Un toque o una tecla la adelantan, y no pasan a la portada.
+- **Movimiento reducido:** la pantalla verde con el logo quieto, y un fundido.

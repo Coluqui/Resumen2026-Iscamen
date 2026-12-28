@@ -46,6 +46,7 @@ El contenido vive en `contenido/contenido.json`. Para cambiar textos o cifras no
 
 ## 6. Requisitos funcionales
 **Debe (v1)**
+- Intro que funciona como pantalla de carga: el verde llena la pantalla, se revela el logo y pasa sola a la portada (ver `design-system/05-motion.md` §10).
 - Navegación horizontal entre capítulos: tap para avanzar y swipe para volver, con parallax horizontal (GSAP Draggable + Inertia).
 - Descubrimiento por tap en cada capítulo (el primer tap descubre y los siguientes navegan).
 - Teclado (← →, Enter) y rueda o trackpad en escritorio (GSAP Observer).

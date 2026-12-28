@@ -69,9 +69,12 @@ function cargar(panel: HTMLElement | undefined, urgente = false): Promise<unknow
   return Promise.all(esperas);
 }
 
-export function cargarFotos(paneles: HTMLElement[], actual: number): void {
-  void cargar(paneles[actual], true).then(() => {
+/** Devuelve cuándo llegaron las del capítulo actual. */
+export function cargarFotos(paneles: HTMLElement[], actual: number): Promise<unknown> {
+  const actuales = cargar(paneles[actual], true);
+  void actuales.then(() => {
     void cargar(paneles[actual + 1]);
     void cargar(paneles[actual - 1]);
   });
+  return actuales;
 }

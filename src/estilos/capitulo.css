@@ -75,17 +75,16 @@
   flex: none;
 }
 
-/* El logo de la portada va en el lugar del rótulo. */
-.logo {
+/* El texto chico de la portada va en el lugar del rótulo, cerca del título que presenta. */
+.antetitulo {
   grid-row: 1;
-  /* Área de resguardo: el título no se le pega ni con el ritmo compacto. */
-  margin-bottom: var(--s-4);
-  color: var(--c-verde);
+  font-weight: var(--w-light);
+  font-size: var(--t-bajada);
+  line-height: var(--lh-bajada);
 }
 
-.logo svg {
-  width: var(--logo-portada);
-  height: auto;
+.antetitulo ~ .titulo {
+  margin-top: var(--s-3);
 }
 
 /* ---------- [02] Disparador (en "descubierto" queda arriba como antetítulo) ---------- */
@@ -131,6 +130,11 @@
 
 .titulo__linea--destacada {
   color: var(--c-verde-claro);
+}
+
+/* La cifra como un renglón más del título. */
+.titulo__linea--cifra {
+  color: var(--c-verde);
 }
 
 .titulo__texto {

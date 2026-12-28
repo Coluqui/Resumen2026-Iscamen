@@ -8,7 +8,6 @@ import { gsap } from "gsap";
 
 import { crearAdivina } from "./adivina";
 import { formatearCifra } from "./contador";
-import logoIscamen from "./logos/iscamen-horizontal.svg?raw";
 import logoIscamenVertical from "./logos/iscamen-vertical.svg?raw";
 import logoMendoza from "./logos/mendoza-vertical.svg?raw";
 import { type AnclaMancha, medirAncla, medirAnclaVelada } from "./manchas";
@@ -90,11 +89,11 @@ function crearRotulo(capitulo: Capitulo): HTMLElement {
   return rotulo;
 }
 
-/** Logos por el nombre que usa contenido.json. En línea: los de ISCAMEN toman el verde del token; el de Mendoza trae sus colores. */
-const LOGOS: Record<string, string> = { iscamen: logoIscamen, "iscamen-vertical": logoIscamenVertical, "mendoza-vertical": logoMendoza };
+/** Logos por el nombre que usa contenido.json. En línea: el de ISCAMEN toma el verde del token; el de Mendoza trae sus colores. */
+const LOGOS: Record<string, string> = { "iscamen-vertical": logoIscamenVertical, "mendoza-vertical": logoMendoza };
 
-function crearLogos(nombres: string[], enCierre = false): HTMLElement {
-  const logos = elemento("div", `logo${enCierre ? " logo--cierre" : ""}`);
+function crearLogos(nombres: string[]): HTMLElement {
+  const logos = elemento("div", "logo logo--cierre");
   logos.innerHTML = nombres.map((nombre) => LOGOS[nombre] ?? "").join("");
   return logos;
 }
@@ -183,11 +182,18 @@ function crearAcciones(capitulo: Capitulo): HTMLElement {
   return acciones;
 }
 
+/** El título como se lee: si la cifra es uno de sus renglones, va incluida. */
+export function textoTitulo({ titulo, cifra }: Capitulo): string | undefined {
+  const lineas = [...(titulo?.lineas ?? [])];
+  if (titulo?.cifraEn !== undefined && cifra) lineas.splice(titulo.cifraEn, 0, formatearCifra(cifra));
+  return lineas.join(" ") || undefined;
+}
+
 function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
   const titulo = elemento(capitulo.tipo === "portada" ? "h1" : "h2", "titulo");
   titulo.id = id;
   // Las líneas son bloques: sin esto, el lector de pantalla las lee pegadas.
-  if (capitulo.titulo) titulo.setAttribute("aria-label", capitulo.titulo.lineas.join(" "));
+  if (capitulo.titulo) titulo.setAttribute("aria-label", textoTitulo(capitulo) ?? "");
   capitulo.titulo?.lineas.forEach((texto, i) => {
     const protagonista = i === capitulo.titulo?.protagonista;
     const linea = elemento("span", `titulo__linea${protagonista ? " titulo__linea--protagonista" : ""}`);
@@ -195,14 +201,24 @@ function crearTitulo(capitulo: Capitulo, id: string): HTMLElement {
     linea.append(elemento("span", "titulo__texto", texto));
     titulo.append(linea);
   });
+  const lugar = capitulo.titulo?.cifraEn;
+  if (lugar !== undefined && capitulo.cifra) {
+    const linea = elemento("span", "titulo__linea titulo__linea--cifra");
+    linea.append(crearValor(capitulo.cifra, "titulo__texto cifra__valor"));
+    titulo.insertBefore(linea, titulo.children[lugar] ?? null);
+  }
   return titulo;
+}
+
+function crearValor(cifra: Cifra, clase: string): HTMLElement {
+  const dato = elemento("data", clase, formatearCifra(cifra));
+  dato.value = String(cifra.valor);
+  return dato;
 }
 
 function crearCifra(cifra: Cifra): HTMLElement {
   const contenedor = elemento("p", "cifra");
-  const dato = elemento("data", "cifra__valor", formatearCifra(cifra));
-  dato.value = String(cifra.valor);
-  contenedor.append(dato);
+  contenedor.append(crearValor(cifra, "cifra__valor"));
   return contenedor;
 }
 
@@ -295,7 +311,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
 
   const contenido = elemento("div", "capitulo__contenido");
   if (capitulo.rotulo) contenido.append(crearRotulo(capitulo));
-  if (capitulo.logos && capitulo.tipo === "portada") contenido.append(crearLogos(capitulo.logos));
+  if (capitulo.antetitulo) contenido.append(elemento("p", "antetitulo", capitulo.antetitulo));
   if (capitulo.slider) {
     const idSlider = `${panel.id}-slider`;
     contenido.append(crearPregunta(capitulo.disparador ?? "", idSlider), crearAdivina(capitulo.slider, idSlider));
@@ -308,7 +324,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
     contenido.append(crearTitulo(capitulo, idTitulo));
     panel.setAttribute("aria-labelledby", idTitulo);
   }
-  if (capitulo.cifra) contenido.append(crearCifra(capitulo.cifra));
+  if (capitulo.cifra && capitulo.titulo?.cifraEn === undefined) contenido.append(crearCifra(capitulo.cifra));
   contenido.append(elemento("p", "bajada", capitulo.bajada));
   if (capitulo.apoyo) contenido.append(crearApoyo(capitulo.apoyo));
   if (capitulo.datos) contenido.append(crearDatos(capitulo.datos));
@@ -325,7 +341,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   }
   if (capitulo.nota) contenido.append(elemento("p", "nota", capitulo.nota));
   if (capitulo.tipo === "cierre") {
-    if (capitulo.logos) contenido.append(crearLogos(capitulo.logos, true));
+    if (capitulo.logos) contenido.append(crearLogos(capitulo.logos));
     contenido.append(crearAcciones(capitulo));
   }
 
@@ -425,7 +441,8 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
 
   const contenido = panel.querySelector<HTMLElement>(".capitulo__contenido");
   const titulo = panel.querySelector<HTMLElement>(".titulo");
-  const cifra = panel.querySelector<HTMLElement>(".cifra__valor");
+  // Dentro del título, la cifra es una línea más del cuadro invisible.
+  const cifra = panel.querySelector<HTMLElement>(".cifra > .cifra__valor");
   const principal = panel.querySelector<HTMLElement>(".medio--principal");
   if (!contenido) throw new Error("capitulo.ts: el panel no tiene .capitulo__contenido");
   // Se mide todo en su lugar definitivo.

@@ -26,6 +26,7 @@
   --f-titulo: "Bebas Neue", Impact, sans-serif;
   --f-cuerpo: "Rubik", system-ui, sans-serif;
 
+  --w-light: 300;            /* solo el texto chico de la portada */
   --w-regular: 400;
   --w-medium: 500;
   --w-semibold: 600;
@@ -108,7 +109,7 @@
   --cierre-columna: min(72%, 32svh);  /* ancho de la frase y la bajada, centradas */
 
   /* Logo */
-  --logo-portada: 200px;  /* ancho del logo horizontal en la portada */
+  --logo-intro: min(52vw, 32svh, 260px);  /* ancho del logo vertical, en blanco, en la intro */
   --logo-cierre: min(120px, 15svh);   /* ancho del logo vertical en el cierre */
   --logo-mendoza: min(58px, 7.25svh);   /* ancho del de Mendoza: más angosto, para que los dos pesen parecido */
 

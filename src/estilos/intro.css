@@ -1,0 +1,53 @@
+/* Intro (05-motion.md §10): la única pantalla en verde completo, por pedido de Franco (28/12/2026). */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--c-fondo);
+  cursor: pointer;
+}
+
+/* Más ancho que la diagonal de cualquier pantalla (1,42 veces el lado largo): con escala 1, la llena. */
+.intro__circulo {
+  position: absolute;
+  top: calc(50% - 71vmax);
+  left: calc(50% - 71vmax);
+  width: 142vmax;
+  height: 142vmax;
+  border-radius: 50%;
+  background: var(--c-verde);
+}
+
+.intro__logo {
+  position: relative;
+  width: var(--logo-intro);
+  color: var(--c-blanco);
+}
+
+/* El borde del dibujo recorta las letras mientras suben. */
+.intro__logo svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* Ya se ve la portada por detrás, y los toques le llegan a ella. */
+.intro--saliendo {
+  background: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro--saliendo {
+    background: var(--c-verde);
+  }
+
+  .intro__circulo {
+    display: none;
+  }
+}

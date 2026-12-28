@@ -98,7 +98,7 @@ interface EstadoMancha {
 
 const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function indiceDesdeURL(total: number): number {
+export function indiceDesdeURL(total: number): number {
   const coincidencia = /^#capitulo-(\d+)$/.exec(location.hash);
   const indice = coincidencia ? Number(coincidencia[1]) : 0;
   return indice >= 0 && indice < total ? indice : 0;

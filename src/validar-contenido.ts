@@ -124,7 +124,7 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
   if (capitulo.tipo !== undefined && !esUnoDe(TIPOS, capitulo.tipo)) {
     errores.push(`${donde}: tipo "${String(capitulo.tipo)}" no es uno de ${TIPOS.join(", ")} (o se omite)`);
   }
-  for (const clave of ["numero", "rotulo", "icono", "disparador", "nota", "apoyo"] as const) {
+  for (const clave of ["numero", "rotulo", "icono", "disparador", "nota", "apoyo", "antetitulo"] as const) {
     if (capitulo[clave] !== undefined && !esTexto(capitulo[clave])) {
       errores.push(`${donde}.${clave}: tiene que ser texto`);
     }
@@ -151,6 +151,10 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
       errores.push(`${donde}: titulo.protagonista no apunta a ninguna línea`);
     } else if (titulo?.destacada !== undefined && !(Number(titulo.destacada) in lineas)) {
       errores.push(`${donde}: titulo.destacada no apunta a ninguna línea`);
+    } else if (titulo?.cifraEn !== undefined) {
+      const lugar = titulo.cifraEn;
+      if (!Number.isInteger(lugar) || (lugar as number) < 0 || (lugar as number) > lineas.length) errores.push(`${donde}: titulo.cifraEn tiene que ser un lugar entre las líneas`);
+      if (capitulo.cifra === undefined) errores.push(`${donde}: titulo.cifraEn necesita una cifra`);
     }
   }
 
@@ -173,8 +177,8 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
   if (capitulo.logos !== undefined) {
     if (!Array.isArray(capitulo.logos) || capitulo.logos.length === 0 || !capitulo.logos.every(esTexto)) {
       errores.push(`${donde}.logos: tiene que ser una lista de textos, no vacía`);
-    } else if (capitulo.tipo !== "cierre" && capitulo.tipo !== "portada") {
-      errores.push(`${donde}.logos: el logo va solo en la portada y en el cierre`);
+    } else if (capitulo.tipo !== "cierre") {
+      errores.push(`${donde}.logos: el logo va solo en el cierre (y en la intro)`);
     }
   }
 

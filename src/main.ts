@@ -6,6 +6,7 @@ import "./estilos/variantes.css";
 import "./estilos/navegacion.css";
 import "./estilos/onboarding.css";
 import "./estilos/especiales.css";
+import "./estilos/intro.css";
 
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -15,7 +16,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 import { Observer } from "gsap/Observer";
 
 import datos from "../contenido/contenido.json";
-import { ajustarCapitulo, renderizarCapitulo } from "./capitulo";
+import { ajustarCapitulo, renderizarCapitulo, textoTitulo } from "./capitulo";
 import { prepararLogo } from "./cierre";
 import { iniciarCompartir } from "./compartir";
 import { formatearCifra } from "./contador";
@@ -23,10 +24,11 @@ import { registrarCurvas } from "./curvas";
 import { iniciarDescubrimiento } from "./descubrimiento";
 import sprite from "./iconos/sprite.svg?raw";
 import { crearIndicador } from "./indicador";
+import { iniciarIntro } from "./intro";
 import { anchoBase, configurarMancha, crearMancha, trazadoMancha } from "./manchas";
 import { cargarFotos, medirFotos } from "./medios";
-import { iniciarNavegacion, type Navegacion } from "./navegacion";
-import { crearIcono, iniciarOnboarding } from "./onboarding";
+import { indiceDesdeURL, iniciarNavegacion, type Navegacion } from "./navegacion";
+import { crearIcono, iniciarOnboarding, type Onboarding } from "./onboarding";
 import { iniciarPresionado } from "./presionar";
 import { olvidarCapas } from "./parallax";
 import type { Capitulo } from "./tipos";
@@ -46,6 +48,8 @@ const REDUCIDO = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Espera entre el último resize y el recálculo del layout. */
 const ESPERA_RESIZE_MS = 150;
+/** Cuánto espera la intro, como máximo, a que llegue la foto de la portada. */
+const ESPERA_FOTO_MS = 1500;
 
 function conEspera(funcion: () => void, ms: number): () => void {
   let temporizador = 0;
@@ -63,14 +67,14 @@ function conCifra(capitulo: Capitulo): Capitulo {
 }
 
 function nombreDe(capitulo: Capitulo): string {
-  return capitulo.rotulo ?? capitulo.titulo?.lineas.join(" ") ?? "";
+  return capitulo.rotulo ?? textoTitulo(capitulo) ?? "";
 }
 
 /** Lo que se lee en voz alta al descubrir: el título, la cifra y la bajada. */
 function resumenDe(capitulo: Capitulo): string {
-  const cifra = capitulo.cifra && formatearCifra(capitulo.cifra);
+  const cifra = capitulo.cifra && capitulo.titulo?.cifraEn === undefined && formatearCifra(capitulo.cifra);
   const datos = capitulo.datos?.map((dato) => `${formatearCifra(dato)} ${dato.etiqueta}`).join(", ");
-  return [capitulo.titulo?.lineas.join(" "), cifra, capitulo.bajada, datos].filter(Boolean).join(". ");
+  return [textoTitulo(capitulo), cifra, capitulo.bajada, datos].filter(Boolean).join(". ");
 }
 
 function boton(clase: string, texto: string, alTocar: () => void): HTMLButtonElement {
@@ -92,6 +96,9 @@ async function arrancar(): Promise<void> {
 
   const capitulos = contenido.capitulos.map(conCifra);
   const total = capitulos.length;
+
+  // La pantalla de carga, solo al entrar por la portada: un enlace a un capítulo va directo.
+  const intro = indiceDesdeURL(total) === 0 ? iniciarIntro(app) : null;
 
   const mancha = crearMancha();
   const pista = Object.assign(document.createElement("div"), { className: "pista" });
@@ -134,6 +141,7 @@ async function arrancar(): Promise<void> {
   const trazados = capitulos.map((capitulo, i) => trazadoMancha(i, capitulo.columna));
   // Se arma antes que la navegación, que necesita saber qué está velado; solo la llama al tocar.
   let navegacion: Navegacion | undefined;
+  let onboarding: Onboarding | undefined;
   const descubrimiento = iniciarDescubrimiento({
     paneles,
     capitulos,
@@ -141,7 +149,7 @@ async function arrancar(): Promise<void> {
     abrirMancha: (indice) => navegacion?.abrirMancha(indice),
     completarMancha: () => navegacion?.completarMancha(),
     alDescubrir: (indice) => {
-      onboarding.alDescubrir();
+      onboarding?.alDescubrir();
       const dijiste = capitulos[indice].slider && paneles[indice].querySelector(".adivina__valor")?.textContent;
       anuncio.textContent = [dijiste, resumenDe(capitulos[indice])].filter(Boolean).join(". ");
       actualizarVideos(paneles, indice);
@@ -178,7 +186,10 @@ async function arrancar(): Promise<void> {
       .to(app, { opacity: 1, ...comun, duration: leerDuracion("--d-entrada"), clearProps: "opacity" });
   });
 
-  await cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .disparador, .titulo__texto, .cifra__valor, .trivia__opcion, .bajada, .nota, .adivina__valor"));
+  const fuentes = cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .antetitulo, .disparador, .titulo__texto, .cifra__valor, .trivia__opcion, .bajada, .nota, .adivina__valor"));
+
+  // Mientras se ve el logo se cargan las fuentes; con el logo quieto, se mide todo.
+  await Promise.all([fuentes, intro?.mostrada]);
 
   // En los extremos la flecha se apaga, pero sigue enfocable para no perder el foco.
   const marcarExtremos = (indice: number) => {
@@ -195,16 +206,16 @@ async function arrancar(): Promise<void> {
     velado: descubrimiento.velado,
     ...medir(),
     alCambiar: (indice) => {
-      cargarFotos(paneles, indice);
+      void cargarFotos(paneles, indice);
       marcarExtremos(indice);
-      onboarding.alCambiar();
+      onboarding?.alCambiar();
       anuncio.textContent = textos.anuncio
         .replace("{n}", String(indice + 1))
         .replace("{total}", String(total))
         .replace("{nombre}", nombreDe(capitulos[indice]));
     },
     alLlegar: (indice) => {
-      onboarding.alLlegar(indice);
+      onboarding?.alLlegar(indice);
       if (indice === total - 1) entrarLogo();
       actualizarVideos(paneles, indice);
     },
@@ -214,11 +225,17 @@ async function arrancar(): Promise<void> {
     },
   });
   marcarExtremos(navegacion.actual());
-  cargarFotos(paneles, navegacion.actual());
+  const foto = cargarFotos(paneles, navegacion.actual());
   if (navegacion.actual() === total - 1) entrarLogo();
   actualizarVideos(paneles, navegacion.actual());
 
-  const onboarding = iniciarOnboarding({
+  if (intro) {
+    // Con mala señal no se queda esperando la foto.
+    await Promise.race([foto, new Promise((seguir) => setTimeout(seguir, ESPERA_FOTO_MS))]);
+    intro.salir(mancha.svg.getBoundingClientRect());
+  }
+
+  onboarding = iniciarOnboarding({
     escena: app,
     paneles,
     mancha: mancha.svg,
@@ -232,7 +249,7 @@ async function arrancar(): Promise<void> {
   const reajustar = () => {
     navegacion?.reconstruir(medir());
     // Al girar o agrandar la pantalla puede aparecer una secundaria que antes no entraba.
-    if (navegacion) cargarFotos(paneles, navegacion.actual());
+    if (navegacion) void cargarFotos(paneles, navegacion.actual());
   };
   window.addEventListener("resize", conEspera(reajustar, ESPERA_RESIZE_MS));
   // Si una fuente termina de cargar más tarde, las medidas cambian.

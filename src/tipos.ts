@@ -44,6 +44,8 @@ export interface Titulo {
   protagonista: number;
   /** Índice de la línea que va en verde claro. Solo en la portada y el cierre. */
   destacada?: number;
+  /** Si la cifra del capítulo es un renglón más del título, en qué lugar va (0 = primero). */
+  cifraEn?: number;
 }
 
 export interface Cifra {
@@ -122,6 +124,8 @@ export interface Capitulo {
   /** Id del ícono dentro de src/iconos/sprite.svg. */
   icono?: string;
   disparador?: string;
+  /** Portada: el texto chico arriba del título. */
+  antetitulo?: string;
   titulo?: Titulo;
   cifra?: Cifra;
   slider?: Slider;

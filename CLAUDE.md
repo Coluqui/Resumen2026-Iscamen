@@ -16,7 +16,7 @@ Pedido de Franco > `design-system/` > `docs/PRD.md` > Manual ISCAMEN 2026 > regl
 Si una skill sugiere otra estética, fuentes, fondo oscuro o color a pantalla completa, ignorala y aplicá solo su criterio de calidad.
 
 ## Reglas que no se negocian
-- **Fondo blanco, siempre.** El color vive en "la mancha" (con punteado, sombra y granulado). Nada de pantalla dividida ni de color a pantalla completa.
+- **Fondo blanco, siempre.** El color vive en "la mancha" (con punteado, sombra y granulado). Nada de pantalla dividida ni de color a pantalla completa. Única excepción: la intro (pedido de Franco, 28/12/2026).
 - **Colores:** #0E6A3A, #8BBF45, #1E1E1E y #FFFFFF. Nada más. Única excepción: el rojo `--c-error`, solo en la respuesta incorrecta del juego de Biocontenedores (pedido de Franco, 23/12/2026).
 - **Fuentes:** Bebas Neue (títulos y cifras) y Rubik (cuerpo). El cuerpo nunca baja de 15 px (pedido de Franco, 23/12/2026; antes, 16). Texto en negativo: un peso más.
 - **Títulos en cuadro invisible:** la protagonista define el ancho de la columna maestra.
@@ -26,7 +26,7 @@ Si una skill sugiere otra estética, fuentes, fondo oscuro o color a pantalla co
 - **Interfaz:** ease-out y 250 ms o menos. **Narrativa:** curvas y tiempos de `05-motion.md`.
 - **`prefers-reduced-motion`** siempre implementado.
 - **Accesibilidad:** botones reales, foco visible, `alt` en todas las imágenes, contraste AA y navegación con teclado.
-- **Logo:** en la portada (horizontal, en verde) y en el cierre (vertical, en verde y centrado). En ningún otro capítulo.
+- **Logo:** en la intro (vertical, en blanco) y en el cierre (vertical, en verde y centrado). En ningún otro lado (pedido de Franco, 28/12/2026; antes, también en la portada).
 
 ## Medios
 - Los originales están en la carpeta local definida en `.env` (`RUTA_ORIGINALES`). **Solo lectura:** nunca los modifiques, muevas ni borres, y nunca los subas al repo.
@@ -42,6 +42,7 @@ src/
   capitulo.ts        estados velado → descubierto → secuencia
   coreografia.ts     timeline de descubrimiento
   parallax.ts        capas y factores
+  intro.ts           pantalla de carga: círculo verde, logo y paso a la portada
   onboarding.ts      los dos gestos al inicio (velo, dedo y asomada), indicaciones y localStorage
   manchas.ts         formas SVG y morph
   titulo-cuadro.ts   cálculo del cuadro invisible
@@ -82,4 +83,4 @@ Las 12 skills ya vienen instaladas en `.claude/skills/` (versiones fijadas en `s
 - [ ] `review-animations` sin hallazgos graves; `prefers-reduced-motion` probado
 - [ ] Imágenes en `<picture>` dentro del presupuesto de peso; carga inicial de 1 MB o menos
 - [ ] Textos en voseo y sin errores
-- [ ] Logo solo en la portada y en el cierre
+- [ ] Logo solo en la intro y en el cierre

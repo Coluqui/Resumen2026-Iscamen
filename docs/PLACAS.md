@@ -34,9 +34,9 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 
 | Campo | Contenido |
 |---|---|
-| Título | RESUMEN / 2026 |
+| Texto arriba del título | Resumen/Wrapped |
+| Título | NUESTRO / 2026 |
 | Bajada | Ciencia y tecnología aplicadas para cuidar de Mendoza. |
-| Logo | ISCAMEN horizontal |
 | Indicación | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha |
 
 **Fotos (1)**
@@ -244,9 +244,9 @@ No lleva fotos.
 | Campo | Contenido |
 |---|---|
 | Pregunta | Junto a diversos municipios cuidamos los espacios verdes con insectos benéficos. ¿Cómo lo hicimos? |
-| Título | CONTROLADORES / CRISOPAS |
+| Título | LIBERANDO / 472.000 / CRISOPAS |
 | Cifra | **472.000** |
-| Bajada | En plazas de Capital, San Martín y Godoy Cruz. |
+| Bajada | En plazas de Capital, San Martín y Godoy Cruz. Un enemigo natural de plagas. |
 | Nota al pie | Cuidar los espacios de encuentro con técnicas sostenibles. |
 
 **Fotos (3)**

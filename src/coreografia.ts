@@ -129,7 +129,8 @@ export function crearCoreografia(panel: HTMLElement, capitulo: Capitulo, trazado
         0,
       );
   } else if (cifra && capitulo.cifra) {
-    entrar([cifra], T.cifra);
+    // Dentro del título entra con su renglón.
+    if (capitulo.titulo?.cifraEn === undefined) entrar([cifra], T.cifra);
     tl.add(animarCifra(cifra, capitulo.cifra, DURACION.cifra), T.cifra);
   }
 

@@ -10,7 +10,7 @@
 | `--c-blanco` | #FFFFFF | **Fondo, siempre** |
 
 - El color **nunca va plano**: lleva punteado, sombra desplazada (4–6 px) y granulado suave.
-- **Prohibido:** pantalla dividida, color a pantalla completa y fondo granulado invasivo.
+- **Prohibido:** pantalla dividida, color a pantalla completa y fondo granulado invasivo. Única excepción: la intro, en verde pleno mientras se ve el logo (pedido de Franco, 28/12/2026; ver `05-motion.md` §10).
 - Los colores del Gobierno de Mendoza (azul, celeste y dorado) solo aparecen dentro de su logo.
 
 ## La mancha
@@ -29,6 +29,7 @@ Es el recurso protagonista. Una forma orgánica de color que vive detrás del co
 | Rótulo de capítulo | `--t-rotulo` | Bebas Neue | 18 px, tracking +0.08em, mayúsculas |
 | Conector ("DE", "Y") | `--t-conector` | Bebas Neue | 28 px, verde claro, filete arriba |
 | Bajada | `--t-bajada` | Rubik Medium | 18 / 26 |
+| Antetítulo de la portada | `--t-bajada` | Rubik Light | 18 / 26 (solo ahí) |
 | Cuerpo | `--t-cuerpo` | Rubik Regular | 15 / 22 (piso) |
 | Fuente del dato / epígrafe | `--t-nota` | Rubik Regular | 14 / 20 (única excepción) |
 
