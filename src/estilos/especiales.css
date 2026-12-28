@@ -314,14 +314,14 @@
   border-radius: 50%;
 }
 
-/* Al presionar se hunde: el relieve hacia adentro aparece con opacity. */
+/* Al presionar se invierten los colores: fondo verde e ícono blanco. Entra al instante, para que se
+   vea hasta en un toque corto, y se va suave. data-presionado lo pone presionar.ts. */
 .redondo::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--relieve-superficie);
-  box-shadow: var(--relieve-adentro);
+  background: var(--c-verde);
   opacity: 0;
   transition: opacity var(--d-micro) var(--ease-out);
 }
@@ -331,12 +331,14 @@
   z-index: 1;
 }
 
-.redondo:active {
+.redondo:is(:active, [data-presionado]) {
+  color: var(--c-blanco);
   transform: scale(0.97);
 }
 
-.redondo:active::after {
+.redondo:is(:active, [data-presionado])::after {
   opacity: 1;
+  transition: none;
 }
 
 .redondo .icono {
@@ -391,7 +393,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .redondo:active {
+  .redondo:is(:active, [data-presionado]) {
     transform: none;
   }
 }

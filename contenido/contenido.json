@@ -9,9 +9,11 @@
   },
   "onboarding": {
     "avanzar": { "mobile": "TOCÁ PARA EMPEZAR", "escritorio": "HACÉ CLIC PARA EMPEZAR" },
-    "avanzarSub": { "mobile": "para volver, deslizá a la derecha", "escritorio": "o usá las flechas" },
     "avanzarCorto": { "mobile": "TOCÁ PARA AVANZAR", "escritorio": "HACÉ CLIC PARA AVANZAR" },
-    "volver": { "mobile": "DESLIZÁ PARA VOLVER", "escritorio": "ARRASTRÁ PARA VOLVER" },
+    "tocar": { "mobile": "TOCÁ LA PANTALLA", "escritorio": "HACÉ CLIC" },
+    "tocarSub": { "mobile": "para avanzar", "escritorio": "para avanzar" },
+    "volver": { "mobile": "DESLIZÁ EL DEDO", "escritorio": "ARRASTRÁ" },
+    "volverSub": { "mobile": "hacia la derecha, para volver", "escritorio": "hacia la derecha, para volver" },
     "lector": "Resumen en {n} capítulos. Tocá para descubrir y avanzar, y deslizá hacia la derecha para volver. También podés usar las flechas."
   },
   "navegacion": {
@@ -127,7 +129,7 @@
       "columna": "3-izquierda",
       "variante": "M1",
       "medios": [
-        { "archivo": "", "ratio": "4:5", "alt": "" }
+        { "archivo": "Adulto frio 1.jpg", "ratio": "4:5", "recorte": [0, 0.26, 1, 0.5], "foco": [0.5, 0.42], "alt": "Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero." }
       ]
     },
     {
@@ -263,8 +265,10 @@
       ],
       "nota": "Cuidar los accesos protege la producción de Mendoza del ingreso de plagas.",
       "columna": "3-izquierda",
-      "variante": "M1",
+      "variante": "M4",
       "medios": [
+        { "archivo": "Barreas 1.jpg", "ratio": "4:5", "foco": [0.6, 0.12], "alt": "Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones." },
+        { "archivo": "barreras 2.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión." },
         { "archivo": "mercado 1.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Dos personas descargan bolsas y cajones de verdura de una camioneta." }
       ]
     },
@@ -273,14 +277,16 @@
       "numero": "14",
       "rotulo": "CARPOCAPSA Y GRAFOLITA",
       "icono": "ic-polilla",
-      "disparador": "Brindamos herramientas de valor para el control de plagas como carpocapsa y grafolita. ¿Cómo?",
+      "disparador": "Carpocapsa y grafolita son dos polillas que dañan la fruta. ¿Cómo ayudamos a controlarlas?",
       "titulo": { "lineas": ["MONITOREO", "CONTINUO"], "protagonista": 0 },
       "cifra": { "valor": 588, "prefijo": "", "sufijo": "", "aConfirmar": false },
-      "bajada": "Trampas instaladas, con monitoreo semanal.",
+      "bajada": "Trampas que revisamos todas las semanas.",
       "datos": [
-        { "valor": 9800, "prefijo": "+", "sufijo": "", "aConfirmar": false, "etiqueta": "registros analizados: información clave para aplicaciones más eficientes en lo técnico, económico y ambiental" }
+        { "valor": 267, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en frutales de carozo" },
+        { "valor": 195, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en nogales" },
+        { "valor": 126, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en frutales de pepita" }
       ],
-      "nota": "Producciones de carozo, pepita y nogales.",
+      "nota": "Con +9.800 registros analizados, avisamos cuándo conviene aplicar: ahorra costos y cuida el ambiente.",
       "columna": "3-derecha",
       "variante": "M0",
       "medios": []

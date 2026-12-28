@@ -27,6 +27,7 @@ import { anchoBase, configurarMancha, crearMancha, trazadoMancha } from "./manch
 import { cargarFotos, medirFotos } from "./medios";
 import { iniciarNavegacion, type Navegacion } from "./navegacion";
 import { crearIcono, iniciarOnboarding } from "./onboarding";
+import { iniciarPresionado } from "./presionar";
 import { olvidarCapas } from "./parallax";
 import type { Capitulo } from "./tipos";
 import { leerDuracion } from "./tokens";
@@ -152,6 +153,7 @@ async function arrancar(): Promise<void> {
 
   const cierre = paneles[total - 1];
   const entrarLogo = prepararLogo(cierre);
+  iniciarPresionado(cierre.querySelectorAll<HTMLElement>(".redondo"));
   const botonCompartir = cierre.querySelector<HTMLButtonElement>(".compartir");
   const datosCompartir = capitulos[total - 1].compartir;
   if (botonCompartir && datosCompartir) {

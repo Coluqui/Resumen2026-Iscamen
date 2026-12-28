@@ -23,10 +23,10 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 | Opciones (Biocontenedores): si no acierta | No era esa: fueron {n}. (con el número correcto) |
 | Cierre: botón | Compartir |
 | Cierre: confirmaciones | ¡Gracias! · ¡Copiado! · No se copió |
-| Onboarding: gesto 1, al inicio | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
-| Onboarding: gesto 2, al inicio | DESLIZÁ PARA VOLVER (escritorio: ARRASTRÁ PARA VOLVER) |
-| Onboarding: texto que queda en la portada | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
-| Onboarding: próximas visitas | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
+| Onboarding: gesto 1, al inicio | TOCÁ LA PANTALLA · para avanzar (escritorio: HACÉ CLIC · para avanzar) |
+| Onboarding: gesto 2, al inicio | DESLIZÁ EL DEDO · hacia la derecha, para volver (escritorio: ARRASTRÁ · hacia la derecha, para volver) |
+| Onboarding: botón de la portada | TOCÁ PARA EMPEZAR (escritorio: HACÉ CLIC PARA EMPEZAR) |
+| Onboarding: ayuda si se queda quieto | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Secuencia de fotos (lector de pantalla) | Ver la foto siguiente · Foto {n} de {total}. {alt} |
 
 ---
@@ -38,7 +38,7 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 03), qué es la crisopa (09), qué son los Biocontenedores (10) y para qué sirve el Laboratorio de Cannabis y Cáñamo (07).
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta a los capítulos 04 y 05.
 6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
-7. **Fotos que faltan:** Adulto frío (05) tiene el lugar reservado.
+7. **Fotos que faltan:** ninguna (28/12/2026).
 9. **Crisopas 2.jpg:** en el original se ven niñas y niños. Se usa recortada, solo con las cuatro personas adultas de la izquierda. Para mostrarla entera hace falta la autorización de imagen.
 10. **Bioplanta 1.png:** es una nota de prensa y nombra a una empresa. Confirmar que se puede publicar.
 8. ~~**Cifras del documento del 23/12/2026.**~~ Confirmado por Franco: intervenciones va "+2.300", y las 130.000 hectáreas de Bioplanta y de Lobesia están bien.

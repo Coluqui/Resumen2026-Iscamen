@@ -17,11 +17,14 @@ export interface Meta {
 
 export interface Onboarding {
   avanzar: TextoPorDispositivo;
-  avanzarSub: TextoPorDispositivo;
-  /** El gesto de tocar, y la versión corta para quienes ya vinieron. */
+  /** La ayuda para quien se queda quieto en un capítulo. */
   avanzarCorto: TextoPorDispositivo;
+  /** El primer gesto: qué hacer y para qué. */
+  tocar: TextoPorDispositivo;
+  tocarSub: TextoPorDispositivo;
   /** El segundo gesto: deslizar a la derecha vuelve. */
   volver: TextoPorDispositivo;
+  volverSub: TextoPorDispositivo;
   /** Texto para lectores de pantalla. {n} se reemplaza por la cantidad de capítulos. */
   lector: string;
 }

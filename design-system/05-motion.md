@@ -86,7 +86,7 @@ Las duraciones se leen siempre con `leerDuracion()` de `src/tokens.ts`: el build
 | Feedback de tap | Un círculo verde claro muy sutil se expande desde el punto del toque (de 0.6 a 1, con opacidad de 0.25 a 0, en 300 ms). Así el usuario sabe que el tap se registró |
 | Disparador del capítulo 1 | No se mueve. El tap lo enseña el velo, con el dedo que toca dos veces sobre la mancha (ver `07-onboarding.md`, paso 3) |
 | Indicador de capítulos | Abajo, segmentos de 3 px: el activo en verde claro y el resto en negro al 15 %. Se actualiza en vivo durante el arrastre |
-| Botones del cierre | 0.97 al presionar, y el nombre aparece en `--d-micro` con el mouse o el foco |
+| Botones del cierre | 0.97 al presionar, con los colores invertidos (entra al instante, dura 220 ms como mínimo y se va en `--d-micro`), y el nombre aparece en `--d-micro` con el mouse o el foco |
 | Botón Compartir | al compartir, el ícono confirma con un check que se dibuja en 250 ms |
 | Slider "Adiviná" | Mientras se arrastra el slider, el swipe de capítulo se desactiva. Al soltar, una vibración de 8 ms (`navigator.vibrate`, solo Android) y se revela la cifra real con contador |
 | Opciones (Biocontenedores) | Hay un solo intento. Al acertar, la elegida pasa a verde, las demás se funden (`--d-salida`) y a los 350 ms la placa se descubre sola. Si no era, la elegida pasa a rojo y se mueve 4 px a los costados (`--d-micro`), la correcta se marca en verde y a los 1,6 s la placa se descubre igual. En los dos casos, el número correcto viaja hasta el lugar de la cifra (`--d-transicion`, ease-in-out), mientras corre la coreografía de siempre. Un tap afuera hace latir las opciones una vez; el siguiente avanza: el juego nunca obliga |

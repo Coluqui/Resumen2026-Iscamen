@@ -177,7 +177,7 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · Mosquito 2.jpg · mosquito 3.jpg | M4 |
 | 03 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
 | 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
-| 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | lugar reservado | M1 |
+| 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg | M1 |
 | 06 | sitio-libre | SITIO LIBRE | — | cerezas 1.jpg · cerezas 2.jpg | M4 |
 | 07 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
 | 08 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
@@ -185,7 +185,7 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 10 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
 | 11 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
 | 12 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 13 | barreras | BARRERAS SANITARIAS | 148.800 kg | mercado 1.jpg | M1 + lista |
+| 13 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg · mercado 1.jpg | M4 + lista |
 | 14 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
 | 15 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
 | 16 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |

@@ -26,9 +26,9 @@
   }
 }
 
-/* La portada reserva el lugar de la indicación de dos líneas, siempre: sin saltos de layout. */
+/* La portada reserva el lugar del botón, siempre: sin saltos de layout. */
 .capitulo[data-id="portada"] .capitulo__contenido {
-  padding-bottom: calc(var(--indicacion-abajo) + var(--t-rotulo) + var(--lh-cuerpo) + var(--indicacion-aire));
+  padding-bottom: calc(var(--indicacion-abajo) + var(--boton-redondo) + var(--indicacion-aire));
 }
 
 /* Sobre el indicador de capítulos. */
@@ -55,7 +55,24 @@
   font-synthesis: none;
 }
 
-/* Fuera de la portada va más chica y debajo del indicador de capítulos: arriba está la nota. */
+/* En la portada parece lo que es: un botón. El toque pasa a la pantalla, que avanza desde cualquier lugar. */
+.indicacion--boton .indicacion__rotulo {
+  width: fit-content;
+  height: var(--boton-redondo);
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+  border-radius: var(--boton-redondo);
+  background: var(--c-verde);
+  box-shadow: var(--relieve-afuera);
+  color: var(--c-blanco);
+  font-size: var(--t-ensenanza-boton);
+}
+
+.indicacion--boton .icono {
+  color: inherit;
+}
+
+/* En los capítulos va más chica y debajo del indicador: arriba está la nota. */
 .indicacion--chica {
   bottom: calc((var(--zona-abajo) + env(safe-area-inset-bottom) - var(--barra-progreso)) / 2 - var(--s-1) - var(--t-cuerpo));
 }
@@ -79,34 +96,96 @@
 }
 
 /* Dónde toca el dedo: en la portada, sobre el título; en un capítulo, debajo de la pregunta. */
-.ensenanza__gesto {
+.ensenanza__gesto,
+.ensenanza__riel {
   position: absolute;
   top: 36%;
   left: 50%;
-  width: var(--s-9);
 }
 
-.ensenanza--capitulo .ensenanza__gesto {
-  top: 55%;
+.ensenanza__gesto {
+  width: var(--ensenanza-dedo);
+}
+
+.ensenanza--capitulo :is(.ensenanza__gesto, .ensenanza__riel) {
+  top: 52%;
 }
 
 /* La yema del dedo está en (19, 9) de los 48 de la grilla del ícono. */
 .ensenanza__dedo {
   position: absolute;
-  margin: calc(var(--s-9) * -9 / 48) 0 0 calc(var(--s-9) * -19 / 48);
+  margin: calc(var(--ensenanza-dedo) * -9 / 48) 0 0 calc(var(--ensenanza-dedo) * -19 / 48);
   transform-origin: 40% 19%;
 }
 
-.ensenanza__texto {
+.ensenanza__dedo .icono {
+  width: var(--ensenanza-dedo);
+  height: var(--ensenanza-dedo);
+}
+
+/* El riel: hacia dónde se desliza. Va del punto donde apoya el dedo hasta la flecha. */
+.ensenanza__riel {
+  display: flex;
+  align-items: center;
+  width: calc(2 * var(--s-7) + var(--s-6));
+  height: var(--s-5);
+  margin: calc(var(--s-5) / -2) 0 0 calc(-1 * var(--s-7));
+  color: var(--c-verde);
+}
+
+.ensenanza__linea {
+  flex: 1;
+  height: var(--s-1);
+  border-radius: var(--s-1);
+  background: var(--c-verde);
+  transform-origin: 0 50%;
+}
+
+.ensenanza__riel .icono {
+  flex: none;
+}
+
+/* El cartelito: compacto, en el lugar del botón de la portada, para no tapar nada. */
+.ensenanza__tarjeta {
   position: absolute;
   inset-inline: var(--grilla-margen);
-  bottom: calc(var(--zona-abajo) + var(--s-3));
+  bottom: calc(var(--indicacion-abajo) - var(--s-3));
+  display: grid;
+  width: fit-content;
+  margin-inline: auto;
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--s-3);
+  background: var(--c-blanco);
+  box-shadow: var(--relieve-afuera);
   text-align: center;
+}
+
+.ensenanza__renglon {
+  grid-area: 1 / 1;
+}
+
+/* Movimiento reducido: los dos gestos a la vez, uno debajo del otro. */
+.ensenanza--fija .ensenanza__renglon {
+  grid-area: auto;
+}
+
+.ensenanza--fija .ensenanza__renglon + .ensenanza__renglon {
+  margin-top: var(--s-2);
+}
+
+.ensenanza__texto {
+  color: var(--c-verde);
   font-family: var(--f-titulo);
   font-weight: var(--w-bold);
   font-size: var(--t-ensenanza);
   line-height: 1;
   font-synthesis: none;
+}
+
+.ensenanza__para {
+  font-weight: var(--w-medium);
+  font-size: var(--t-bajada-ajuste);
+  line-height: var(--lh-cuerpo);
 }
 
 /* Círculo de toque: feedback de cada tap (toque.ts) y enseñanza de los gestos. */

@@ -13,7 +13,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 02 | AEDES AEGYPTI | +3 millones | 3 |
 | 03 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
 | 04 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
-| 05 | ADULTO FRÍO | 735.360.950 | Falta (lugar reservado) |
+| 05 | ADULTO FRÍO | 735.360.950 | 1 |
 | 06 | SITIO LIBRE | — | 2 |
 | 07 | CANNABIS Y CÁÑAMO | — | 3 |
 | 08 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
@@ -21,7 +21,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 10 | BIOCONTENEDORES | +36.000 | 1 |
 | 11 | VISITAS A BIOPLANTA | 954 | Sin fotos |
 | 12 | AGROQUÍMICOS | 58.759 kg | 3 |
-| 13 | BARRERAS SANITARIAS | 148.800 kg | 1 |
+| 13 | BARRERAS SANITARIAS | 148.800 kg | 3 |
 | 14 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
 | 15 | CAPACITACIÓN | 863 | 4 |
 | 16 | HUERTO URBANO | +1.200 | 1 |
@@ -36,7 +36,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | Título | RESUMEN / 2026 |
 | Bajada | Ciencia y tecnología aplicadas para cuidar de Mendoza. |
 | Logo | ISCAMEN horizontal |
-| Indicación | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha |
+| Indicación | TOCÁ PARA EMPEZAR |
 
 **Fotos (1)**
 
@@ -149,7 +149,7 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 | — | **Falta la foto** | Lugar reservado: se ve un marco con el ícono |
+| 1 (principal) | <img src="../public/media/05-adulto-frio-01-480.jpg" width="140" alt="Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero."> | `Adulto frio 1.jpg` | Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero. |
 
 **Cambios:** 
 
@@ -312,11 +312,13 @@ No lleva fotos.
 | Lista de datos | **+2.300** intervenciones |
 | Nota al pie | Cuidar los accesos protege la producción de Mendoza del ingreso de plagas. |
 
-**Fotos (1)**
+**Fotos (3)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/13-barreras-01-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta. |
+| 1 (principal) | <img src="../public/media/13-barreras-01-480.jpg" width="140" alt="Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones."> | `Barreas 1.jpg` | Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones. |
+| 2 | <img src="../public/media/13-barreras-02-480.jpg" width="140" alt="Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión."> | `barreras 2.jpg` | Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión. |
+| 3 | <img src="../public/media/13-barreras-03-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta. |
 
 **Cambios:** 
 
@@ -326,12 +328,12 @@ No lleva fotos.
 
 | Campo | Contenido |
 |---|---|
-| Pregunta | Brindamos herramientas de valor para el control de plagas como carpocapsa y grafolita. ¿Cómo? |
+| Pregunta | Carpocapsa y grafolita son dos polillas que dañan la fruta. ¿Cómo ayudamos a controlarlas? |
 | Título | MONITOREO / CONTINUO |
 | Cifra | **588** |
-| Bajada | Trampas instaladas, con monitoreo semanal. |
-| Lista de datos | **+9.800** registros analizados: información clave para aplicaciones más eficientes en lo técnico, económico y ambiental |
-| Nota al pie | Producciones de carozo, pepita y nogales. |
+| Bajada | Trampas que revisamos todas las semanas. |
+| Lista de datos | **267** en frutales de carozo<br>**195** en nogales<br>**126** en frutales de pepita |
+| Nota al pie | Con +9.800 registros analizados, avisamos cuándo conviene aplicar: ahorra costos y cuida el ambiente. |
 
 **Fotos**
 
