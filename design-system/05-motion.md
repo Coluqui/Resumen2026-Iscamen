@@ -112,8 +112,8 @@ Sale cada vez que se entra por la portada. Un enlace directo a un capítulo va s
 |---|---|
 | 0 | Un círculo verde aparece en el centro con un rebote exagerado (`elastic.out`, 1100 ms) |
 | 1100 | Se junta, crece hasta llenar la pantalla, retrocede hasta mostrar las esquinas y la vuelve a llenar |
-| 1720 | El logo vertical en blanco, sin bajada (`--logo-intro`), cae desde arriba a 4,2 veces su tamaño, choca contra el fondo y rebota (`bounce.out`, 1400 ms) hasta quedar en su lugar. El primer choque sacude las hojas, y los dos primeros dejan una onda verde claro |
-| 3600 | El logo se va y el verde se achica hasta el lugar de la mancha (`--d-transicion`), mientras entra la portada |
+| 1900 | El logo vertical en blanco, sin bajada (`--logo-intro`), cae desde quien mira hacia el verde, como un zoom muy alto: siempre centrado, empieza a 10 veces su tamaño, choca y rebota tres veces (1,8, 1,25 y 1,08) hasta quedar en el suyo. El primer choque sacude las hojas |
+| 3800 | El logo se va y el verde se achica hasta el lugar de la mancha (`--d-transicion`), mientras entra la portada |
 
 - Las fuentes y la foto de la portada se cargan mientras tanto. Si tardan, el logo queda quieto hasta que estén (la foto se espera 1,5 s como máximo).
 - Un toque o una tecla la adelantan, y no pasan a la portada.
