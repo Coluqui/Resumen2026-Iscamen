@@ -397,10 +397,6 @@
   opacity: 0;
 }
 
-.volver__icono {
-  transform: scaleX(-1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .redondo:is(:active, [data-presionado]) {
     transform: none;

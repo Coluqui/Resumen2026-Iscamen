@@ -188,7 +188,7 @@
       "disparador": "Y sumamos IA propia, mediante nuestras trampas inteligentes. ¿Qué tan bien reconoce insectos?",
       "titulo": { "lineas": ["PRECISIÓN", "DE NUESTRA IA"], "protagonista": 0 },
       "cifra": { "valor": 94.5, "prefijo": "", "sufijo": " %", "aConfirmar": false },
-      "bajada": "Con +30 trampas instaladas en la provincia.",
+      "bajada": "Con 30 trampas instaladas en toda la provincia y 20 más operativas.",
       "nota": "Además, permiten analizar humedad y temperatura.",
       "columna": "3-derecha",
       "variante": "M4",
@@ -276,8 +276,8 @@
       "icono": "ic-barrera",
       "disparador": "Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados.",
       "titulo": { "lineas": ["FISCALIZACIÓN QUE PROTEGE"], "protagonista": 0 },
-      "cifra": { "valor": 148800, "prefijo": "", "sufijo": " kg", "aConfirmar": false },
-      "bajada": "De productos vegetales rechazados por incumplimiento sanitario.",
+      "cifra": { "valor": 190800, "prefijo": "", "sufijo": " kg", "aConfirmar": false },
+      "bajada": "De productos vegetales rechazados/decomisados por incumplimiento sanitario.",
       "datos": [
         { "valor": 2300, "prefijo": "+", "sufijo": "", "aConfirmar": false, "etiqueta": "intervenciones" }
       ],
@@ -346,7 +346,7 @@
       "titulo": { "lineas": ["SEGUIMOS", "CUIDANDO", "MENDOZA"], "protagonista": 1, "destacada": 2 },
       "bajada": "Ciencia y tecnología para cuidar el agro, la salud y el comercio. Gracias por recorrer nuestro 2026.",
       "logos": ["iscamen-vertical", "mendoza-vertical"],
-      "volver": "Volver al inicio",
+      "volver": "Reiniciar",
       "enlace": { "texto": "Conocé más", "url": "https://iscamen.com.ar" },
       "compartir": {
         "texto": "Mirá el Resumen 2026 de ISCAMEN",

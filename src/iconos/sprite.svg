@@ -214,6 +214,11 @@
   </symbol>
 
   <!-- Flecha de interfaz (24 px): solo contorno. Apunta a la derecha. -->
+  <!-- Reiniciar (24 px), en el cierre. -->
+  <symbol id="ic-reiniciar" viewBox="0 0 24 24">
+    <path class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M4.500 9a8 8 0 1 1-.300 5.500" />
+  </symbol>
+
   <symbol id="ic-flecha" viewBox="0 0 24 24">
     <path class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6" />
   </symbol>

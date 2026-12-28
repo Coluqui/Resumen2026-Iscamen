@@ -5,6 +5,7 @@
   inset: 0;
   z-index: 3;
   display: grid;
+  grid-template: 100% / 100%;
   place-items: center;
   overflow: hidden;
   background: var(--c-fondo);
@@ -24,7 +25,9 @@
 
 .intro__logo {
   position: relative;
-  width: var(--logo-intro);
+  /* Al doble: intro.ts lo muestra a la mitad (NITIDEZ). */
+  width: calc(var(--logo-intro) * 2);
+  will-change: transform;
   color: var(--c-blanco);
 }
 

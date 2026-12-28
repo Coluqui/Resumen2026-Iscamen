@@ -78,6 +78,15 @@ function yaVino(): boolean {
   }
 }
 
+/** Como si fuera la primera visita. */
+export function olvidarVisita(): void {
+  try {
+    localStorage.removeItem(CLAVE);
+  } catch {
+    // Sin localStorage no hay nada guardado.
+  }
+}
+
 function recordarVisita(): void {
   try {
     localStorage.setItem(CLAVE, "visto");

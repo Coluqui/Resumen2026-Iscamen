@@ -139,7 +139,7 @@ export interface Capitulo {
   logos?: string[];
   enlace?: Enlace;
   compartir?: Compartir;
-  /** Cierre: texto del botón que lleva a la portada. */
+  /** Cierre: texto del botón que reinicia toda la experiencia. */
   volver?: string;
   columna: Columna;
   variante: Variante;

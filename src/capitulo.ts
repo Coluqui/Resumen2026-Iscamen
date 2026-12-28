@@ -172,7 +172,7 @@ function crearAcciones(capitulo: Capitulo): HTMLElement {
   if (capitulo.volver) {
     const boton = elemento("button", "volver");
     boton.type = "button";
-    acciones.append(redondo(boton, crearIconoUI("ic-flecha", "volver__icono"), capitulo.volver));
+    acciones.append(redondo(boton, crearIconoUI("ic-reiniciar", "volver__icono"), capitulo.volver));
   }
   if (capitulo.enlace) {
     const enlace = elemento("a", "enlace");
@@ -325,7 +325,8 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
     panel.setAttribute("aria-labelledby", idTitulo);
   }
   if (capitulo.cifra && capitulo.titulo?.cifraEn === undefined) contenido.append(crearCifra(capitulo.cifra));
-  contenido.append(elemento("p", "bajada", capitulo.bajada));
+  // Después de una barra se puede cortar el renglón.
+  contenido.append(elemento("p", "bajada", capitulo.bajada.replaceAll("/", "/\u200b")));
   if (capitulo.apoyo) contenido.append(crearApoyo(capitulo.apoyo));
   if (capitulo.datos) contenido.append(crearDatos(capitulo.datos));
 

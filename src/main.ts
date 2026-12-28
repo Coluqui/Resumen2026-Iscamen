@@ -28,7 +28,7 @@ import { iniciarIntro } from "./intro";
 import { anchoBase, configurarMancha, crearMancha, trazadoMancha } from "./manchas";
 import { cargarFotos, medirFotos } from "./medios";
 import { indiceDesdeURL, iniciarNavegacion, type Navegacion } from "./navegacion";
-import { crearIcono, iniciarOnboarding, type Onboarding } from "./onboarding";
+import { crearIcono, iniciarOnboarding, olvidarVisita, type Onboarding } from "./onboarding";
 import { iniciarPresionado } from "./presionar";
 import { olvidarCapas } from "./parallax";
 import type { Capitulo } from "./tipos";
@@ -168,23 +168,24 @@ async function arrancar(): Promise<void> {
     iniciarCompartir(botonCompartir, datosCompartir, contenido.meta, (texto) => (anuncio.textContent = texto));
   }
 
-  // Volver al inicio: un fundido corto. Rebobinar todos los capítulos sería un parpadeo.
-  let volviendo = false;
-  cierre.querySelector(".volver")?.addEventListener("click", () => {
-    if (volviendo) return;
-    volviendo = true;
-    const comun = { duration: leerDuracion("--d-salida"), ease: "iscaOut" };
-    gsap
-      .timeline({ onComplete: () => void (volviendo = false) })
-      .to(app, { opacity: 0, ...comun })
-      .call(() => {
-        navegacion?.irA(0, { instantaneo: true });
-        // El cierre queda inerte: el foco pasa a la portada.
-        paneles[0].tabIndex = -1;
-        paneles[0].focus({ preventScroll: true });
-      })
-      .to(app, { opacity: 1, ...comun, duration: leerDuracion("--d-entrada"), clearProps: "opacity" });
-  });
+  // Reiniciar: un fundido corto y todo de nuevo, desde la intro. Al recargar sin el #capitulo, los
+  // capítulos vuelven a estar velados, los juegos sin responder y el onboarding como la primera vez.
+  cierre.querySelector(".volver")?.addEventListener(
+    "click",
+    () => {
+      gsap.to(app, {
+        opacity: 0,
+        duration: leerDuracion("--d-salida"),
+        ease: "iscaOut",
+        onComplete: () => {
+          olvidarVisita();
+          history.replaceState(null, "", location.pathname + location.search);
+          location.reload();
+        },
+      });
+    },
+    { once: true },
+  );
 
   const fuentes = cargarFuentes(app.querySelectorAll<HTMLElement>(".rotulo, .antetitulo, .disparador, .titulo__texto, .cifra__valor, .trivia__opcion, .bajada, .nota, .adivina__valor"));
 

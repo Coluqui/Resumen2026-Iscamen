@@ -109,7 +109,7 @@
   --cierre-columna: min(72%, 32svh);  /* ancho de la frase y la bajada, centradas */
 
   /* Logo */
-  --logo-intro: min(52vw, 32svh, 260px);  /* ancho del logo vertical, en blanco, en la intro */
+  --logo-intro: min(38vw, 24svh, 190px);  /* ancho del logo vertical, en blanco, en la intro */
   --logo-cierre: min(120px, 15svh);   /* ancho del logo vertical en el cierre */
   --logo-mendoza: min(58px, 7.25svh);   /* ancho del de Mendoza: más angosto, para que los dos pesen parecido */
 

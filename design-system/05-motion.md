@@ -110,11 +110,11 @@ Sale cada vez que se entra por la portada. Un enlace directo a un capítulo va s
 
 | t (ms) | Qué pasa |
 |---|---|
-| 0 | Un círculo verde aparece en el centro con un rebote exagerado (`elastic.out`, 1100 ms) |
-| 1100 | Se junta, crece hasta llenar la pantalla, retrocede hasta mostrar las esquinas y la vuelve a llenar |
-| 1900 | El logo vertical en blanco, sin bajada (`--logo-intro`), cae desde quien mira hacia el verde, como un zoom muy alto: siempre centrado, empieza a 10 veces su tamaño, choca y rebota tres veces (1,8, 1,25 y 1,08) hasta quedar en el suyo. El primer choque sacude las hojas |
-| 3800 | El logo se va y el verde se achica hasta el lugar de la mancha (`--d-transicion`), mientras entra la portada |
+| 0 | El verde se completa desde el centro hasta los bordes, en un solo movimiento (900 ms, `iscaInOut`) |
+| 750 | El logo vertical en blanco, sin bajada (`--logo-intro`), cae desde quien mira hacia el verde, como un zoom muy alto: siempre centrado, empieza a 4 veces su tamaño, choca y rebota tres veces (1,4, 1,1 y 1,03) hasta quedar en el suyo. El primer choque sacude las hojas |
+| 2800 | El logo se va y el verde se achica hasta el lugar de la mancha (`--d-transicion`), mientras entra la portada |
 
+- El logo lleva `will-change: transform`, se dibuja al doble y se muestra a la mitad: el navegador no lo repinta en cada cuadro.
 - Las fuentes y la foto de la portada se cargan mientras tanto. Si tardan, el logo queda quieto hasta que estén (la foto se espera 1,5 s como máximo).
 - Un toque o una tecla la adelantan, y no pasan a la portada.
 - **Movimiento reducido:** la pantalla verde con el logo quieto, y un fundido.

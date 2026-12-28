@@ -51,7 +51,8 @@ Franco Colucci definió el 22/12/2026 que el capítulo se llama "Aedes Aegypti" 
 | Dato | Cifra |
 |---|---|
 | Trampas previstas | 47 |
-| Instaladas en campo | **Más de 30** (23/12/2026; antes, 30) |
+| Instaladas en toda la provincia | **30** (28/12/2026; antes, más de 30) |
+| Además, operativas | **20** (Franco, 28/12/2026) |
 | Precisión del modelo propio de IA para identificar insectos | **94,5 %** |
 
 Texto de la fuente (base para la bajada): el sistema cuenta con 30 dispositivos instalados en puntos estratégicos de la provincia, de un total de 47 previstos, para la detección temprana de plagas y la generación de alertas que permitan anticipar posibles focos de dispersión. Se desarrolló un modelo de inteligencia artificial propio para la identificación automática de insectos, con una precisión del 94,5 %.
@@ -145,6 +146,7 @@ La fuente también nombra "Cedaf", sin explicarlo.
 | **Vehículos controlados durante 2026** | **1.800.560** |
 | Decomisos | 42.000 kg |
 | Productos vegetales rechazados por incumplimiento sanitario | 148.800 kg |
+| **Rechazados y decomisados** | **190.800 kg** (Franco, 28/12/2026; es 148.800 + 42.000, suma verificada) |
 | Decomisos en cabotaje, Aeropuerto de Mendoza | 853 kg |
 | Infracciones labradas | 2.000 |
 | Intervenciones de camiones (uva, aceituna y camiones térmicos) | 2.392. Se muestra **+2.300** (definido por Franco el 23/12/2026) |
@@ -208,7 +210,7 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 11 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
 | 12 | visitas | VISITAS A BIOPLANTA | 954 | Visitas.mp4 (con autorización, según Franco, 28/12/2026) | MV |
 | 13 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 14 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 a todo el ancho + segunda cifra |
+| 14 | barreras | BARRERAS SANITARIAS | 190.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 a todo el ancho + segunda cifra |
 | 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + apoyo |
 | 16 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg · Maquinaria 5.jpg · Maquinaria 6.jpg | M4 |
 | 17 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |

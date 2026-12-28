@@ -22,7 +22,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 11 | BIOCONTENEDORES | +36.000 | 1 |
 | 12 | VISITAS A BIOPLANTA | 954 | 1 |
 | 13 | AGROQUÍMICOS | 58.759 kg | 3 |
-| 14 | BARRERAS SANITARIAS | 148.800 kg | 2 |
+| 14 | BARRERAS SANITARIAS | 190.800 kg | 2 |
 | 15 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
 | 16 | CAPACITACIÓN | 863 | 6 |
 | 17 | HUERTO URBANO | +1.200 | 1 |
@@ -225,7 +225,7 @@ No lleva fotos.
 | Pregunta | Y sumamos IA propia, mediante nuestras trampas inteligentes. ¿Qué tan bien reconoce insectos? |
 | Título | PRECISIÓN / DE NUESTRA IA |
 | Cifra | **94,5 %** |
-| Bajada | Con +30 trampas instaladas en la provincia. |
+| Bajada | Con 30 trampas instaladas en toda la provincia y 20 más operativas. |
 | Nota al pie | Además, permiten analizar humedad y temperatura. |
 
 **Fotos (2)**
@@ -332,8 +332,8 @@ No lleva fotos.
 |---|---|
 | Pregunta | Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados. |
 | Título | FISCALIZACIÓN QUE PROTEGE |
-| Cifra | **148.800 kg** |
-| Bajada | De productos vegetales rechazados por incumplimiento sanitario. |
+| Cifra | **190.800 kg** |
+| Bajada | De productos vegetales rechazados/decomisados por incumplimiento sanitario. |
 | Lista de datos | **+2.300** intervenciones |
 | Nota al pie | Cuidar los accesos protege la producción de Mendoza del ingreso de plagas. |
 
@@ -420,7 +420,7 @@ No lleva fotos.
 | Logos | ISCAMEN vertical y Gobierno de Mendoza vertical |
 | Botón | Compartir |
 | Texto al compartir | Mirá el Resumen 2026 de ISCAMEN |
-| Botón | Volver al inicio |
+| Botón | Reiniciar |
 | Enlace | Conocé más (https://iscamen.com.ar) |
 
 **Fotos**
