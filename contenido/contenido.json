@@ -71,8 +71,25 @@
       ]
     },
     {
-      "id": "adivina",
+      "id": "cannabis",
       "numero": "03",
+      "rotulo": "CANNABIS Y CÁÑAMO",
+      "icono": "ic-laboratorio",
+      "disparador": "Y sumamos más capacidades que permitan diversificar la producción de Mendoza. Inauguramos…",
+      "titulo": { "lineas": ["LABORATORIO", "DE CANNABIS", "Y CÁÑAMO"], "protagonista": 0 },
+      "bajada": "Un laboratorio modelo a nivel país.",
+      "nota": "Hito 2026, junto al gobernador Alfredo Cornejo.",
+      "columna": "3-izquierda",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "Laboratorio Cannabis 1.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Corte de cinta en la inauguración del laboratorio de cannabis." },
+        { "archivo": "Laboratorio Cannabis 2.jpg", "ratio": "3:4", "foco": [0.46, 0.4], "alt": "Una persona con guantes observa un tubo de ensayo a contraluz." },
+        { "archivo": "Laboratorio Cannabis 3.jpg", "ratio": "3:4", "foco": [0.6, 0.4], "alt": "Dos personas trabajan con los equipos del laboratorio." }
+      ]
+    },
+    {
+      "id": "adivina",
+      "numero": "04",
       "tipo": "interactivo",
       "rotulo": "ADIVINÁ EL DATO",
       "disparador": "¿Cuántas moscas estériles creés que exportamos a otras regiones?",
@@ -98,7 +115,7 @@
     },
     {
       "id": "bioplanta",
-      "numero": "04",
+      "numero": "05",
       "rotulo": "BIOPLANTA SANTA ROSA",
       "icono": "ic-laboratorio",
       "disparador": "Además, fortalecimos el control de la mosca del Mediterráneo, lo que nos permite sostener mercados. ¿Y en números?",
@@ -116,7 +133,7 @@
     },
     {
       "id": "adulto-frio",
-      "numero": "05",
+      "numero": "06",
       "rotulo": "ADULTO FRÍO",
       "icono": "ic-mosca",
       "disparador": "También fortalecimos el sistema de liberación mediante la TAF. ¿Cuántos insectos liberamos con adulto frío?",
@@ -133,13 +150,13 @@
     },
     {
       "id": "sitio-libre",
-      "numero": "06",
+      "numero": "07",
       "rotulo": "SITIO LIBRE (SLP)",
       "icono": "ic-cereza",
       "disparador": "Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos?",
       "titulo": { "lineas": ["SITIO DE PRODUCCIÓN", "LIBRE DE MOSCA"], "protagonista": 1 },
-      "bajada": "El SLP certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona. La primera del Oasis Norte está en Agrelo, Luján de Cuyo.",
-      "nota": "Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados.",
+      "bajada": "Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados.",
+      "nota": "La primera se encuentra en Agrelo, Luján de Cuyo: Finca Santacroce.",
       "columna": "completa",
       "variante": "M4",
       "medios": [
@@ -149,7 +166,7 @@
     },
     {
       "id": "mercados",
-      "numero": "07",
+      "numero": "08",
       "rotulo": "PIMIENTO FRESCO",
       "icono": "ic-pimiento",
       "disparador": "Además, sumamos nuevos productos al sistema Mercado Zona Segura…",
@@ -161,23 +178,6 @@
       "medios": [
         { "archivo": "mercado 2.jpg", "ratio": "3:2", "foco": [0.45, 0.5], "alt": "Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras." },
         { "archivo": "mercado 1.jpg", "ratio": "3:2", "foco": [0.45, 0.5], "alt": "Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado." }
-      ]
-    },
-    {
-      "id": "cannabis",
-      "numero": "08",
-      "rotulo": "CANNABIS Y CÁÑAMO",
-      "icono": "ic-laboratorio",
-      "disparador": "Y sumamos más capacidades que permitan diversificar la producción de Mendoza. Inauguramos…",
-      "titulo": { "lineas": ["LABORATORIO", "DE CANNABIS", "Y CÁÑAMO"], "protagonista": 0 },
-      "bajada": "Un laboratorio modelo a nivel país.",
-      "nota": "Hito 2026, junto al gobernador Alfredo Cornejo.",
-      "columna": "3-izquierda",
-      "variante": "M4",
-      "medios": [
-        { "archivo": "Laboratorio Cannabis 1.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Corte de cinta en la inauguración del laboratorio de cannabis." },
-        { "archivo": "Laboratorio Cannabis 2.jpg", "ratio": "3:4", "foco": [0.46, 0.4], "alt": "Una persona con guantes observa un tubo de ensayo a contraluz." },
-        { "archivo": "Laboratorio Cannabis 3.jpg", "ratio": "3:4", "foco": [0.6, 0.4], "alt": "Dos personas trabajan con los equipos del laboratorio." }
       ]
     },
     {
@@ -211,7 +211,8 @@
       "variante": "M4",
       "medios": [
         { "archivo": "Crisopas 1.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta." },
-        { "archivo": "Crisopas 2.jpg", "ratio": "3:4", "recorte": [0.07, 0.24, 0.379, 0.58], "alt": "Cuatro personas junto a un hotel de insectos en una plaza." }
+        { "archivo": "Crisopas 2.jpg", "ratio": "3:4", "recorte": [0.07, 0.24, 0.379, 0.58], "alt": "Cuatro personas junto a un hotel de insectos en una plaza." },
+        { "archivo": "Crisopas 3.jpg", "ratio": "3:4", "foco": [0.42, 0.47], "alt": "Dos personas firman un convenio sobre una mesa, al aire libre." }
       ]
     },
     {

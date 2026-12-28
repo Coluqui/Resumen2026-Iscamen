@@ -71,9 +71,39 @@
     "alto": 868,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAUGAwT/xAAiEAACAgEDBQEBAAAAAAAAAAABAgADBAURMRIUISJBUWH/xAAYAQACAwAAAAAAAAAAAAAAAAABAgADBP/EABoRAAIDAQEAAAAAAAAAAAAAAAABAhEhMQP/2gAMAwEAAhEDEQA/AHYxriQ1ezb/ACbZ+pjTVpS4n2HCzNssLUwUFTt4P5Jl8u6xiLiWIPgtzFXmo8J3Smsxe+r7g79BHqISfbVsqrGFVFjdTcCErnDehQyy7lWgn5J3JyT3PpXuB9HEoiodWDAEbcGLdV2TFKqoA/gmir1gWcFd+UWuTobYr9EJw1kmzcwjxhFKqBJtuz//2Q=="
   },
+  "Laboratorio Cannabis 1.jpg": {
+    "tipo": "imagen",
+    "base": "/media/03-cannabis-01",
+    "anchos": [
+      480,
+      742
+    ],
+    "alto": 853,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAgYD/8QAIhAAAgICAQQDAQAAAAAAAAAAAQIAAwQRMQUSISIUI0Fh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAcEQACAgIDAAAAAAAAAAAAAAAAAQIRAyESMVH/2gAMAwEAAhEDEQA/AHBm19Ryi9HqqnRJ/Z3S5Sr7cAL43vmZfod5NT1b0x2AZIssratSSe0ENqCheh5UaXLvXAFWRXaANbb+wmYzmynwUrZTqEccFGNMJSbZfpIVes3e31jehLImvmEMQWPr45kYtaixnA9iY6qArxJrdlaoRyLQ2PWjlu7t0TCdsitWHkccQkSTvsVXh//Z"
+  },
+  "Laboratorio Cannabis 2.jpg": {
+    "tipo": "imagen",
+    "base": "/media/03-cannabis-02",
+    "anchos": [
+      480,
+      835
+    ],
+    "alto": 960,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQDBQYB/8QAIhAAAgICAgIDAQEAAAAAAAAAAQIAAwQRBRIhQRMxMiJh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwEA/8QAGREBAAMBAQAAAAAAAAAAAAAAAAECESES/9oADAMBAAIRAxEAPwArysvLewJvrX9qI9bSzYKWOpVvYM7xq14+S/ouPJ/2WR62o1bexqa0+uYrEZozEb5abWYb111CWr8ZmLm/ADunfYWQhdJlU1eQlqo/lGJ/J+4/juQO+5leXvenkEas6/qaPCYtgV2H9EbMWs6KU93JLXsKpLQieQoYeR6hLNU1/9k="
+  },
+  "Laboratorio Cannabis 3.jpg": {
+    "tipo": "imagen",
+    "base": "/media/03-cannabis-03",
+    "anchos": [
+      480,
+      835
+    ],
+    "alto": 960,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYCBAUD/8QAJRAAAgICAQMDBQAAAAAAAAAAAQIAAwQRIQUSQRMUMiIxQlFh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGhEAAwADAQAAAAAAAAAAAAAAAAEhAgMxEf/aAAwDAQACEQMRAD8A23uqJ4K6P9lenM9vmBavmR9/EXa+v0raKxQLFJ4YmbFWRUMjbVnj4mRQdJdetstRQW+q3g6hLebbW1VRKAuvIJ8QjLsLrcqEdcOz1FL1Fe0+BGrEtRsRGKgsPP6i9Vm3uxLP+WtRirRVXgDkw35AjpZ2suzZuEo3EpYQp1CZNH//2Q=="
+  },
   "Bioplanta 1.png": {
     "tipo": "imagen",
-    "base": "/media/04-bioplanta-01",
+    "base": "/media/05-bioplanta-01",
     "anchos": [
       480,
       828,
@@ -84,7 +114,7 @@
   },
   "Bioplanta 2": {
     "tipo": "imagen",
-    "base": "/media/04-bioplanta-02",
+    "base": "/media/05-bioplanta-02",
     "anchos": [
       480,
       828,
@@ -95,7 +125,7 @@
   },
   "Bioplanta 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/04-bioplanta-03",
+    "base": "/media/05-bioplanta-03",
     "anchos": [
       480,
       828,
@@ -106,7 +136,7 @@
   },
   "Adulto frio 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/05-adulto-frio-01",
+    "base": "/media/06-adulto-frio-01",
     "anchos": [
       480,
       738
@@ -116,7 +146,7 @@
   },
   "Adulto frío 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/05-adulto-frio-02",
+    "base": "/media/06-adulto-frio-02",
     "anchos": [
       480,
       835
@@ -126,7 +156,7 @@
   },
   "cerezas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-sitio-libre-01",
+    "base": "/media/07-sitio-libre-01",
     "anchos": [
       480,
       828,
@@ -137,7 +167,7 @@
   },
   "cerezas 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-sitio-libre-02",
+    "base": "/media/07-sitio-libre-02",
     "anchos": [
       480,
       828,
@@ -148,7 +178,7 @@
   },
   "mercado 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-mercados-01",
+    "base": "/media/08-mercados-01",
     "anchos": [
       480,
       828,
@@ -159,7 +189,7 @@
   },
   "mercado 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-mercados-02",
+    "base": "/media/08-mercados-02",
     "anchos": [
       480,
       828,
@@ -167,36 +197,6 @@
     ],
     "alto": 621,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUCAwQG/8QAIBAAAQMDBQEAAAAAAAAAAAAAAQACAwQREgUTISIxFP/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABoRAQACAwEAAAAAAAAAAAAAAAEAEQISEyH/2gAMAwEAAhEDEQA/AM31CWIHOxPoU2PFNQz7gA3R1J9XNvne2XFhIsr562aWAXdw1BLmyBdR3pMzIdN7AF2XU3QlVI8iIH3lCnMW4N3Hyf/Z"
-  },
-  "Laboratorio Cannabis 1.jpg": {
-    "tipo": "imagen",
-    "base": "/media/08-cannabis-01",
-    "anchos": [
-      480,
-      742
-    ],
-    "alto": 853,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAgYD/8QAIhAAAgICAQQDAQAAAAAAAAAAAQIAAwQRMQUSISIUI0Fh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAcEQACAgIDAAAAAAAAAAAAAAAAAQIRAyESMVH/2gAMAwEAAhEDEQA/AHBm19Ryi9HqqnRJ/Z3S5Sr7cAL43vmZfod5NT1b0x2AZIssratSSe0ENqCheh5UaXLvXAFWRXaANbb+wmYzmynwUrZTqEccFGNMJSbZfpIVes3e31jehLImvmEMQWPr45kYtaixnA9iY6qArxJrdlaoRyLQ2PWjlu7t0TCdsitWHkccQkSTvsVXh//Z"
-  },
-  "Laboratorio Cannabis 2.jpg": {
-    "tipo": "imagen",
-    "base": "/media/08-cannabis-02",
-    "anchos": [
-      480,
-      835
-    ],
-    "alto": 960,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQDBQYB/8QAIhAAAgICAgIDAQEAAAAAAAAAAQIAAwQRBRIhQRMxMiJh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwEA/8QAGREBAAMBAQAAAAAAAAAAAAAAAAECESES/9oADAMBAAIRAxEAPwArysvLewJvrX9qI9bSzYKWOpVvYM7xq14+S/ouPJ/2WR62o1bexqa0+uYrEZozEb5abWYb111CWr8ZmLm/ADunfYWQhdJlU1eQlqo/lGJ/J+4/juQO+5leXvenkEas6/qaPCYtgV2H9EbMWs6KU93JLXsKpLQieQoYeR6hLNU1/9k="
-  },
-  "Laboratorio Cannabis 3.jpg": {
-    "tipo": "imagen",
-    "base": "/media/08-cannabis-03",
-    "anchos": [
-      480,
-      835
-    ],
-    "alto": 960,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYCBAUD/8QAJRAAAgICAQMDBQAAAAAAAAAAAQIAAwQRIQUSQRMUMiIxQlFh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGhEAAwADAQAAAAAAAAAAAAAAAAEhAgMxEf/aAAwDAQACEQMRAD8A23uqJ4K6P9lenM9vmBavmR9/EXa+v0raKxQLFJ4YmbFWRUMjbVnj4mRQdJdetstRQW+q3g6hLebbW1VRKAuvIJ8QjLsLrcqEdcOz1FL1Fe0+BGrEtRsRGKgsPP6i9Vm3uxLP+WtRirRVXgDkw35AjpZ2suzZuEo3EpYQp1CZNH//2Q=="
   },
   "Trampas inteligentes 2.jpg": {
     "tipo": "imagen",
@@ -237,6 +237,17 @@
     ],
     "alto": 557,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAQDBQYBAv/EACMQAAIBAwMFAQEAAAAAAAAAAAECAwAEERIhQQUTIjFxUWH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAgQBA//EABsRAQEBAAIDAAAAAAAAAAAAAAEAAhExAyFR/9oADAMBAAIRAxEAPwDvWERl0ow233qoEQlZEmOflPLci8u3RvFSxIpTvQW1zLDJJhceO3NIBm3u8X9rjDpJ8XHqipo5ow+l8spOfXqimEjg+0EF5GXPcUAnkU/N0+0vo1kjfQwOT/azcLscZp6C4kCFQ2AKn3hHnLcurRGC1VkcEeI3X9oqijmeRxqbjiip9eNX2wt//9k="
+  },
+  "Crisopas 3.jpg": {
+    "tipo": "imagen",
+    "base": "/media/10-agroecologia-03",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 1241,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQCAwX/xAAjEAACAQQCAQUBAAAAAAAAAAABAgMABBEhBRITIjFBUWFx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAgQAA//EABsRAAMAAgMAAAAAAAAAAAAAAAABEQIhAxIx/9oADAMBAAIRAxEAPwBKaaR4T1lYr/NGkVsTEElnIUOfb6qjkbt4z443yinRHsameU88a+ROwX4rouJwNpe0gJCxuHAooi4ya56S2a+lhkj6NFT5YtOChlvDMLkxOud7Bp26tIljCwRSI3XeRkE07y3p5fWt/FTF5MgwG1+irO1VCluDHCQ3EKM0jFQFGDRWY3J3TOU8mF/BRR014Z4x7Z//2Q=="
   },
   "Biocontenedores 2.jpg": {
     "tipo": "imagen",

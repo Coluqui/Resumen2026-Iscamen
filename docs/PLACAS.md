@@ -11,14 +11,14 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 00 | PORTADA | — | 1 |
 | 01 | LOBESIA BOTRANA | 130.000 ha | 3 |
 | 02 | AEDES AEGYPTI | +3 millones | 3 |
-| 03 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
-| 04 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
-| 05 | ADULTO FRÍO | 735.360.950 | 2 |
-| 06 | SITIO LIBRE (SLP) | — | 2 |
-| 07 | PIMIENTO FRESCO | — | 2 |
-| 08 | CANNABIS Y CÁÑAMO | — | 3 |
+| 03 | CANNABIS Y CÁÑAMO | — | 3 |
+| 04 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
+| 05 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
+| 06 | ADULTO FRÍO | 735.360.950 | 2 |
+| 07 | SITIO LIBRE (SLP) | — | 2 |
+| 08 | PIMIENTO FRESCO | — | 2 |
 | 09 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
-| 10 | AGROECOLOGÍA | 472.000 | 2 |
+| 10 | AGROECOLOGÍA | 472.000 | 3 |
 | 11 | BIOCONTENEDORES | +36.000 | 1 |
 | 12 | VISITAS A BIOPLANTA | 954 | 1 |
 | 13 | AGROQUÍMICOS | 58.759 kg | 3 |
@@ -93,7 +93,28 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 
 ---
 
-## 03 · ADIVINÁ EL DATO
+## 03 · CANNABIS Y CÁÑAMO
+
+| Campo | Contenido |
+|---|---|
+| Pregunta | Y sumamos más capacidades que permitan diversificar la producción de Mendoza. Inauguramos… |
+| Título | LABORATORIO / DE CANNABIS / Y CÁÑAMO |
+| Bajada | Un laboratorio modelo a nivel país. |
+| Nota al pie | Hito 2026, junto al gobernador Alfredo Cornejo. |
+
+**Fotos (3)**
+
+| Orden | Miniatura | Archivo | Qué se ve |
+|---|---|---|---|
+| 1 (principal) | <img src="../public/media/03-cannabis-01-480.jpg" width="140" alt="Corte de cinta en la inauguración del laboratorio de cannabis."> | `Laboratorio Cannabis 1.jpg` | Corte de cinta en la inauguración del laboratorio de cannabis. |
+| 2 | <img src="../public/media/03-cannabis-02-480.jpg" width="140" alt="Una persona con guantes observa un tubo de ensayo a contraluz."> | `Laboratorio Cannabis 2.jpg` | Una persona con guantes observa un tubo de ensayo a contraluz. |
+| 3 | <img src="../public/media/03-cannabis-03-480.jpg" width="140" alt="Dos personas trabajan con los equipos del laboratorio."> | `Laboratorio Cannabis 3.jpg` | Dos personas trabajan con los equipos del laboratorio. |
+
+**Cambios:** 
+
+---
+
+## 04 · ADIVINÁ EL DATO
 
 | Campo | Contenido |
 |---|---|
@@ -114,7 +135,7 @@ No lleva fotos.
 
 ---
 
-## 04 · BIOPLANTA SANTA ROSA
+## 05 · BIOPLANTA SANTA ROSA
 
 | Campo | Contenido |
 |---|---|
@@ -128,15 +149,15 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/04-bioplanta-01-480.jpg" width="140" alt="Nota de prensa: «Así se producen los duraznos mendocinos que conquistan el exterior»."> | `Bioplanta 1.png` | Nota de prensa: «Así se producen los duraznos mendocinos que conquistan el exterior». |
-| 2 | <img src="../public/media/04-bioplanta-02-480.jpg" width="140" alt="Clasificación de duraznos en una planta de empaque."> | `Bioplanta 2` | Clasificación de duraznos en una planta de empaque. |
-| 3 | <img src="../public/media/04-bioplanta-03-480.jpg" width="140" alt="Tres personas conversan junto a cajones de fruta apilados."> | `Bioplanta 3.jpg` | Tres personas conversan junto a cajones de fruta apilados. |
+| 1 (principal) | <img src="../public/media/05-bioplanta-01-480.jpg" width="140" alt="Nota de prensa: «Así se producen los duraznos mendocinos que conquistan el exterior»."> | `Bioplanta 1.png` | Nota de prensa: «Así se producen los duraznos mendocinos que conquistan el exterior». |
+| 2 | <img src="../public/media/05-bioplanta-02-480.jpg" width="140" alt="Clasificación de duraznos en una planta de empaque."> | `Bioplanta 2` | Clasificación de duraznos en una planta de empaque. |
+| 3 | <img src="../public/media/05-bioplanta-03-480.jpg" width="140" alt="Tres personas conversan junto a cajones de fruta apilados."> | `Bioplanta 3.jpg` | Tres personas conversan junto a cajones de fruta apilados. |
 
 **Cambios:** 
 
 ---
 
-## 05 · ADULTO FRÍO
+## 06 · ADULTO FRÍO
 
 | Campo | Contenido |
 |---|---|
@@ -150,34 +171,34 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/05-adulto-frio-01-480.jpg" width="140" alt="Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero."> | `Adulto frio 1.jpg` | Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero. |
-| 2 | <img src="../public/media/05-adulto-frio-02-480.jpg" width="140" alt="Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás."> | `Adulto frío 2.jpg` | Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás. |
+| 1 (principal) | <img src="../public/media/06-adulto-frio-01-480.jpg" width="140" alt="Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero."> | `Adulto frio 1.jpg` | Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero. |
+| 2 | <img src="../public/media/06-adulto-frio-02-480.jpg" width="140" alt="Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás."> | `Adulto frío 2.jpg` | Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás. |
 
 **Cambios:** 
 
 ---
 
-## 06 · SITIO LIBRE (SLP)
+## 07 · SITIO LIBRE (SLP)
 
 | Campo | Contenido |
 |---|---|
 | Pregunta | Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos? |
 | Título | SITIO DE PRODUCCIÓN / LIBRE DE MOSCA |
-| Bajada | El SLP certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona. La primera del Oasis Norte está en Agrelo, Luján de Cuyo. |
-| Nota al pie | Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados. |
+| Bajada | Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados. |
+| Nota al pie | La primera se encuentra en Agrelo, Luján de Cuyo: Finca Santacroce. |
 
 **Fotos (2)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/06-sitio-libre-01-480.jpg" width="140" alt="Cajones llenos de cerezas recién cosechadas, junto a la plantación."> | `cerezas 1.jpg` | Cajones llenos de cerezas recién cosechadas, junto a la plantación. |
-| 2 | <img src="../public/media/06-sitio-libre-02-480.jpg" width="140" alt="Un grupo de personas selecciona cerezas en cajones durante la cosecha."> | `cerezas 2.jpg` | Un grupo de personas selecciona cerezas en cajones durante la cosecha. |
+| 1 (principal) | <img src="../public/media/07-sitio-libre-01-480.jpg" width="140" alt="Cajones llenos de cerezas recién cosechadas, junto a la plantación."> | `cerezas 1.jpg` | Cajones llenos de cerezas recién cosechadas, junto a la plantación. |
+| 2 | <img src="../public/media/07-sitio-libre-02-480.jpg" width="140" alt="Un grupo de personas selecciona cerezas en cajones durante la cosecha."> | `cerezas 2.jpg` | Un grupo de personas selecciona cerezas en cajones durante la cosecha. |
 
 **Cambios:** 
 
 ---
 
-## 07 · PIMIENTO FRESCO
+## 08 · PIMIENTO FRESCO
 
 | Campo | Contenido |
 |---|---|
@@ -190,29 +211,8 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/07-mercados-01-480.jpg" width="140" alt="Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras."> | `mercado 2.jpg` | Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras. |
-| 2 | <img src="../public/media/07-mercados-02-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado. |
-
-**Cambios:** 
-
----
-
-## 08 · CANNABIS Y CÁÑAMO
-
-| Campo | Contenido |
-|---|---|
-| Pregunta | Y sumamos más capacidades que permitan diversificar la producción de Mendoza. Inauguramos… |
-| Título | LABORATORIO / DE CANNABIS / Y CÁÑAMO |
-| Bajada | Un laboratorio modelo a nivel país. |
-| Nota al pie | Hito 2026, junto al gobernador Alfredo Cornejo. |
-
-**Fotos (3)**
-
-| Orden | Miniatura | Archivo | Qué se ve |
-|---|---|---|---|
-| 1 (principal) | <img src="../public/media/08-cannabis-01-480.jpg" width="140" alt="Corte de cinta en la inauguración del laboratorio de cannabis."> | `Laboratorio Cannabis 1.jpg` | Corte de cinta en la inauguración del laboratorio de cannabis. |
-| 2 | <img src="../public/media/08-cannabis-02-480.jpg" width="140" alt="Una persona con guantes observa un tubo de ensayo a contraluz."> | `Laboratorio Cannabis 2.jpg` | Una persona con guantes observa un tubo de ensayo a contraluz. |
-| 3 | <img src="../public/media/08-cannabis-03-480.jpg" width="140" alt="Dos personas trabajan con los equipos del laboratorio."> | `Laboratorio Cannabis 3.jpg` | Dos personas trabajan con los equipos del laboratorio. |
+| 1 (principal) | <img src="../public/media/08-mercados-01-480.jpg" width="140" alt="Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras."> | `mercado 2.jpg` | Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras. |
+| 2 | <img src="../public/media/08-mercados-02-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado. |
 
 **Cambios:** 
 
@@ -249,12 +249,13 @@ No lleva fotos.
 | Bajada | En plazas de Capital, San Martín y Godoy Cruz. |
 | Nota al pie | Cuidar los espacios de encuentro con técnicas sostenibles. |
 
-**Fotos (2)**
+**Fotos (3)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
 | 1 (principal) | <img src="../public/media/10-agroecologia-01-480.jpg" width="140" alt="Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta."> | `Crisopas 1.jpg` | Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta. |
 | 2 | <img src="../public/media/10-agroecologia-02-485.jpg" width="140" alt="Cuatro personas junto a un hotel de insectos en una plaza."> | `Crisopas 2.jpg` | Cuatro personas junto a un hotel de insectos en una plaza. |
+| 3 | <img src="../public/media/10-agroecologia-03-480.jpg" width="140" alt="Dos personas firman un convenio sobre una mesa, al aire libre."> | `Crisopas 3.jpg` | Dos personas firman un convenio sobre una mesa, al aire libre. |
 
 **Cambios:** 
 
