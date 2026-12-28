@@ -298,7 +298,7 @@
       "titulo": { "lineas": ["MONITOREO", "CONTINUO"], "protagonista": 0 },
       "cifra": { "valor": 588, "prefijo": "", "sufijo": "", "aConfirmar": false },
       "bajada": "Trampas que revisamos todas las semanas.",
-      "apoyo": "Con +9.800 registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente.",
+      "apoyo": "Con **+9.800** registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente.",
       "columna": "3-derecha",
       "variante": "M0",
       "medios": []

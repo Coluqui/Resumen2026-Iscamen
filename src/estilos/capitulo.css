@@ -176,8 +176,15 @@
   grid-row: 6;
   align-self: start;
   margin-top: var(--s-4);
-  font-size: var(--t-bajada-ajuste);
-  line-height: var(--lh-bajada-ajuste);
+  font-weight: var(--w-medium);
+  font-size: var(--t-bajada);
+  line-height: var(--lh-bajada);
+  text-wrap: balance;
+}
+
+.apoyo__dato {
+  color: var(--c-verde);
+  font-weight: var(--w-bold);
 }
 
 /* ---------- [06] Lista de datos (en lugar de los medios, o arriba de ellos) ---------- */
@@ -413,13 +420,13 @@
   display: none;
 }
 
-.capitulo[data-ajuste~="bajada-chica"] .bajada {
+.capitulo[data-ajuste~="bajada-chica"] :is(.bajada, .apoyo) {
   font-size: var(--t-bajada-ajuste);
   line-height: var(--lh-bajada-ajuste);
 }
 
 /* Para que la foto no quede como una tira: la bajada en el piso (--t-cuerpo) y la cifra más chica. */
-.capitulo[data-ajuste~="bajada-minima"] .bajada {
+.capitulo[data-ajuste~="bajada-minima"] :is(.bajada, .apoyo) {
   font-size: var(--t-cuerpo);
   line-height: var(--lh-cuerpo);
 }

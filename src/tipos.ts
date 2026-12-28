@@ -127,7 +127,7 @@ export interface Capitulo {
   slider?: Slider;
   trivia?: Trivia;
   bajada: string;
-  /** Segundo párrafo, debajo de la bajada, en los capítulos sin fotos (M0). */
+  /** Segundo párrafo, debajo de la bajada, en los capítulos sin fotos (M0). Lo que va entre ** se destaca. */
   apoyo?: string;
   /** Lista de datos de apoyo: en el lugar de las fotos o, si hay fotos, arriba de ellas. */
   datos?: DatoLista[];

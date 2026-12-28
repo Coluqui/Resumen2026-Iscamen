@@ -31,7 +31,7 @@ Solo **4:5** (principal), **1:1** (secundaria) y **3:4** (galería). Nada horizo
 ## Variantes de medios
 | Variante | Medios | Disposición |
 |---|---|---|
-| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo, en Carpocapsa y grafolita (con un segundo párrafo debajo de la bajada, campo `apoyo`, y la mancha al costado) y en el cierre (sin mancha) |
+| **M0** | Ninguno | Cifra gigante y la mancha más grande. Se usa en el interactivo, en Carpocapsa y grafolita (con un segundo párrafo debajo de la bajada, campo `apoyo`, con el mismo estilo y el dato en verde y negrita, y la mancha al costado) y en el cierre (sin mancha) |
 | **M1** | 1 imagen | Imagen 4:5 en la columna maestra |
 | **M2** | 2 imágenes | Principal 4:5 en la columna maestra, más una secundaria 1:1 de 2 columnas, superpuesta 48 px del lado opuesto (con más profundidad en el parallax) |
 | **M3** | 3 imágenes | Principal 4:5, más dos secundarias de 2 columnas superpuestas del lado opuesto, una arriba y otra abajo: juntas completan el alto de la principal. La de abajo se corre 48 px hacia el costado. No van debajo porque el capítulo no tiene scroll |

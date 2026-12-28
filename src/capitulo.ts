@@ -206,6 +206,13 @@ function crearCifra(cifra: Cifra): HTMLElement {
   return contenedor;
 }
 
+/** El segundo párrafo. Lo que está entre ** (el dato) va en verde y negrita. */
+function crearApoyo(texto: string): HTMLElement {
+  const parrafo = elemento("p", "apoyo");
+  texto.split("**").forEach((parte, i) => parrafo.append(i % 2 ? elemento("strong", "apoyo__dato", parte) : parte));
+  return parrafo;
+}
+
 /** Los datos de apoyo, en el lugar de las fotos o, si hay foto, entre la bajada y la foto. */
 function crearDatos(datos: DatoLista[]): HTMLElement {
   // Con unidades ("42.000 kg"), las etiquetas se alinean en una columna. Sin unidades los números son
@@ -303,7 +310,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   }
   if (capitulo.cifra) contenido.append(crearCifra(capitulo.cifra));
   contenido.append(elemento("p", "bajada", capitulo.bajada));
-  if (capitulo.apoyo) contenido.append(elemento("p", "apoyo", capitulo.apoyo));
+  if (capitulo.apoyo) contenido.append(crearApoyo(capitulo.apoyo));
   if (capitulo.datos) contenido.append(crearDatos(capitulo.datos));
 
   if (capitulo.medios.length > 0) {
@@ -482,6 +489,8 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
     const lista = alLado.getBoundingClientRect();
     const aire = parseFloat(getComputedStyle(contenido).getPropertyValue("--s-4"));
     final.x = panel.dataset.columna === "3-derecha" ? lista.left - marco.left - aire - final.ancho : lista.right - marco.left + aire;
+    // Sin pisar la barra de progreso.
+    final.y = Math.min(final.y, fondo - marco.top - final.ancho);
   }
   // En el cierre la mancha desaparece: se achica hasta perderse detrás del logo.
   if (logo) Object.assign(final, { x: logo.left + logo.width / 2 - marco.left, y: logo.top + logo.height / 2 - marco.top, ancho: 0 });

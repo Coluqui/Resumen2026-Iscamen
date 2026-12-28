@@ -356,7 +356,7 @@ No lleva fotos.
 | Título | MONITOREO / CONTINUO |
 | Cifra | **588** |
 | Bajada | Trampas que revisamos todas las semanas. |
-| Apoyo | Con +9.800 registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente. |
+| Apoyo | Con **+9.800** registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente. |
 
 **Fotos**
 
