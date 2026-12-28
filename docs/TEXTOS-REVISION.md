@@ -8,7 +8,7 @@ Las cifras se muestran con el formato final (punto de miles, coma decimal y unid
 ---
 
 ## Textos de cada placa
-Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambios. Se genera desde `contenido.json`, así que siempre coincide con lo publicado (última actualización: 23/12/2026).
+Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambios. Se genera desde `contenido.json`, así que siempre coincide con lo publicado (última actualización: 28/12/2026).
 
 ---
 
@@ -23,10 +23,10 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 | Opciones (Biocontenedores): si no acierta | No era esa: fueron {n}. (con el número correcto) |
 | Cierre: botón | Compartir |
 | Cierre: confirmaciones | ¡Gracias! · ¡Copiado! · No se copió |
-| Onboarding: gesto 1, al inicio | TOCÁ LA PANTALLA · para avanzar (escritorio: HACÉ CLIC · para avanzar) |
-| Onboarding: gesto 2, al inicio | DESLIZÁ EL DEDO · hacia la derecha, para volver (escritorio: ARRASTRÁ · hacia la derecha, para volver) |
-| Onboarding: botón de la portada | TOCÁ PARA EMPEZAR (escritorio: HACÉ CLIC PARA EMPEZAR) |
-| Onboarding: ayuda si se queda quieto | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
+| Onboarding: gesto 1, al inicio | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
+| Onboarding: gesto 2, al inicio | DESLIZÁ PARA VOLVER (escritorio: ARRASTRÁ PARA VOLVER) |
+| Onboarding: texto que queda en la portada | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha (escritorio: HACÉ CLIC PARA EMPEZAR · o usá las flechas) |
+| Onboarding: próximas visitas | TOCÁ PARA AVANZAR (escritorio: HACÉ CLIC PARA AVANZAR) |
 | Secuencia de fotos (lector de pantalla) | Ver la foto siguiente · Foto {n} de {total}. {alt} |
 
 ---
@@ -35,7 +35,7 @@ Están en [`PLACAS.md`](PLACAS.md), con sus fotos y un renglón para pedir cambi
 1. ~~**Mosca estéril:** período de los 1.316.139.924 exportados.~~ Confirmado por Franco el 22/12/2026: son solo de 2026.
 2. ~~**Logos del cierre.**~~ Definido por Franco el 22/12/2026: ISCAMEN y Gobierno de Mendoza.
 3. **Fotos (etapa 6):** revisar los textos alternativos. Sin usar en la carpeta: `Refugio 1.jpg` y `Refugio 2.jpg` (esa placa salió), `Exportación.jpg` y `Exportación 2.jpg` (Adiviná va sin fotos).
-4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 03), qué es la crisopa (09), qué son los Biocontenedores (10) y para qué sirve el Laboratorio de Cannabis y Cáñamo (07).
+4. **Explicaciones para validar con cada área** (sugeridas en la Revisión C; no salen de DATOS): qué es la Técnica del Insecto Estéril y por qué el mosquito macho estéril no pica (02 y 03), qué es la crisopa (10), qué son los Biocontenedores (11), para qué sirve el Laboratorio de Cannabis y Cáñamo (08) y la explicación de carpocapsa y grafolita (15).
 5. **Adulto frío:** cómo se relaciona con las cifras de mosca estéril. Afecta a los capítulos 04 y 05.
 6. **Dominio final:** la imagen para compartir necesita la dirección completa. Se carga en `contenido.json` (`meta.sitio`, por ejemplo `https://ejemplo.com/`) y se recompila.
 7. **Fotos que faltan:** ninguna (28/12/2026).

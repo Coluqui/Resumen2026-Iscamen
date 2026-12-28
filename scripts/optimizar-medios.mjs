@@ -20,12 +20,12 @@ const FORZAR = process.argv.includes("--forzar");
 const ANCHOS = [480, 828, 1080];
 /** El peso se controla en el ancho que baja la mayoría de los celulares (828 px, o apenas más si es el mayor). */
 const ANCHO_CONTROL = 900;
-const RATIOS = { "4:5": 4 / 5, "1:1": 1, "3:4": 3 / 4 };
+const RATIOS = { "4:5": 4 / 5, "1:1": 1, "3:4": 3 / 4, "3:2": 3 / 2 };
 /** El foco como punto [x, y] de la foto, de 0 a 1. */
 const FOCO = { centro: [0.5, 0.5], arriba: [0.5, 0], abajo: [0.5, 1], izquierda: [0, 0.5], derecha: [1, 0.5] };
 /** Calidad AVIF: la primera es la normal; las otras, solo si la foto se pasa de peso. */
 const CALIDAD_AVIF = [55, 48, 42];
-const LIMITE_KB = { "4:5": 150, "1:1": 80, "3:4": 80 };
+const LIMITE_KB = { "4:5": 150, "1:1": 80, "3:4": 80, "3:2": 100 };
 
 if (!ORIGEN) {
   console.error("✖ Falta RUTA_ORIGINALES en el archivo .env (mirá .env.example).");

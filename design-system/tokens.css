@@ -77,6 +77,7 @@
   --ratio-principal: 4 / 5;
   --ratio-secundaria: 1 / 1;
   --ratio-galeria: 3 / 4;
+  --ratio-apaisada: 3 / 2;   /* a todo el ancho, cuando la escena no entra en un cuadrado */
 
   /* Esquinas de las fotos */
   --radio-foto: 8px;
@@ -87,9 +88,7 @@
 
   /* Onboarding */
   --velo-opacidad: 45%;   /* el velo blanco, muy suave, de los dos gestos (07-onboarding.md) */
-  --t-ensenanza: 26px;       /* el cartelito de los dos gestos */
-  --t-ensenanza-boton: 20px; /* el botón de la portada */
-  --ensenanza-dedo: 72px;
+  --t-ensenanza: 36px;
 
   /* Botones redondos del cierre: relieve neumórfico (el área de toque sigue siendo de 48 px).
      Sobre blanco puro la luz no se ve: el volumen lo dan la sombra y el degradé de la superficie. */

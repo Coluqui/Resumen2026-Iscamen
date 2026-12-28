@@ -149,6 +149,22 @@
     </g>
   </symbol>
 
+  <symbol id="ic-camion" viewBox="0 0 48 48">
+    <g class="ic-mancha"><path d="M9 17h20v19H9z" /></g>
+    <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.500 34H5V13h23v21H19.500" />
+      <path d="M28 20h8l7 7v7h-3.500" />
+      <path d="M30.500 34H28" />
+      <circle cx="15" cy="35" r="4.500" />
+      <circle cx="35" cy="35" r="4.500" />
+    </g>
+    <g class="ic-puntos">
+      <circle cx="11" cy="7" r="1.5" />
+      <circle cx="17" cy="7" r="1.5" />
+      <circle cx="40" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </g>
+  </symbol>
+
   <symbol id="ic-envase" viewBox="0 0 48 48">
     <g class="ic-mancha"><path d="M17 20h20v23H17z" /></g>
     <g class="ic-contorno" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

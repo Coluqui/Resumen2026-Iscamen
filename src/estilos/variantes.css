@@ -114,3 +114,8 @@
   position: absolute;
   inset: calc(var(--s-3) * -1) calc(var(--s-3) * -1);
 }
+
+/* A todo el ancho no hay columna libre para el contador: la nota le deja el lugar. */
+.capitulo[data-variante="M4"][data-columna="completa"] .nota {
+  padding-right: var(--s-7);
+}

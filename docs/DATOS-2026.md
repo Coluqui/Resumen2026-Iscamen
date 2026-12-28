@@ -148,14 +148,27 @@ La fuente también nombra "Cedaf", sin explicarlo.
 
 Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte de los 42.000 kg: no se suman.
 
-## 15. Sitio libre (cerezas)
-No hay cifra: se cuenta como hito.
+## 15. Sitio de Producción Libre de mosca (cerezas)
+No hay cifra protagonista: se cuenta como hito.
+
+- **Texto de Franco Colucci del 28/12/2026 (el que se muestra):** una finca de Agrelo, Luján de Cuyo, es el primer Sitio de Producción Libre de mosca del Mediterráneo del Oasis Norte. Es un modelo para otras fincas de los oasis Norte y Este.
+- **70 %** del territorio mendocino ya está libre de moscas de los frutos (Franco Colucci, 28/12/2026).
 
 - La **Resolución 137/2026 de Senasa** crea las figuras de Lugar y Sitio de Producción Libre (LPL y SPL) de mosca del Mediterráneo. Permiten certificar una finca aunque esté en una zona de baja prevalencia (en Mendoza, los oasis Norte y Este).
 - ISCAMEN presentó el esquema al sector cerecero, y trabaja con Senasa, los empaques y la Cámara de Cerezas de Mendoza.
-- En marzo de 2026, una finca de Mendoza obtuvo la primera certificación. Según el texto de Franco, es Santacroce (Agrelo, Luján de Cuyo), la primera del oasis Norte. En la landing no se nombra.
+- En marzo de 2026, una finca de Mendoza obtuvo la primera certificación. Según el texto de Franco, es Santacroce (Agrelo, Luján de Cuyo), la primera del oasis Norte. En la landing no se nombra la finca; sí su ubicación.
 
 Fuentes: texto de Franco Colucci del 23/12/2026. Contrastado ese día con [la norma](https://www.argentina.gob.ar/normativa/nacional/norma-423104/texto), [Sitio Andino](https://www.sitioandino.com.ar/economia/con-la-figura-sitio-libre-mosca-la-cereza-mendocina-apuesta-mejorar-su-competitividad-n5718459) y [Bichos de Campo](https://bichosdecampo.com/?p=272403) (primera certificación). El nombre y la ubicación de la finca no se pudieron contrastar.
+
+## 16. Mercados Zona Segura (pimiento fresco)
+| Dato | Cifra |
+|---|---|
+| Camiones por día que podrían salir hacia el sur del país | **Más de 100** (se muestra +100) |
+
+⚠ Es un **potencial que estima el sector** con la ampliación del esquema, no un resultado: la placa siempre lo aclara.
+Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país.
+
+Fuente: Franco Colucci, 28/12/2026.
 
 ---
 
@@ -177,19 +190,20 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · Mosquito 2.jpg · mosquito 3.jpg | M4 |
 | 03 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
 | 04 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
-| 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg | M1 |
+| 05 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
 | 06 | sitio-libre | SITIO LIBRE | — | cerezas 1.jpg · cerezas 2.jpg | M4 |
-| 07 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
-| 08 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
-| 09 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg | M4 |
-| 10 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
-| 11 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
-| 12 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 13 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg · mercado 1.jpg | M4 + lista |
-| 14 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
-| 15 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
-| 16 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
-| 17 | cierre | CIERRE | — | — | M0 |
+| 07 | mercados | PIMIENTO FRESCO | +100 | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
+| 08 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
+| 09 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
+| 10 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg | M4 |
+| 11 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
+| 12 | visitas | VISITAS A BIOPLANTA | 954 | — | M0 |
+| 13 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
+| 14 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 + lista |
+| 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
+| 16 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
+| 17 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
+| 18 | cierre | CIERRE | — | — | M0 |
 
 Refugios de insectos salió de la secuencia (no está en el documento del 23/12). Sus datos quedan en la sección 6.
 

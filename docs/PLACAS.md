@@ -13,19 +13,20 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 02 | AEDES AEGYPTI | +3 millones | 3 |
 | 03 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
 | 04 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
-| 05 | ADULTO FRÍO | 735.360.950 | 1 |
+| 05 | ADULTO FRÍO | 735.360.950 | 2 |
 | 06 | SITIO LIBRE | — | 2 |
-| 07 | CANNABIS Y CÁÑAMO | — | 3 |
-| 08 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
-| 09 | AGROECOLOGÍA | 472.000 | 2 |
-| 10 | BIOCONTENEDORES | +36.000 | 1 |
-| 11 | VISITAS A BIOPLANTA | 954 | Sin fotos |
-| 12 | AGROQUÍMICOS | 58.759 kg | 3 |
-| 13 | BARRERAS SANITARIAS | 148.800 kg | 3 |
-| 14 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
-| 15 | CAPACITACIÓN | 863 | 4 |
-| 16 | HUERTO URBANO | +1.200 | 1 |
-| 17 | CIERRE | — | Sin fotos |
+| 07 | PIMIENTO FRESCO | +100 | 2 |
+| 08 | CANNABIS Y CÁÑAMO | — | 3 |
+| 09 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
+| 10 | AGROECOLOGÍA | 472.000 | 2 |
+| 11 | BIOCONTENEDORES | +36.000 | 1 |
+| 12 | VISITAS A BIOPLANTA | 954 | Sin fotos |
+| 13 | AGROQUÍMICOS | 58.759 kg | 3 |
+| 14 | BARRERAS SANITARIAS | 148.800 kg | 2 |
+| 15 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
+| 16 | CAPACITACIÓN | 863 | 4 |
+| 17 | HUERTO URBANO | +1.200 | 1 |
+| 18 | CIERRE | — | Sin fotos |
 
 ---
 
@@ -36,7 +37,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | Título | RESUMEN / 2026 |
 | Bajada | Ciencia y tecnología aplicadas para cuidar de Mendoza. |
 | Logo | ISCAMEN horizontal |
-| Indicación | TOCÁ PARA EMPEZAR |
+| Indicación | TOCÁ PARA EMPEZAR · para volver, deslizá a la derecha |
 
 **Fotos (1)**
 
@@ -145,11 +146,12 @@ No lleva fotos.
 | Bajada | Y otros 303.724.410 en forma terrestre. |
 | Nota al pie | La Técnica del Adulto Frío (TAF) permite reducir costos y lograr liberaciones más eficientes. |
 
-**Fotos (1)**
+**Fotos (2)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
 | 1 (principal) | <img src="../public/media/05-adulto-frio-01-480.jpg" width="140" alt="Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero."> | `Adulto frio 1.jpg` | Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero. |
+| 2 | <img src="../public/media/05-adulto-frio-02-480.jpg" width="140" alt="Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás."> | `Adulto frío 2.jpg` | Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás. |
 
 **Cambios:** 
 
@@ -160,9 +162,9 @@ No lleva fotos.
 | Campo | Contenido |
 |---|---|
 | Pregunta | Junto a Senasa y el sector cerecero, trabajamos para abrir mercados externos. ¿Qué logramos? |
-| Título | CEREZAS / CERTIFICADAS |
-| Bajada | Fincas libres de mosca del Mediterráneo. |
-| Nota al pie | En 2026, una finca de Mendoza logró la primera certificación (Resolución 137/2026 de Senasa). |
+| Título | SITIO DE PRODUCCIÓN / LIBRE DE MOSCA |
+| Bajada | Una finca de Agrelo, Luján de Cuyo, es la primera del Oasis Norte. |
+| Nota al pie | Un modelo para otras fincas de los oasis Norte y Este. El 70 % del territorio mendocino ya está libre de moscas de los frutos. |
 
 **Fotos (2)**
 
@@ -175,7 +177,28 @@ No lleva fotos.
 
 ---
 
-## 07 · CANNABIS Y CÁÑAMO
+## 07 · PIMIENTO FRESCO
+
+| Campo | Contenido |
+|---|---|
+| Pregunta | El pimiento fresco se sumó a Mercados Zona Segura. ¿Cuántos camiones por día podrían salir hacia el sur del país? |
+| Título | MERCADOS ZONA SEGURA |
+| Cifra | **+100** |
+| Bajada | Camiones por día: es el potencial que estima el sector con la ampliación del esquema. |
+| Nota al pie | Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país. |
+
+**Fotos (2)**
+
+| Orden | Miniatura | Archivo | Qué se ve |
+|---|---|---|---|
+| 1 (principal) | <img src="../public/media/07-mercados-01-480.jpg" width="140" alt="Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras."> | `mercado 2.jpg` | Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras. |
+| 2 | <img src="../public/media/07-mercados-02-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado. |
+
+**Cambios:** 
+
+---
+
+## 08 · CANNABIS Y CÁÑAMO
 
 | Campo | Contenido |
 |---|---|
@@ -188,15 +211,15 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/07-cannabis-01-480.jpg" width="140" alt="Corte de cinta en la inauguración del laboratorio de cannabis."> | `Laboratorio Cannabis 1.jpg` | Corte de cinta en la inauguración del laboratorio de cannabis. |
-| 2 | <img src="../public/media/07-cannabis-02-480.jpg" width="140" alt="Una persona con guantes observa un tubo de ensayo a contraluz."> | `Laboratorio Cannabis 2.jpg` | Una persona con guantes observa un tubo de ensayo a contraluz. |
-| 3 | <img src="../public/media/07-cannabis-03-480.jpg" width="140" alt="Dos personas trabajan con los equipos del laboratorio."> | `Laboratorio Cannabis 3.jpg` | Dos personas trabajan con los equipos del laboratorio. |
+| 1 (principal) | <img src="../public/media/08-cannabis-01-480.jpg" width="140" alt="Corte de cinta en la inauguración del laboratorio de cannabis."> | `Laboratorio Cannabis 1.jpg` | Corte de cinta en la inauguración del laboratorio de cannabis. |
+| 2 | <img src="../public/media/08-cannabis-02-480.jpg" width="140" alt="Una persona con guantes observa un tubo de ensayo a contraluz."> | `Laboratorio Cannabis 2.jpg` | Una persona con guantes observa un tubo de ensayo a contraluz. |
+| 3 | <img src="../public/media/08-cannabis-03-480.jpg" width="140" alt="Dos personas trabajan con los equipos del laboratorio."> | `Laboratorio Cannabis 3.jpg` | Dos personas trabajan con los equipos del laboratorio. |
 
 **Cambios:** 
 
 ---
 
-## 08 · TRAMPAS INTELIGENTES
+## 09 · TRAMPAS INTELIGENTES
 
 | Campo | Contenido |
 |---|---|
@@ -210,14 +233,14 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/08-trampas-01-480.jpg" width="140" alt="Personal de ISCAMEN explica una trampa inteligente bajo un parral."> | `Trampas inteligentes 2.jpg` | Personal de ISCAMEN explica una trampa inteligente bajo un parral. |
-| 2 | <img src="../public/media/08-trampas-02-480.jpg" width="140" alt="Personal de ISCAMEN coloca una trampa inteligente en un viñedo."> | `Trampas inteligentes 1.jpg` | Personal de ISCAMEN coloca una trampa inteligente en un viñedo. |
+| 1 (principal) | <img src="../public/media/09-trampas-01-480.jpg" width="140" alt="Personal de ISCAMEN explica una trampa inteligente bajo un parral."> | `Trampas inteligentes 2.jpg` | Personal de ISCAMEN explica una trampa inteligente bajo un parral. |
+| 2 | <img src="../public/media/09-trampas-02-480.jpg" width="140" alt="Personal de ISCAMEN coloca una trampa inteligente en un viñedo."> | `Trampas inteligentes 1.jpg` | Personal de ISCAMEN coloca una trampa inteligente en un viñedo. |
 
 **Cambios:** 
 
 ---
 
-## 09 · AGROECOLOGÍA
+## 10 · AGROECOLOGÍA
 
 | Campo | Contenido |
 |---|---|
@@ -231,14 +254,14 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/09-agroecologia-01-480.jpg" width="140" alt="Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta."> | `Crisopas 1.jpg` | Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta. |
-| 2 | <img src="../public/media/09-agroecologia-02-485.jpg" width="140" alt="Cuatro personas junto a un hotel de insectos en una plaza."> | `Crisopas 2.jpg` | Cuatro personas junto a un hotel de insectos en una plaza. |
+| 1 (principal) | <img src="../public/media/10-agroecologia-01-480.jpg" width="140" alt="Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta."> | `Crisopas 1.jpg` | Huevos de crisopa sobre una cinta de papel, entre las hojas de una planta. |
+| 2 | <img src="../public/media/10-agroecologia-02-485.jpg" width="140" alt="Cuatro personas junto a un hotel de insectos en una plaza."> | `Crisopas 2.jpg` | Cuatro personas junto a un hotel de insectos en una plaza. |
 
 **Cambios:** 
 
 ---
 
-## 10 · BIOCONTENEDORES
+## 11 · BIOCONTENEDORES
 
 | Campo | Contenido |
 |---|---|
@@ -255,13 +278,13 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/10-biocontenedores-01-480.jpg" width="140" alt="Cajas del Biocontenedor de ISCAMEN."> | `Biocontenedores 2.jpg` | Cajas del Biocontenedor de ISCAMEN. |
+| 1 (principal) | <img src="../public/media/11-biocontenedores-01-480.jpg" width="140" alt="Cajas del Biocontenedor de ISCAMEN."> | `Biocontenedores 2.jpg` | Cajas del Biocontenedor de ISCAMEN. |
 
 **Cambios:** 
 
 ---
 
-## 11 · VISITAS A BIOPLANTA
+## 12 · VISITAS A BIOPLANTA
 
 | Campo | Contenido |
 |---|---|
@@ -279,7 +302,7 @@ No lleva fotos.
 
 ---
 
-## 12 · AGROQUÍMICOS
+## 13 · AGROQUÍMICOS
 
 | Campo | Contenido |
 |---|---|
@@ -293,15 +316,15 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/12-agroquimicos-01-480.jpg" width="140" alt="Fardos de envases vacíos apilados en un galpón."> | `Agroquímicos 3.jpg` | Fardos de envases vacíos apilados en un galpón. |
-| 2 | <img src="../public/media/12-agroquimicos-02-480.jpg" width="140" alt="Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos."> | `Agroquímicos 1.jpg` | Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos. |
-| 3 | <img src="../public/media/12-agroquimicos-03-480.jpg" width="140" alt="Vista desde arriba del centro de acopio, con personas entre los fardos."> | `Agroquímicos 2.jpg` | Vista desde arriba del centro de acopio, con personas entre los fardos. |
+| 1 (principal) | <img src="../public/media/13-agroquimicos-01-480.jpg" width="140" alt="Fardos de envases vacíos apilados en un galpón."> | `Agroquímicos 3.jpg` | Fardos de envases vacíos apilados en un galpón. |
+| 2 | <img src="../public/media/13-agroquimicos-02-480.jpg" width="140" alt="Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos."> | `Agroquímicos 1.jpg` | Cartel del Centro de Almacenamiento Transitorio de Envases Vacíos, junto a los fardos. |
+| 3 | <img src="../public/media/13-agroquimicos-03-480.jpg" width="140" alt="Vista desde arriba del centro de acopio, con personas entre los fardos."> | `Agroquímicos 2.jpg` | Vista desde arriba del centro de acopio, con personas entre los fardos. |
 
 **Cambios:** 
 
 ---
 
-## 13 · BARRERAS SANITARIAS
+## 14 · BARRERAS SANITARIAS
 
 | Campo | Contenido |
 |---|---|
@@ -312,19 +335,18 @@ No lleva fotos.
 | Lista de datos | **+2.300** intervenciones |
 | Nota al pie | Cuidar los accesos protege la producción de Mendoza del ingreso de plagas. |
 
-**Fotos (3)**
+**Fotos (2)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/13-barreras-01-480.jpg" width="140" alt="Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones."> | `Barreas 1.jpg` | Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones. |
-| 2 | <img src="../public/media/13-barreras-02-480.jpg" width="140" alt="Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión."> | `barreras 2.jpg` | Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión. |
-| 3 | <img src="../public/media/13-barreras-03-480.jpg" width="140" alt="Dos personas descargan bolsas y cajones de verdura de una camioneta."> | `mercado 1.jpg` | Dos personas descargan bolsas y cajones de verdura de una camioneta. |
+| 1 (principal) | <img src="../public/media/14-barreras-01-480.jpg" width="140" alt="Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones."> | `Barreas 1.jpg` | Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones. |
+| 2 | <img src="../public/media/14-barreras-02-480.jpg" width="140" alt="Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión."> | `barreras 2.jpg` | Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión. |
 
 **Cambios:** 
 
 ---
 
-## 14 · CARPOCAPSA Y GRAFOLITA
+## 15 · CARPOCAPSA Y GRAFOLITA
 
 | Campo | Contenido |
 |---|---|
@@ -343,7 +365,7 @@ No lleva fotos.
 
 ---
 
-## 15 · CAPACITACIÓN
+## 16 · CAPACITACIÓN
 
 | Campo | Contenido |
 |---|---|
@@ -357,16 +379,16 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/15-capacitacion-01-480.jpg" width="140" alt="Personal de ISCAMEN explica junto a una pulverizadora y una pizarra."> | `maquinaria 3.jpg` | Personal de ISCAMEN explica junto a una pulverizadora y una pizarra. |
-| 2 | <img src="../public/media/15-capacitacion-02-480.jpg" width="140" alt="Dos personas toman medidas con una cinta en un monte frutal."> | `maquinaria 1.jpg` | Dos personas toman medidas con una cinta en un monte frutal. |
-| 3 | <img src="../public/media/15-capacitacion-03-480.jpg" width="140" alt="Público en una charla dentro de un galpón."> | `maquinaria 2.jpg` | Público en una charla dentro de un galpón. |
-| 4 | <img src="../public/media/15-capacitacion-04-480.jpg" width="140" alt="Tractor con pulverizadora entre las hileras de un monte frutal."> | `maquinaria 4.jpg` | Tractor con pulverizadora entre las hileras de un monte frutal. |
+| 1 (principal) | <img src="../public/media/16-capacitacion-01-480.jpg" width="140" alt="Personal de ISCAMEN explica junto a una pulverizadora y una pizarra."> | `maquinaria 3.jpg` | Personal de ISCAMEN explica junto a una pulverizadora y una pizarra. |
+| 2 | <img src="../public/media/16-capacitacion-02-480.jpg" width="140" alt="Dos personas toman medidas con una cinta en un monte frutal."> | `maquinaria 1.jpg` | Dos personas toman medidas con una cinta en un monte frutal. |
+| 3 | <img src="../public/media/16-capacitacion-03-480.jpg" width="140" alt="Público en una charla dentro de un galpón."> | `maquinaria 2.jpg` | Público en una charla dentro de un galpón. |
+| 4 | <img src="../public/media/16-capacitacion-04-480.jpg" width="140" alt="Tractor con pulverizadora entre las hileras de un monte frutal."> | `maquinaria 4.jpg` | Tractor con pulverizadora entre las hileras de un monte frutal. |
 
 **Cambios:** 
 
 ---
 
-## 16 · HUERTO URBANO
+## 17 · HUERTO URBANO
 
 | Campo | Contenido |
 |---|---|
@@ -380,13 +402,13 @@ No lleva fotos.
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
-| 1 (principal) | <img src="../public/media/16-huerto-01-480.jpg" width="140" alt="Afiche del ciclo de capacitaciones Huerto urbano, otoño-invierno, en vivo por streaming."> | `Huerto urbano.png` | Afiche del ciclo de capacitaciones Huerto urbano, otoño-invierno, en vivo por streaming. |
+| 1 (principal) | <img src="../public/media/17-huerto-01-480.jpg" width="140" alt="Afiche del ciclo de capacitaciones Huerto urbano, otoño-invierno, en vivo por streaming."> | `Huerto urbano.png` | Afiche del ciclo de capacitaciones Huerto urbano, otoño-invierno, en vivo por streaming. |
 
 **Cambios:** 
 
 ---
 
-## 17 · CIERRE
+## 18 · CIERRE
 
 | Campo | Contenido |
 |---|---|

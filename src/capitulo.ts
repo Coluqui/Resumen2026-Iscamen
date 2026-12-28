@@ -56,6 +56,7 @@ const RATIO_CSS: Record<Ratio, string> = {
   "4:5": "var(--ratio-principal)",
   "1:1": "var(--ratio-secundaria)",
   "3:4": "var(--ratio-galeria)",
+  "3:2": "var(--ratio-apaisada)",
 };
 
 function elemento<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase: string, texto?: string): HTMLElementTagNameMap[K] {

@@ -9,11 +9,9 @@
   },
   "onboarding": {
     "avanzar": { "mobile": "TOCÁ PARA EMPEZAR", "escritorio": "HACÉ CLIC PARA EMPEZAR" },
+    "avanzarSub": { "mobile": "para volver, deslizá a la derecha", "escritorio": "o usá las flechas" },
     "avanzarCorto": { "mobile": "TOCÁ PARA AVANZAR", "escritorio": "HACÉ CLIC PARA AVANZAR" },
-    "tocar": { "mobile": "TOCÁ LA PANTALLA", "escritorio": "HACÉ CLIC" },
-    "tocarSub": { "mobile": "para avanzar", "escritorio": "para avanzar" },
-    "volver": { "mobile": "DESLIZÁ EL DEDO", "escritorio": "ARRASTRÁ" },
-    "volverSub": { "mobile": "hacia la derecha, para volver", "escritorio": "hacia la derecha, para volver" },
+    "volver": { "mobile": "DESLIZÁ PARA VOLVER", "escritorio": "ARRASTRÁ PARA VOLVER" },
     "lector": "Resumen en {n} capítulos. Tocá para descubrir y avanzar, y deslizá hacia la derecha para volver. También podés usar las flechas."
   },
   "navegacion": {
@@ -127,9 +125,10 @@
       "bajada": "Y otros 303.724.410 en forma terrestre.",
       "nota": "La Técnica del Adulto Frío (TAF) permite reducir costos y lograr liberaciones más eficientes.",
       "columna": "3-izquierda",
-      "variante": "M1",
+      "variante": "M4",
       "medios": [
-        { "archivo": "Adulto frio 1.jpg", "ratio": "4:5", "recorte": [0, 0.26, 1, 0.5], "foco": [0.5, 0.42], "alt": "Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero." }
+        { "archivo": "Adulto frio 1.jpg", "ratio": "1:1", "recorte": [0, 0.26, 1, 0.5], "foco": [0.5, 0.42], "alt": "Personal de ISCAMEN, con guantes y uniforme verde, trabaja alrededor de una mesa de acero." },
+        { "archivo": "Adulto frío 2.jpg", "ratio": "1:1", "foco": [0.48, 0.35], "alt": "Dos jóvenes acomodan una bandeja sobre una torre de cajones, con el equipo de trabajo detrás." }
       ]
     },
     {
@@ -138,19 +137,36 @@
       "rotulo": "SITIO LIBRE",
       "icono": "ic-cereza",
       "disparador": "Junto a Senasa y el sector cerecero, trabajamos para abrir mercados externos. ¿Qué logramos?",
-      "titulo": { "lineas": ["CEREZAS", "CERTIFICADAS"], "protagonista": 0 },
-      "bajada": "Fincas libres de mosca del Mediterráneo.",
-      "nota": "En 2026, una finca de Mendoza logró la primera certificación (Resolución 137/2026 de Senasa).",
+      "titulo": { "lineas": ["SITIO DE PRODUCCIÓN", "LIBRE DE MOSCA"], "protagonista": 1 },
+      "bajada": "Una finca de Agrelo, Luján de Cuyo, es la primera del Oasis Norte.",
+      "nota": "Un modelo para otras fincas de los oasis Norte y Este. El 70 % del territorio mendocino ya está libre de moscas de los frutos.",
       "columna": "3-derecha",
       "variante": "M4",
       "medios": [
-        { "archivo": "cerezas 1.jpg", "ratio": "3:4", "foco": [0.5, 0.7], "alt": "Cajones llenos de cerezas recién cosechadas, junto a la plantación." },
-        { "archivo": "cerezas 2.jpg", "ratio": "3:4", "foco": [0.55, 0.5], "alt": "Un grupo de personas selecciona cerezas en cajones durante la cosecha." }
+        { "archivo": "cerezas 1.jpg", "ratio": "1:1", "foco": [0.5, 0.7], "alt": "Cajones llenos de cerezas recién cosechadas, junto a la plantación." },
+        { "archivo": "cerezas 2.jpg", "ratio": "1:1", "foco": [0.55, 0.35], "alt": "Un grupo de personas selecciona cerezas en cajones durante la cosecha." }
+      ]
+    },
+    {
+      "id": "mercados",
+      "numero": "07",
+      "rotulo": "PIMIENTO FRESCO",
+      "icono": "ic-camion",
+      "disparador": "El pimiento fresco se sumó a Mercados Zona Segura. ¿Cuántos camiones por día podrían salir hacia el sur del país?",
+      "titulo": { "lineas": ["MERCADOS ZONA SEGURA"], "protagonista": 0 },
+      "cifra": { "valor": 100, "prefijo": "+", "sufijo": "", "aConfirmar": false },
+      "bajada": "Camiones por día: es el potencial que estima el sector con la ampliación del esquema.",
+      "nota": "Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país.",
+      "columna": "completa",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "mercado 2.jpg", "ratio": "3:2", "foco": [0.45, 0.5], "alt": "Puesto de un mercado con pimientos rojos y verdes, donde una persona elige verduras." },
+        { "archivo": "mercado 1.jpg", "ratio": "3:2", "foco": [0.45, 0.5], "alt": "Dos personas descargan bolsas y cajones de verdura de una camioneta en el mercado." }
       ]
     },
     {
       "id": "cannabis",
-      "numero": "07",
+      "numero": "08",
       "rotulo": "CANNABIS Y CÁÑAMO",
       "icono": "ic-laboratorio",
       "disparador": "Y sumamos más capacidades que permitan diversificar la producción de Mendoza. Inauguramos…",
@@ -167,7 +183,7 @@
     },
     {
       "id": "trampas",
-      "numero": "08",
+      "numero": "09",
       "rotulo": "TRAMPAS INTELIGENTES",
       "icono": "ic-trampa",
       "disparador": "Y sumamos IA propia, mediante nuestras trampas inteligentes. ¿Qué tan bien reconoce insectos?",
@@ -184,7 +200,7 @@
     },
     {
       "id": "agroecologia",
-      "numero": "09",
+      "numero": "10",
       "rotulo": "AGROECOLOGÍA",
       "icono": "ic-plaga",
       "disparador": "Junto a diversos municipios cuidamos los espacios verdes con insectos benéficos. ¿Cómo lo hicimos?",
@@ -201,7 +217,7 @@
     },
     {
       "id": "biocontenedores",
-      "numero": "10",
+      "numero": "11",
       "rotulo": "BIOCONTENEDORES",
       "icono": "ic-capacitacion",
       "disparador": "Miles de estudiantes aprendieron la importancia de cuidar nuestra biodiversidad. ¿Cuántos fueron?",
@@ -221,7 +237,7 @@
     },
     {
       "id": "visitas",
-      "numero": "11",
+      "numero": "12",
       "rotulo": "VISITAS A BIOPLANTA",
       "icono": "ic-capacitacion",
       "disparador": "¿Cuántos estudiantes visitaron la Bioplanta y los laboratorios?",
@@ -235,7 +251,7 @@
     },
     {
       "id": "agroquimicos",
-      "numero": "12",
+      "numero": "13",
       "rotulo": "AGROQUÍMICOS",
       "icono": "ic-envase",
       "disparador": "Sabemos que cuidar el agro también es cuidar el ambiente. Recuperamos miles de kilos de envases vacíos de agroquímicos. ¿Cuántos?",
@@ -253,7 +269,7 @@
     },
     {
       "id": "barreras",
-      "numero": "13",
+      "numero": "14",
       "rotulo": "BARRERAS SANITARIAS",
       "icono": "ic-barrera",
       "disparador": "Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados.",
@@ -268,13 +284,12 @@
       "variante": "M4",
       "medios": [
         { "archivo": "Barreas 1.jpg", "ratio": "4:5", "foco": [0.6, 0.12], "alt": "Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones." },
-        { "archivo": "barreras 2.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión." },
-        { "archivo": "mercado 1.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Dos personas descargan bolsas y cajones de verdura de una camioneta." }
+        { "archivo": "barreras 2.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión." }
       ]
     },
     {
       "id": "carpocapsa",
-      "numero": "14",
+      "numero": "15",
       "rotulo": "CARPOCAPSA Y GRAFOLITA",
       "icono": "ic-polilla",
       "disparador": "Carpocapsa y grafolita son dos polillas que dañan la fruta. ¿Cómo ayudamos a controlarlas?",
@@ -293,7 +308,7 @@
     },
     {
       "id": "capacitacion",
-      "numero": "15",
+      "numero": "16",
       "rotulo": "CAPACITACIÓN",
       "icono": "ic-persona-tecnica",
       "disparador": "Además, acompañamos al productor con herramientas y prácticas para optimizar sus recursos.",
@@ -312,7 +327,7 @@
     },
     {
       "id": "huerto",
-      "numero": "16",
+      "numero": "17",
       "rotulo": "HUERTO URBANO",
       "icono": "ic-huerto",
       "disparador": "Por otro lado, dictamos talleres vía streaming de producción urbana y llegamos a…",

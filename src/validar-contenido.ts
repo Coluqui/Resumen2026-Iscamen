@@ -5,7 +5,7 @@ import type { Columna, Contenido, Foco, Ratio, TipoCapitulo, Variante } from "./
 
 const COLUMNAS: readonly Columna[] = ["completa", "3-izquierda", "3-derecha"];
 const VARIANTES: readonly Variante[] = ["M0", "M1", "M2", "M3", "M4", "MV"];
-const RATIOS: readonly Ratio[] = ["4:5", "1:1", "3:4"];
+const RATIOS: readonly Ratio[] = ["4:5", "1:1", "3:4", "3:2"];
 const FOCOS: readonly Extract<Foco, string>[] = ["centro", "arriba", "abajo", "izquierda", "derecha"];
 const esPunto = (valor: unknown) =>
   Array.isArray(valor) && valor.length === 2 && valor.every((n) => typeof n === "number" && n >= 0 && n <= 1);
@@ -36,7 +36,7 @@ function validarOnboarding(valor: unknown, errores: string[]): void {
     errores.push("falta la clave onboarding");
     return;
   }
-  for (const clave of ["avanzar", "avanzarCorto", "tocar", "tocarSub", "volver", "volverSub"] as const) {
+  for (const clave of ["avanzar", "avanzarSub", "avanzarCorto", "volver"] as const) {
     validarTextoPorDispositivo(valor[clave], `onboarding.${clave}`, errores);
   }
   if (!esTexto(valor.lector)) errores.push("onboarding.lector: tiene que ser texto");

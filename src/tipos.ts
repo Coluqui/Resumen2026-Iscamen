@@ -17,14 +17,11 @@ export interface Meta {
 
 export interface Onboarding {
   avanzar: TextoPorDispositivo;
-  /** La ayuda para quien se queda quieto en un capítulo. */
+  avanzarSub: TextoPorDispositivo;
+  /** El gesto de tocar, y la versión corta para quienes ya vinieron. */
   avanzarCorto: TextoPorDispositivo;
-  /** El primer gesto: qué hacer y para qué. */
-  tocar: TextoPorDispositivo;
-  tocarSub: TextoPorDispositivo;
   /** El segundo gesto: deslizar a la derecha vuelve. */
   volver: TextoPorDispositivo;
-  volverSub: TextoPorDispositivo;
   /** Texto para lectores de pantalla. {n} se reemplaza por la cantidad de capítulos. */
   lector: string;
 }
@@ -79,7 +76,7 @@ export interface DatoLista extends Cifra {
   etiqueta: string;
 }
 
-export type Ratio = "4:5" | "1:1" | "3:4";
+export type Ratio = "4:5" | "1:1" | "3:4" | "3:2";
 /** Una palabra, o el punto [x, y] de la foto que tiene que quedar en el centro, de 0 a 1. */
 export type Foco = "centro" | "arriba" | "abajo" | "izquierda" | "derecha" | [number, number];
 
