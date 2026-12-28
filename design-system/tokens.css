@@ -40,6 +40,7 @@
   --t-conector: 28px;
   --t-opcion: 36px;          /* los números para elegir (Biocontenedores) */
   --t-dato: 28px;            /* cifras de la lista de datos */
+  --t-dato-destacado: 40px;  /* la segunda cifra, arriba de las fotos (Barreras) */
   --t-dato-ajuste: 22px;     /* la misma, si no entra */
   --t-bajada: 18px;
   --lh-bajada: 26px;

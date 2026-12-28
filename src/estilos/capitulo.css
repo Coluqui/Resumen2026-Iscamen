@@ -170,6 +170,16 @@
   text-wrap: balance;
 }
 
+/* ---------- [06] Apoyo: un segundo párrafo, en los capítulos sin fotos ---------- */
+
+.apoyo {
+  grid-row: 6;
+  align-self: start;
+  margin-top: var(--s-4);
+  font-size: var(--t-bajada-ajuste);
+  line-height: var(--lh-bajada-ajuste);
+}
+
 /* ---------- [06] Lista de datos (en lugar de los medios, o arriba de ellos) ---------- */
 
 /* Arranca pegada a la bajada, que la presenta. El interlineado es fijo: el alto que sobra queda debajo. */
@@ -221,6 +231,16 @@
 
 .datos__etiqueta {
   line-height: 1;
+}
+
+/* Arriba de las fotos es una segunda cifra: más grande, y su etiqueta pesa como la bajada. */
+.capitulo__contenido:has(> .medios) > .datos .datos__cifra {
+  font-size: var(--t-dato-destacado);
+}
+
+.capitulo__contenido:has(> .medios) > .datos .datos__etiqueta {
+  font-size: var(--t-bajada);
+  font-weight: var(--w-medium);
 }
 
 .datos--frases .datos__etiqueta {
@@ -362,7 +382,7 @@
 
 /* ---------- Velado: el resto se oculta, pero reserva su lugar (CLS = 0) ---------- */
 
-.capitulo[data-estado="velado"] :is(.titulo, .cifra, .bajada, .datos, .medios, .nota, .secuencia, .rotulo__icono) {
+.capitulo[data-estado="velado"] :is(.titulo, .cifra, .bajada, .apoyo, .datos, .medios, .nota, .secuencia, .rotulo__icono) {
   visibility: hidden;
 }
 

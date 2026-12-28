@@ -124,7 +124,7 @@ function validarCapitulo(capitulo: Crudo, i: number, ids: Set<string>, errores: 
   if (capitulo.tipo !== undefined && !esUnoDe(TIPOS, capitulo.tipo)) {
     errores.push(`${donde}: tipo "${String(capitulo.tipo)}" no es uno de ${TIPOS.join(", ")} (o se omite)`);
   }
-  for (const clave of ["numero", "rotulo", "icono", "disparador", "nota"] as const) {
+  for (const clave of ["numero", "rotulo", "icono", "disparador", "nota", "apoyo"] as const) {
     if (capitulo[clave] !== undefined && !esTexto(capitulo[clave])) {
       errores.push(`${donde}.${clave}: tiene que ser texto`);
     }

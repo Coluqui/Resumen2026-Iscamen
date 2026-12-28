@@ -154,7 +154,7 @@ export function crearCoreografia(panel: HTMLElement, capitulo: Capitulo, trazado
       .fromTo(marcos, { clipPath: desde }, { clipPath: hasta, duration: DURACION.imagen, stagger, clearProps: "clipPath" }, en)
       .fromTo(fotos, { scale: ESCALA_FOTO }, { scale: 1, duration: DURACION.imagen, stagger }, en);
   };
-  entrar(buscar(".datos__fila"), T.secundarias, leerDuracion("--stagger"));
+  entrar(buscar(".apoyo, .datos__fila"), T.secundarias, leerDuracion("--stagger"));
   revelar(buscar(".medio--principal"), T.principal);
   revelar(buscar(".medio--secundaria"), T.secundarias, STAGGER.secundarias);
 

@@ -303,6 +303,7 @@ export function renderizarCapitulo(capitulo: Capitulo, indice: number, textos: T
   }
   if (capitulo.cifra) contenido.append(crearCifra(capitulo.cifra));
   contenido.append(elemento("p", "bajada", capitulo.bajada));
+  if (capitulo.apoyo) contenido.append(elemento("p", "apoyo", capitulo.apoyo));
   if (capitulo.datos) contenido.append(crearDatos(capitulo.datos));
 
   if (capitulo.medios.length > 0) {
@@ -474,10 +475,11 @@ export function ajustarCapitulo(panel: HTMLElement): AnclasCapitulo {
   const logo = panel.querySelector(".capitulo__contenido > .logo--cierre")?.getBoundingClientRect();
   const limite = nota?.top ?? (principal ? fondo : undefined);
   const franja = bajada && limite !== undefined ? { arriba: bajada.bottom - marco.top, abajo: limite - marco.top } : undefined;
-  const final = medirAncla(panel, principal ?? datos ?? contenido, panel.dataset.columna as Capitulo["columna"], franja);
-  // Al lado de una lista de datos, la mancha se queda en la columna libre: nunca debajo del texto.
-  if (datos && !principal) {
-    const lista = datos.getBoundingClientRect();
+  const alLado = datos ?? panel.querySelector<HTMLElement>(".apoyo");
+  const final = medirAncla(panel, principal ?? alLado ?? contenido, panel.dataset.columna as Capitulo["columna"], franja);
+  // Al lado de una lista de datos o del apoyo, la mancha se queda en la columna libre: nunca debajo del texto.
+  if (alLado && !principal) {
+    const lista = alLado.getBoundingClientRect();
     const aire = parseFloat(getComputedStyle(contenido).getPropertyValue("--s-4"));
     final.x = panel.dataset.columna === "3-derecha" ? lista.left - marco.left - aire - final.ancho : lista.right - marco.left + aire;
   }

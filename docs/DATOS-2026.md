@@ -69,6 +69,8 @@ Texto de la fuente (base para la bajada): el sistema cuenta con 30 dispositivos 
 | Registros analizados | **+9.800** |
 | Ciclos de alerta provinciales | 2 (por zona, plaga y hospedero, con el concepto de Control Aconsejado) |
 
+Desde el 28/12/2026 la landing muestra el total y los registros; el detalle por cultivo ya no (pedido de Franco).
+
 La red de trampeo abarca las áreas bajo riego de la provincia, con monitoreo semanal.
 
 ## 6. Agroecología y refugios de insectos
@@ -108,6 +110,8 @@ Lugares visitados: Bioplanta, Laboratorio Central y Laboratorio km 8. Temas: Man
 | Departamentos alcanzados | **11** |
 | Jornadas institucionales y multidisciplinarias | 2 |
 
+Temas de las jornadas (Franco Colucci, 28/12/2026): calibración, BPA (Buenas Prácticas Agrícolas) y manejo seguro de agroquímicos.
+
 ## 10. Huerto urbano
 | Dato | Cifra |
 |---|---|
@@ -140,7 +144,7 @@ La fuente también nombra "Cedaf", sin explicarlo.
 |---|---|
 | **Vehículos controlados durante 2026** | **1.800.560** |
 | Decomisos | 42.000 kg |
-| Productos rechazados | 148.800 kg |
+| Productos vegetales rechazados por incumplimiento sanitario | 148.800 kg |
 | Decomisos en cabotaje, Aeropuerto de Mendoza | 853 kg |
 | Infracciones labradas | 2.000 |
 | Intervenciones de camiones (uva, aceituna y camiones térmicos) | 2.392. Se muestra **+2.300** (definido por Franco el 23/12/2026) |
@@ -204,9 +208,9 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 11 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
 | 12 | visitas | VISITAS A BIOPLANTA | 954 | Visitas.mp4 (con autorización, según Franco, 28/12/2026) | MV |
 | 13 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 14 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 + lista |
-| 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + lista |
-| 16 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg | M4 |
+| 14 | barreras | BARRERAS SANITARIAS | 148.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 a todo el ancho + segunda cifra |
+| 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + apoyo |
+| 16 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg · Maquinaria 5.jpg · Maquinaria 6.jpg | M4 |
 | 17 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
 | 18 | cierre | CIERRE | — | — | M0 |
 

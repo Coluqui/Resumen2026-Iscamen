@@ -24,7 +24,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 13 | AGROQUÍMICOS | 58.759 kg | 3 |
 | 14 | BARRERAS SANITARIAS | 148.800 kg | 2 |
 | 15 | CARPOCAPSA Y GRAFOLITA | 588 | Sin fotos |
-| 16 | CAPACITACIÓN | 863 | 4 |
+| 16 | CAPACITACIÓN | 863 | 6 |
 | 17 | HUERTO URBANO | +1.200 | 1 |
 | 18 | CIERRE | — | Sin fotos |
 
@@ -331,9 +331,9 @@ No lleva fotos.
 | Campo | Contenido |
 |---|---|
 | Pregunta | Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados. |
-| Título | FISCALIZACIÓN / QUE PROTEGE |
+| Título | FISCALIZACIÓN QUE PROTEGE |
 | Cifra | **148.800 kg** |
-| Bajada | De productos vegetales rechazados en los controles. |
+| Bajada | De productos vegetales rechazados por incumplimiento sanitario. |
 | Lista de datos | **+2.300** intervenciones |
 | Nota al pie | Cuidar los accesos protege la producción de Mendoza del ingreso de plagas. |
 
@@ -356,8 +356,7 @@ No lleva fotos.
 | Título | MONITOREO / CONTINUO |
 | Cifra | **588** |
 | Bajada | Trampas que revisamos todas las semanas. |
-| Lista de datos | **267** en frutales de carozo<br>**195** en nogales<br>**126** en frutales de pepita |
-| Nota al pie | Con +9.800 registros analizados, avisamos cuándo conviene aplicar: ahorra costos y cuida el ambiente. |
+| Apoyo | Con +9.800 registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente. |
 
 **Fotos**
 
@@ -374,10 +373,10 @@ No lleva fotos.
 | Pregunta | Además, acompañamos al productor con herramientas y prácticas para optimizar sus recursos. |
 | Título | CAPACITACIÓN / ESTRATÉGICA |
 | Cifra | **863** |
-| Bajada | Productores capacitados en calibración de maquinaria. |
-| Nota al pie | Jornadas extensivas en 11 departamentos, para aplicaciones eficientes. |
+| Bajada | Productores capacitados en aplicaciones eficientes. |
+| Nota al pie | Jornadas extensivas en 11 departamentos en calibración, BPA y manejo seguro de agroquímicos. |
 
-**Fotos (4)**
+**Fotos (6)**
 
 | Orden | Miniatura | Archivo | Qué se ve |
 |---|---|---|---|
@@ -385,6 +384,8 @@ No lleva fotos.
 | 2 | <img src="../public/media/16-capacitacion-02-480.jpg" width="140" alt="Dos personas toman medidas con una cinta en un monte frutal."> | `maquinaria 1.jpg` | Dos personas toman medidas con una cinta en un monte frutal. |
 | 3 | <img src="../public/media/16-capacitacion-03-480.jpg" width="140" alt="Público en una charla dentro de un galpón."> | `maquinaria 2.jpg` | Público en una charla dentro de un galpón. |
 | 4 | <img src="../public/media/16-capacitacion-04-480.jpg" width="140" alt="Tractor con pulverizadora entre las hileras de un monte frutal."> | `maquinaria 4.jpg` | Tractor con pulverizadora entre las hileras de un monte frutal. |
+| 5 | <img src="../public/media/16-capacitacion-05-480.jpg" width="140" alt="Un técnico de ISCAMEN explica al aire libre, junto a una pizarra."> | `Maquinaria 5.jpg` | Un técnico de ISCAMEN explica al aire libre, junto a una pizarra. |
+| 6 | <img src="../public/media/16-capacitacion-06-480.jpg" width="140" alt="Personal de ISCAMEN calibra una pulverizadora en el campo, mientras otras personas observan."> | `Maquinaria 6.jpg` | Personal de ISCAMEN calibra una pulverizadora en el campo, mientras otras personas observan. |
 
 **Cambios:** 
 

@@ -275,18 +275,18 @@
       "rotulo": "BARRERAS SANITARIAS",
       "icono": "ic-barrera",
       "disparador": "Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados.",
-      "titulo": { "lineas": ["FISCALIZACIÓN", "QUE PROTEGE"], "protagonista": 0 },
+      "titulo": { "lineas": ["FISCALIZACIÓN QUE PROTEGE"], "protagonista": 0 },
       "cifra": { "valor": 148800, "prefijo": "", "sufijo": " kg", "aConfirmar": false },
-      "bajada": "De productos vegetales rechazados en los controles.",
+      "bajada": "De productos vegetales rechazados por incumplimiento sanitario.",
       "datos": [
         { "valor": 2300, "prefijo": "+", "sufijo": "", "aConfirmar": false, "etiqueta": "intervenciones" }
       ],
       "nota": "Cuidar los accesos protege la producción de Mendoza del ingreso de plagas.",
-      "columna": "3-izquierda",
+      "columna": "completa",
       "variante": "M4",
       "medios": [
-        { "archivo": "Barreas 1.jpg", "ratio": "4:5", "foco": [0.6, 0.12], "alt": "Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones." },
-        { "archivo": "barreras 2.jpg", "ratio": "4:5", "foco": [0.62, 0.5], "alt": "Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión." }
+        { "archivo": "Barreas 1.jpg", "ratio": "3:2", "foco": [0.6, 0.1], "alt": "Puesto de control fitosanitario de ISCAMEN en Desaguadero, de noche, con autos y camiones." },
+        { "archivo": "barreras 2.jpg", "ratio": "3:2", "foco": [1, 0.35], "alt": "Un inspector de Barreras Sanitarias de ISCAMEN anota en una planilla frente a un camión." }
       ]
     },
     {
@@ -298,12 +298,7 @@
       "titulo": { "lineas": ["MONITOREO", "CONTINUO"], "protagonista": 0 },
       "cifra": { "valor": 588, "prefijo": "", "sufijo": "", "aConfirmar": false },
       "bajada": "Trampas que revisamos todas las semanas.",
-      "datos": [
-        { "valor": 267, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en frutales de carozo" },
-        { "valor": 195, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en nogales" },
-        { "valor": 126, "prefijo": "", "sufijo": "", "aConfirmar": false, "etiqueta": "en frutales de pepita" }
-      ],
-      "nota": "Con +9.800 registros analizados, avisamos cuándo conviene aplicar: ahorra costos y cuida el ambiente.",
+      "apoyo": "Con +9.800 registros analizados, avisamos cuándo conviene aplicar, lo que ahorra costos y cuida el ambiente.",
       "columna": "3-derecha",
       "variante": "M0",
       "medios": []
@@ -316,15 +311,17 @@
       "disparador": "Además, acompañamos al productor con herramientas y prácticas para optimizar sus recursos.",
       "titulo": { "lineas": ["CAPACITACIÓN", "ESTRATÉGICA"], "protagonista": 0 },
       "cifra": { "valor": 863, "prefijo": "", "sufijo": "", "aConfirmar": false },
-      "bajada": "Productores capacitados en calibración de maquinaria.",
-      "nota": "Jornadas extensivas en 11 departamentos, para aplicaciones eficientes.",
+      "bajada": "Productores capacitados en aplicaciones eficientes.",
+      "nota": "Jornadas extensivas en 11 departamentos en calibración, BPA y manejo seguro de agroquímicos.",
       "columna": "3-izquierda",
       "variante": "M4",
       "medios": [
         { "archivo": "maquinaria 3.jpg", "ratio": "3:4", "foco": [0.42, 0.4], "alt": "Personal de ISCAMEN explica junto a una pulverizadora y una pizarra." },
         { "archivo": "maquinaria 1.jpg", "ratio": "3:4", "foco": [0.7, 0.35], "alt": "Dos personas toman medidas con una cinta en un monte frutal." },
         { "archivo": "maquinaria 2.jpg", "ratio": "3:4", "foco": [0.35, 0.5], "alt": "Público en una charla dentro de un galpón." },
-        { "archivo": "maquinaria 4.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Tractor con pulverizadora entre las hileras de un monte frutal." }
+        { "archivo": "maquinaria 4.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Tractor con pulverizadora entre las hileras de un monte frutal." },
+        { "archivo": "Maquinaria 5.jpg", "ratio": "3:4", "recorte": [0, 0.06, 0.94, 0.94], "foco": [0.5, 0.29], "alt": "Un técnico de ISCAMEN explica al aire libre, junto a una pizarra." },
+        { "archivo": "Maquinaria 6.jpg", "ratio": "3:4", "foco": [0.5, 0.4], "alt": "Personal de ISCAMEN calibra una pulverizadora en el campo, mientras otras personas observan." }
       ]
     },
     {
