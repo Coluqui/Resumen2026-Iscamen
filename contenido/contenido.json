@@ -88,8 +88,26 @@
       ]
     },
     {
-      "id": "adivina",
+      "id": "alianza-chile",
       "numero": "04",
+      "rotulo": "ALIANZA CON CHILE",
+      "icono": "ic-mosca",
+      "disparador": "Además, junto al SAG de Chile, acordamos una alianza estratégica. ¿Qué nos permite?",
+      "titulo": { "lineas": ["BIOPLANTA COMO", "POLO REGIONAL"], "protagonista": 1 },
+      "cifra": { "valor": 249993236, "prefijo": "", "sufijo": "", "aConfirmar": false },
+      "bajada": "Moscas estériles enviadas, solo a Chile, y que buscamos ampliar.",
+      "nota": "Sumar vigilancia, innovación y experiencia técnica a ambos lados de la cordillera.",
+      "columna": "completa",
+      "variante": "M4",
+      "medios": [
+        { "archivo": "SAG 1.jpeg", "ratio": "3:2", "foco": [0.5, 0.5], "alt": "Dos autoridades firman el acuerdo en una mesa, entre las banderas de Chile y de Argentina." },
+        { "archivo": "SAG 2.jpg", "ratio": "3:2", "foco": [0.51, 0.5], "alt": "Caja de ISCAMEN rotulada «Insectos vivos», lista para exportar." },
+        { "archivo": "SAG 3.jpg", "ratio": "3:2", "foco": [0.5, 0], "alt": "Tres personas, dos con cintas del SAG, trabajan frente a una computadora." }
+      ]
+    },
+    {
+      "id": "adivina",
+      "numero": "05",
       "tipo": "interactivo",
       "rotulo": "ADIVINÁ EL DATO",
       "disparador": "¿Cuántas moscas estériles creés que exportamos a otras regiones?",
@@ -115,7 +133,7 @@
     },
     {
       "id": "bioplanta",
-      "numero": "05",
+      "numero": "06",
       "rotulo": "BIOPLANTA SANTA ROSA",
       "icono": "ic-laboratorio",
       "disparador": "Además, fortalecimos el control de la mosca del Mediterráneo, lo que nos permite sostener mercados. ¿Y en números?",
@@ -133,7 +151,7 @@
     },
     {
       "id": "adulto-frio",
-      "numero": "06",
+      "numero": "07",
       "rotulo": "ADULTO FRÍO",
       "icono": "ic-mosca",
       "disparador": "También fortalecimos el sistema de liberación mediante la TAF. ¿Cuántos insectos liberamos con adulto frío?",
@@ -150,7 +168,7 @@
     },
     {
       "id": "sitio-libre",
-      "numero": "07",
+      "numero": "08",
       "rotulo": "SITIO LIBRE (SLP)",
       "icono": "ic-cereza",
       "disparador": "Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos?",
@@ -166,7 +184,7 @@
     },
     {
       "id": "mercados",
-      "numero": "08",
+      "numero": "09",
       "rotulo": "PIMIENTO FRESCO",
       "icono": "ic-pimiento",
       "disparador": "Además, sumamos nuevos productos al sistema Mercado Zona Segura…",
@@ -182,7 +200,7 @@
     },
     {
       "id": "trampas",
-      "numero": "09",
+      "numero": "10",
       "rotulo": "TRAMPAS INTELIGENTES",
       "icono": "ic-trampa",
       "disparador": "Y sumamos IA propia, mediante nuestras trampas inteligentes. ¿Qué tan bien reconoce insectos?",
@@ -199,7 +217,7 @@
     },
     {
       "id": "agroecologia",
-      "numero": "10",
+      "numero": "11",
       "rotulo": "AGROECOLOGÍA",
       "icono": "ic-plaga",
       "disparador": "Junto a diversos municipios cuidamos los espacios verdes con insectos benéficos. ¿Cómo lo hicimos?",
@@ -217,7 +235,7 @@
     },
     {
       "id": "biocontenedores",
-      "numero": "11",
+      "numero": "12",
       "rotulo": "BIOCONTENEDORES",
       "icono": "ic-capacitacion",
       "disparador": "Miles de estudiantes aprendieron la importancia de cuidar nuestra biodiversidad. ¿Cuántos fueron?",
@@ -237,7 +255,7 @@
     },
     {
       "id": "visitas",
-      "numero": "12",
+      "numero": "13",
       "rotulo": "VISITAS A BIOPLANTA",
       "icono": "ic-capacitacion",
       "disparador": "¿Cuántos estudiantes visitaron la Bioplanta y los laboratorios?",
@@ -253,7 +271,7 @@
     },
     {
       "id": "agroquimicos",
-      "numero": "13",
+      "numero": "14",
       "rotulo": "AGROQUÍMICOS",
       "icono": "ic-envase",
       "disparador": "Sabemos que cuidar el agro también es cuidar el ambiente. Recuperamos miles de kilos de envases vacíos de agroquímicos. ¿Cuántos?",
@@ -271,7 +289,7 @@
     },
     {
       "id": "barreras",
-      "numero": "14",
+      "numero": "15",
       "rotulo": "BARRERAS SANITARIAS",
       "icono": "ic-barrera",
       "disparador": "Además, en cada acceso de Mendoza protegemos la sanidad vegetal para sostener los mercados.",
@@ -291,7 +309,7 @@
     },
     {
       "id": "carpocapsa",
-      "numero": "15",
+      "numero": "16",
       "rotulo": "CARPOCAPSA Y GRAFOLITA",
       "icono": "ic-polilla",
       "disparador": "Carpocapsa y grafolita son dos polillas que dañan la fruta. ¿Cómo ayudamos a controlarlas?",
@@ -305,7 +323,7 @@
     },
     {
       "id": "capacitacion",
-      "numero": "16",
+      "numero": "17",
       "rotulo": "CAPACITACIÓN",
       "icono": "ic-persona-tecnica",
       "disparador": "Además, acompañamos al productor con herramientas y prácticas para optimizar sus recursos.",
@@ -326,7 +344,7 @@
     },
     {
       "id": "huerto",
-      "numero": "17",
+      "numero": "18",
       "rotulo": "HUERTO URBANO",
       "icono": "ic-huerto",
       "disparador": "Por otro lado, dictamos talleres vía streaming de producción urbana y llegamos a…",

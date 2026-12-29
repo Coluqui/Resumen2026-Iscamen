@@ -37,6 +37,7 @@ Este archivo es la **única fuente de cifras** del Resumen ISCAMEN 2026. Todo n�
 | Destinados al PROCEM Mendoza | **5.810.136.158** |
 
 Franco Colucci confirmó el 22/12/2026 que los 1.316.139.924 exportados son solo de 2026.
+El 29/12/2026 Franco Colucci sumó la placa "Alianza con Chile" (acuerdo con el SAG), con las 249.993.236 enviadas a ese país. Ese número ya está incluido en el total exportado.
 ⚠ Los 5.810.136.158 del PROCEM siguen sin período confirmado: la fuente dice "hasta la actualidad". No se usan en la landing.
 
 ## 3. Aedes aegypti: mosquitos machos estériles liberados
@@ -200,21 +201,22 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 01 | lobesia | LOBESIA BOTRANA | 130.000 ha | Lobesia 2.jpg · Lobesia 1.jpg · Lobesia 3.jpg | M4 |
 | 02 | aedes | AEDES AEGYPTI | +3 millones | Mosquito 1.jpg · Mosquito 2.jpg · mosquito 3.jpg | M4 |
 | 03 | cannabis | CANNABIS Y CÁÑAMO | — | Laboratorio Cannabis 1.jpg · Laboratorio Cannabis 2.jpg · Laboratorio Cannabis 3.jpg | M4 |
-| 04 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
-| 05 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
-| 06 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
-| 07 | sitio-libre | SITIO LIBRE (SLP) | — | cerezas 1.jpg · cerezas 2.jpg | M4 a todo el ancho |
-| 08 | mercados | PIMIENTO FRESCO | — | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
-| 09 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
-| 10 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg · Crisopas 3.jpg | M4 |
-| 11 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
-| 12 | visitas | VISITAS A BIOPLANTA | 954 | Visitas.mp4 (con autorización, según Franco, 28/12/2026) | MV |
-| 13 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
-| 14 | barreras | BARRERAS SANITARIAS | 190.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 a todo el ancho + segunda cifra |
-| 15 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + apoyo |
-| 16 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg · Maquinaria 5.jpg · Maquinaria 6.jpg | M4 |
-| 17 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
-| 18 | cierre | CIERRE | — | — | M0 |
+| 04 | alianza-chile | ALIANZA CON CHILE | 249.993.236 | SAG 1.jpeg · SAG 2.jpg · SAG 3.jpg | M4 a todo el ancho |
+| 05 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
+| 06 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
+| 07 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
+| 08 | sitio-libre | SITIO LIBRE (SLP) | — | cerezas 1.jpg · cerezas 2.jpg | M4 a todo el ancho |
+| 09 | mercados | PIMIENTO FRESCO | — | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
+| 10 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |
+| 11 | agroecologia | AGROECOLOGÍA | 472.000 | Crisopas 1.jpg · Crisopas 2.jpg · Crisopas 3.jpg | M4 |
+| 12 | biocontenedores | BIOCONTENEDORES | +36.000 | Biocontenedores 2.jpg | M1 + opciones |
+| 13 | visitas | VISITAS A BIOPLANTA | 954 | Visitas.mp4 (con autorización, según Franco, 28/12/2026) | MV |
+| 14 | agroquimicos | AGROQUÍMICOS | 58.759 kg | Agroquímicos 3.jpg · Agroquímicos 1.jpg · Agroquímicos 2.jpg | M4 |
+| 15 | barreras | BARRERAS SANITARIAS | 190.800 kg | Barreas 1.jpg · barreras 2.jpg | M4 a todo el ancho + segunda cifra |
+| 16 | carpocapsa | CARPOCAPSA Y GRAFOLITA | 588 | — | M0 + apoyo |
+| 17 | capacitacion | CAPACITACIÓN | 863 | maquinaria 3.jpg · maquinaria 1.jpg · maquinaria 2.jpg · maquinaria 4.jpg · Maquinaria 5.jpg · Maquinaria 6.jpg | M4 |
+| 18 | huerto | HUERTO URBANO | +1.200 | Huerto urbano.png | M1 |
+| 19 | cierre | CIERRE | — | — | M0 |
 
 Refugios de insectos salió de la secuencia (no está en el documento del 23/12). Sus datos quedan en la sección 6.
 

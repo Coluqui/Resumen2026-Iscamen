@@ -101,9 +101,42 @@
     "alto": 960,
     "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYCBAUD/8QAJRAAAgICAQMDBQAAAAAAAAAAAQIAAwQRIQUSQRMUMiIxQlFh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGhEAAwADAQAAAAAAAAAAAAAAAAEhAgMxEf/aAAwDAQACEQMRAD8A23uqJ4K6P9lenM9vmBavmR9/EXa+v0raKxQLFJ4YmbFWRUMjbVnj4mRQdJdetstRQW+q3g6hLebbW1VRKAuvIJ8QjLsLrcqEdcOz1FL1Fe0+BGrEtRsRGKgsPP6i9Vm3uxLP+WtRirRVXgDkw35AjpZ2suzZuEo3EpYQp1CZNH//2Q=="
   },
+  "SAG 1.jpeg": {
+    "tipo": "imagen",
+    "base": "/media/04-alianza-chile-01",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 621,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQGAf/EACIQAAEDAwMFAAAAAAAAAAAAAAEAAgMEBRESIVETMTJBQv/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEAAwEBAAAAAAAAAAAAAAAAAQIRAAP/2gAMAwEAAhEDEQA/AFro5xqxp+hgJWOQvcIx5HZJC4zl+skF3OFra2VsnUGA/nCKrBNDoqM11HYnaopjwd0KeZdKmEkxuDc98e0INzJNGrzcKs3/2Q=="
+  },
+  "SAG 2.jpg": {
+    "tipo": "imagen",
+    "base": "/media/04-alianza-chile-02",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 621,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIEBf/EACQQAAEDAgUFAQAAAAAAAAAAAAEAAgMEEQUSISIxExRBUWGR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQADAQAAAAAAAAAAAAAAAAAAAQIT/9oADAMBAAIRAxEAPwDcNfGNnTOnlPHO13DCo8SZHDJex19JKetjjbYMd+oVTQplMoxCnp5ojLKTHkF83FkLKx+t7iiMDQWtcd31CnqhZH//2Q=="
+  },
+  "SAG 3.jpg": {
+    "tipo": "imagen",
+    "base": "/media/04-alianza-chile-03",
+    "anchos": [
+      480,
+      828,
+      1080
+    ],
+    "alto": 621,
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMFAgb/xAAgEAAABgIDAQEAAAAAAAAAAAAAAQIDBBEFEhMiUTFB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgD/xAAXEQADAQAAAAAAAAAAAAAAAAAAAREh/9oADAMBAAIRAxEAPwCbMzq8wtLGvEzf59MPgPIdyLZabE11JXgj4CO3KfUThq6+DbE08fPWZFsnaqBzRxxHekkiAEx3+aOh2qsroABM/9k="
+  },
   "Bioplanta 1.png": {
     "tipo": "imagen",
-    "base": "/media/05-bioplanta-01",
+    "base": "/media/06-bioplanta-01",
     "anchos": [
       480,
       828,
@@ -114,7 +147,7 @@
   },
   "Bioplanta 2": {
     "tipo": "imagen",
-    "base": "/media/05-bioplanta-02",
+    "base": "/media/06-bioplanta-02",
     "anchos": [
       480,
       828,
@@ -125,7 +158,7 @@
   },
   "Bioplanta 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/05-bioplanta-03",
+    "base": "/media/06-bioplanta-03",
     "anchos": [
       480,
       828,
@@ -136,7 +169,7 @@
   },
   "Adulto frio 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-adulto-frio-01",
+    "base": "/media/07-adulto-frio-01",
     "anchos": [
       480,
       738
@@ -146,7 +179,7 @@
   },
   "Adulto frío 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/06-adulto-frio-02",
+    "base": "/media/07-adulto-frio-02",
     "anchos": [
       480,
       835
@@ -156,7 +189,7 @@
   },
   "cerezas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-sitio-libre-01",
+    "base": "/media/08-sitio-libre-01",
     "anchos": [
       480,
       828,
@@ -167,7 +200,7 @@
   },
   "cerezas 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/07-sitio-libre-02",
+    "base": "/media/08-sitio-libre-02",
     "anchos": [
       480,
       828,
@@ -178,7 +211,7 @@
   },
   "mercado 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-mercados-01",
+    "base": "/media/09-mercados-01",
     "anchos": [
       480,
       828,
@@ -189,7 +222,7 @@
   },
   "mercado 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/08-mercados-02",
+    "base": "/media/09-mercados-02",
     "anchos": [
       480,
       828,
@@ -200,7 +233,7 @@
   },
   "Trampas inteligentes 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-trampas-01",
+    "base": "/media/10-trampas-01",
     "anchos": [
       480,
       835
@@ -210,7 +243,7 @@
   },
   "Trampas inteligentes 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/09-trampas-02",
+    "base": "/media/10-trampas-02",
     "anchos": [
       480,
       626
@@ -220,7 +253,7 @@
   },
   "Crisopas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/10-agroecologia-01",
+    "base": "/media/11-agroecologia-01",
     "anchos": [
       480,
       828,
@@ -231,7 +264,7 @@
   },
   "Crisopas 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/10-agroecologia-02",
+    "base": "/media/11-agroecologia-02",
     "anchos": [
       485
     ],
@@ -240,7 +273,7 @@
   },
   "Crisopas 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/10-agroecologia-03",
+    "base": "/media/11-agroecologia-03",
     "anchos": [
       480,
       828,
@@ -251,7 +284,7 @@
   },
   "Biocontenedores 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/11-biocontenedores-01",
+    "base": "/media/12-biocontenedores-01",
     "anchos": [
       480,
       828,
@@ -262,8 +295,8 @@
   },
   "Visitas.mp4": {
     "tipo": "video",
-    "video": "/media/12-visitas-01.mp4",
-    "base": "/media/12-visitas-01",
+    "video": "/media/13-visitas-01.mp4",
+    "base": "/media/13-visitas-01",
     "anchos": [
       480,
       828,
@@ -274,7 +307,7 @@
   },
   "Agroquímicos 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/13-agroquimicos-01",
+    "base": "/media/14-agroquimicos-01",
     "anchos": [
       480,
       626
@@ -284,7 +317,7 @@
   },
   "Agroquímicos 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/13-agroquimicos-02",
+    "base": "/media/14-agroquimicos-02",
     "anchos": [
       480,
       626
@@ -294,7 +327,7 @@
   },
   "Agroquímicos 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/13-agroquimicos-03",
+    "base": "/media/14-agroquimicos-03",
     "anchos": [
       480,
       626
@@ -304,7 +337,7 @@
   },
   "Barreas 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-barreras-01",
+    "base": "/media/15-barreras-01",
     "anchos": [
       480,
       828,
@@ -315,7 +348,7 @@
   },
   "barreras 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/14-barreras-02",
+    "base": "/media/15-barreras-02",
     "anchos": [
       480,
       828,
@@ -326,7 +359,7 @@
   },
   "maquinaria 3.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-01",
+    "base": "/media/17-capacitacion-01",
     "anchos": [
       480,
       835
@@ -336,7 +369,7 @@
   },
   "maquinaria 1.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-02",
+    "base": "/media/17-capacitacion-02",
     "anchos": [
       480,
       835
@@ -346,7 +379,7 @@
   },
   "maquinaria 2.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-03",
+    "base": "/media/17-capacitacion-03",
     "anchos": [
       480,
       835
@@ -356,7 +389,7 @@
   },
   "maquinaria 4.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-04",
+    "base": "/media/17-capacitacion-04",
     "anchos": [
       480,
       835
@@ -366,7 +399,7 @@
   },
   "Maquinaria 5.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-05",
+    "base": "/media/17-capacitacion-05",
     "anchos": [
       480,
       828,
@@ -377,18 +410,18 @@
   },
   "Maquinaria 6.jpg": {
     "tipo": "imagen",
-    "base": "/media/16-capacitacion-06",
+    "base": "/media/17-capacitacion-06",
     "anchos": [
       480,
       828,
       1080
     ],
     "alto": 1241,
-    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQCAwYF/8QAIxAAAgIBAwQDAQAAAAAAAAAAAQIAAxEEEjETIUFCBRQjcf/EABcBAAMBAAAAAAAAAAAAAAAAAAABAwT/xAAaEQADAAMBAAAAAAAAAAAAAAAAARECAxMh/9oADAMBAAIRAxEAPwDtrbQfZR/TJo9b52WKcc4Mx2uKGw9O5lBHkxevWdDTfXqY9U8vmU6Mm8IbsENkDvjnBhMhofkHSvAd9/t3hB7IGOttUudK7qFVql3ry2PEQu0de/8ALKk+Y8rEjBPaVk4dh4mb00xCI66anbWVLKO8IwgBcv7HmEdFD//Z"
+    "placeholder": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAcABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBP/EACEQAAICAgICAwEAAAAAAAAAAAECAAMEERJBBSEGE1Ei/8QAFwEAAwEAAAAAAAAAAAAAAAAAAQMEAP/EABsRAQEBAAIDAAAAAAAAAAAAAAEAAhESITFR/9oADAMBAAIRAxEAPwB0IfyaAXtYJb584zFbKidDc3jfIFsxjkW08E69x/cZLlJgqOhKH43mKLgWZWVejKDufbGV9EFl15Lot2ldWGtwu37w3GwFauh1GU9jj0DvU57P6ccvY/JKaapwXNjW8CK2tAXrcpfTXZnOjKOIHoShXmAceC//2Q=="
   },
   "Huerto urbano.png": {
     "tipo": "imagen",
-    "base": "/media/17-huerto-01",
+    "base": "/media/18-huerto-01",
     "anchos": [
       480,
       828,
