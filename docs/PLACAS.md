@@ -123,7 +123,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | Título | BIOPLANTA COMO / POLO REGIONAL |
 | Cifra | **249.993.236** |
 | Bajada | Moscas estériles enviadas, solo a Chile, y que buscamos ampliar. |
-| Nota al pie | Sumar vigilancia, innovación y experiencia técnica a ambos lados de la cordillera. |
+| Nota al pie | Sumar tecnología, innovación y experiencia técnica a ambos lados de la cordillera. |
 
 **Fotos (3)**
 

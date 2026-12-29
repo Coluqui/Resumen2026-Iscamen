@@ -24,7 +24,7 @@ Lee `RUTA_ORIGINALES` y escribe en `public/media/`:
 - Recorte a la proporción que pide `contenido.json` (4:5, 1:1, 3:4 o 3:2), centrado o con el foco indicado: una palabra ("centro", "arriba"…) o un punto `[x, y]` de 0 a 1. La principal y las tarjetas suman el ancho que recorre el parallax.
 - Además, un placeholder borroso de 24 px en base64 dentro de `contenido/medios.json`, junto con las medidas,, para el blur-up.
 - En una secuencia (M4), todas las fotos llevan el mismo `ratio`: comparten el marco.
-- Dos excepciones por foto: `"completa": true` la muestra entera, sin recortar ni parallax interno (Lobesia 3, para que se vean las cabezas; la nota de prensa de Bioplanta y el afiche de Huerto), y `"recorte": [x, y, ancho, alto]`, de 0 a 1, usa solo esa parte (Crisopas 2, sin menores).
+- Dos excepciones por foto: `"completa": true` la muestra entera, sin recortar ni parallax interno (Lobesia 3, para que se vean las cabezas; Cannabis 1, para no cortar a nadie; la nota de prensa de Bioplanta y el afiche de Huerto), y `"recorte": [x, y, ancho, alto]`, de 0 a 1, usa solo esa parte (Crisopas 2, sin menores).
 - Se eliminan los metadatos EXIF.
 - Si cambia un foco o un ratio, hay que correrlo con `--forzar`: vacía `public/media/` y rehace todo.
 

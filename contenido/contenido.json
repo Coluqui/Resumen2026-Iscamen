@@ -82,9 +82,9 @@
       "columna": "3-izquierda",
       "variante": "M4",
       "medios": [
-        { "archivo": "Laboratorio Cannabis 1.jpg", "ratio": "3:4", "foco": [0.5, 0.5], "alt": "Corte de cinta en la inauguración del laboratorio de cannabis." },
-        { "archivo": "Laboratorio Cannabis 2.jpg", "ratio": "3:4", "foco": [0.46, 0.4], "alt": "Una persona con guantes observa un tubo de ensayo a contraluz." },
-        { "archivo": "Laboratorio Cannabis 3.jpg", "ratio": "3:4", "foco": [0.6, 0.4], "alt": "Dos personas trabajan con los equipos del laboratorio." }
+        { "archivo": "Laboratorio Cannabis 1.jpg", "ratio": "3:2", "completa": true, "alt": "Corte de cinta en la inauguración del laboratorio de cannabis." },
+        { "archivo": "Laboratorio Cannabis 2.jpg", "ratio": "3:2", "foco": [0.5, 0], "alt": "Una persona con guantes observa un tubo de ensayo a contraluz." },
+        { "archivo": "Laboratorio Cannabis 3.jpg", "ratio": "3:2", "foco": [0.5, 0], "alt": "Dos personas trabajan con los equipos del laboratorio." }
       ]
     },
     {
@@ -96,7 +96,7 @@
       "titulo": { "lineas": ["BIOPLANTA COMO", "POLO REGIONAL"], "protagonista": 1 },
       "cifra": { "valor": 249993236, "prefijo": "", "sufijo": "", "aConfirmar": false },
       "bajada": "Moscas estériles enviadas, solo a Chile, y que buscamos ampliar.",
-      "nota": "Sumar vigilancia, innovación y experiencia técnica a ambos lados de la cordillera.",
+      "nota": "Sumar tecnología, innovación y experiencia técnica a ambos lados de la cordillera.",
       "columna": "completa",
       "variante": "M4",
       "medios": [
