@@ -159,7 +159,7 @@ Fuente: Franco Colucci, 22/12/2026. Los 853 kg del aeropuerto se informan aparte
 No hay cifra protagonista: se cuenta como hito.
 
 - **Qué es el SLP (ya no se muestra, pedido de Franco del 28/12/2026):** certifica que una finca no tiene mosca del Mediterráneo, aunque la plaga esté en la zona (sale de la Resolución 137/2026, más abajo).
-- **Texto que se muestra (Franco Colucci, 28/12/2026):** una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados. La primera se encuentra en Agrelo, Luján de Cuyo: Finca Santacroce.
+- **Texto que se muestra (Franco Colucci, 30/12/2026):** una condición que abre nuevas oportunidades comerciales a los productores de los oasis Norte y Este, hacia mercados nuevos y ya consolidados. La primera se encuentra en Agrelo, Luján de Cuyo: Finca Santacroce.
 - **Primer texto de Franco Colucci del 28/12/2026:** una finca de Agrelo, Luján de Cuyo, es el primer Sitio de Producción Libre de mosca del Mediterráneo del Oasis Norte. Es un modelo para otras fincas de los oasis Norte y Este.
 - **70 %** del territorio mendocino ya está libre de moscas de los frutos (Franco Colucci, 28/12/2026). Ya no se muestra.
 
@@ -176,7 +176,7 @@ Fuentes: texto de Franco Colucci del 23/12/2026. Contrastado ese día con [la no
 
 ⚠ Es un **potencial que estima el sector** con la ampliación del esquema, no un resultado: si vuelve a usarse, la placa tiene que aclararlo. Franco pidió no hablar de camiones (28/12/2026).
 
-**Texto que se muestra (Franco Colucci, 28/12/2026):** sumamos nuevos productos al sistema Mercado Zona Segura, un esquema sanitario y comercial que busca recuperar el rol estratégico de Mendoza como centro de distribución entre el norte y el sur del país.
+**Texto que se muestra (Franco Colucci, 30/12/2026):** sumamos nuevos productos al sistema Mercado Zona Segura. El esquema impulsa la producción hortícola local al abrir acceso a mercados más rentables.
 
 Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país.
 
@@ -204,7 +204,7 @@ No se suman los públicos de distintos programas (863 + 637 + 450 + 954…), por
 | 04 | alianza-chile | ALIANZA CON CHILE | 249.993.236 | SAG 1.jpeg · SAG 2.jpg · SAG 3.jpg | M4 a todo el ancho |
 | 05 | adivina | ADIVINÁ EL DATO | 1.316.139.924 | — | M0 |
 | 06 | bioplanta | BIOPLANTA SANTA ROSA | +5.000 millones | Bioplanta 1.png · Bioplanta 2 · Bioplanta 3.jpg | M4 |
-| 07 | adulto-frio | ADULTO FRÍO | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
+| 07 | adulto-frio | ADULTO FRÍO / CEDAF | 735.360.950 | Adulto frio 1.jpg · Adulto frío 2.jpg | M4 |
 | 08 | sitio-libre | SITIO LIBRE (SLP) | — | cerezas 1.jpg · cerezas 2.jpg | M4 a todo el ancho |
 | 09 | mercados | PIMIENTO FRESCO | — | mercado 2.jpg · mercado 1.jpg | M4 a todo el ancho |
 | 10 | trampas | TRAMPAS INTELIGENTES | 94,5 % | Trampas inteligentes 2.jpg · Trampas inteligentes 1.jpg | M4 |

@@ -50,7 +50,7 @@ Las variantes se pueden combinar con un ícono de 96 px o con el mapa, siempre d
 ## Ritmo dentro del panel
 Rótulo → disparador 24 · disparador → título 32 · título → cifra 16 · cifra → bajada 24 · bajada → medios 32 · medios → nota 12.
 
-Los bloques se distribuyen verticalmente de forma pareja dentro del panel: si sobra espacio, va entre la bajada y los medios.
+Los bloques se distribuyen verticalmente de forma pareja dentro del panel: si sobra espacio, va entre la bajada y los medios. Excepción: en Mercados, la foto y la nota suben hasta quedar a 32 de la bajada, y lo que sobra va abajo (pedido de Franco, 30/12/2026).
 
 ## Cifra dentro del título
 Con `titulo.cifraEn`, la cifra es un renglón más del cuadro invisible, en verde y al mismo ancho (hoy, Agroecología: LIBERANDO / 472.000 / CRISOPAS). Cuenta de 0 al valor final, como siempre, y no se repite abajo.

@@ -50,6 +50,13 @@
   padding-right: calc(var(--grilla-margen) + env(safe-area-inset-right));
 }
 
+/* Mercados tiene poco texto: la foto y la nota suben hasta la bajada, y lo que sobra queda abajo
+   (pedido de Franco, 30/12/2026). */
+.capitulo[data-id="mercados"] .capitulo__contenido {
+  grid-template-rows: auto auto auto auto auto var(--ritmo-medios) auto auto;
+  align-content: start;
+}
+
 .capitulo__contenido > * {
   grid-column: var(--maestra);
   min-width: 0;

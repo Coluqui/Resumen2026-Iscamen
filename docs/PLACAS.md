@@ -15,7 +15,7 @@ Lo que muestra hoy cada placa, en orden. Los textos y las cifras salen de `conte
 | 04 | ALIANZA CON CHILE | 249.993.236 | 3 |
 | 05 | ADIVINÁ EL DATO | 1.316.139.924 | Sin fotos |
 | 06 | BIOPLANTA SANTA ROSA | +5.000 millones | 3 |
-| 07 | ADULTO FRÍO | 735.360.950 | 2 |
+| 07 | ADULTO FRÍO / CEDAF | 735.360.950 | 2 |
 | 08 | SITIO LIBRE (SLP) | — | 2 |
 | 09 | PIMIENTO FRESCO | — | 2 |
 | 10 | TRAMPAS INTELIGENTES | 94,5 % | 2 |
@@ -162,7 +162,7 @@ No lleva fotos.
 
 | Campo | Contenido |
 |---|---|
-| Pregunta | Además, fortalecimos el control de la mosca del Mediterráneo, lo que nos permite sostener mercados. ¿Y en números? |
+| Pregunta | Además, en Mendoza, fortalecimos el control de la mosca del Mediterráneo, lo que nos permite sostener mercados. ¿Y en números? |
 | Título | LIBERAMOS |
 | Cifra | **+5.000 millones** |
 | Bajada | De moscas estériles para proteger 130.000 hectáreas. |
@@ -180,7 +180,7 @@ No lleva fotos.
 
 ---
 
-## 07 · ADULTO FRÍO
+## 07 · ADULTO FRÍO / CEDAF
 
 | Campo | Contenido |
 |---|---|
@@ -205,9 +205,9 @@ No lleva fotos.
 
 | Campo | Contenido |
 |---|---|
-| Pregunta | Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales. ¿Qué logramos? |
+| Pregunta | Junto a Senasa y el sector productivo, trabajamos para mejorar las posibilidades comerciales en Mendoza. ¿Qué logramos? |
 | Título | SITIO DE PRODUCCIÓN / LIBRE DE MOSCA |
-| Bajada | Una condición que genera nuevas oportunidades comerciales para productores de los oasis Norte y Este, para nuevos mercados y los ya consolidados. |
+| Bajada | Una condición que abre nuevas oportunidades comerciales a los productores de los oasis Norte y Este, hacia mercados nuevos y ya consolidados. |
 | Nota al pie | La primera se encuentra en Agrelo, Luján de Cuyo: Finca Santacroce. |
 
 **Fotos (2)**
@@ -227,7 +227,7 @@ No lleva fotos.
 |---|---|
 | Pregunta | Además, sumamos nuevos productos al sistema Mercado Zona Segura… |
 | Título | MERCADO ZONA SEGURA |
-| Bajada | Un esquema sanitario y comercial que busca recuperar el rol estratégico de Mendoza como centro de distribución entre el norte y el sur del país. |
+| Bajada | El esquema impulsa la producción hortícola local al abrir acceso a mercados más rentables. |
 | Nota al pie | Con tratamiento cuarentenario, el pimiento puede comercializarse hacia las Áreas Libres de mosca del Mediterráneo del país. |
 
 **Fotos (2)**
